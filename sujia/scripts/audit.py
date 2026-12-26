@@ -16,7 +16,6 @@ def join(pieces):
 def shape(ll):return LineString(np.array(project.transform(*ll.T)).T)
 ll,ix,k=build()
 assert len(lines('sujia.kml'))==1
-assert len(lines('shengze_comparison.kml'))==2
 assert np.array_equal(lines('sujia.kml')[0],ll)
 detail=lines('sujia_detail.kml')
 assert np.array_equal(join(detail),ll)
@@ -53,21 +52,13 @@ def tests(line):
 hits=tests(s)
 assert sum(u[2]=='京杭大运河' for u in hits)==2
 write('research/crossings.csv','model_m osm_way feature water_m lon lat',hits)
-def vals(a,b,h):
-    return [f'{h[b["S"+str(n)]]:.3f}' for n in range(8)]
-rows=[]
-for f in sorted((ROOT/'research/trials').glob('[0-9][0-9].csv'))+[ROOT/'research/alignment.csv']:
-    a,b,h=build(f)
-    hit=tests(shape(a))
-    rows.append([f.stem,*vals(a,b,h),*[next((x[3] for x in hit if x[1]==i),'<80') for i in ('1002143684','347401105','1109711844','1110081088')]])
-write('research/trials/results.csv','model S0 S1 S2 S3 S4 S5 S6 S7 w1002143684 w347401105 w1109711844 w1110081088',rows)
 report=f"""# 离线验证
 
 本次所有断言通过。
 
 - 简版一条连续线，共 {len(ll)} 点，WGS84 椭球测地线累计 {k[-1]:.6f} km。最大相邻间隔 {max(d):.2f} m。无相邻重复点及平面自交。
 - 详版 {len(detail)} 段首尾相接。拼回后与简版、GPX、GeoJSON 的经纬度逐点一致。八个站点与对应轨迹采样点在取整误差内重合，另有九个参照点。
-- 与选取的现代京杭大运河中心线相交两次。备选文件含两条比较线。定量结果见 [水系检查](crossings.csv) 和 [试方案重算](trials/results.csv)。
+- 与选取的现代京杭大运河中心线相交两次。定量结果见 [水系检查](crossings.csv)。
 - 检测覆盖文件解析、内部一致性与所选水系数据。不能据此确认历史桥位、站房或应用实际导入效果。
 """
 (ROOT/'research/validation.md').write_text(report,encoding='utf8')

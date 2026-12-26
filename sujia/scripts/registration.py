@@ -1,6 +1,6 @@
 """Audit the sheet pair and the March 1936 city plan on a common z14 grid."""
 import numpy as np
-from jiaxing import a,b,read,write,err,geo,water,offset,shape,new,dist
+from jiaxing import read,write,err,geo,shape,dist,build
 
 def points(path):
     rows=read(path)
@@ -9,7 +9,6 @@ def points(path):
         u=u/4+384+1600j  # raw z16 mosaic starts at tile (54746,26873)
     return rows,z,u,np.array([r['role']=='fit' for r in rows])
 
-old=points('controls.csv')
 revised=points('revised.csv')
 city=points('city.csv')
 def coefficients(x,u,axis=False):
@@ -43,8 +42,8 @@ def checks(data,f):
             for r,z,v in zip(rows,x,u) if r['role']=='check']
 def rms(v):return round(np.sqrt(np.mean(np.square(v))),1)
 def audit():
-    details=[];summary=[];canal=[]
-    for label,data in [('original',old),('revised',revised),('city',city)]:
+    details=[];summary=[]
+    for label,data in [('revised',revised),('city',city)]:
         rows,x,u,mask=data
         k,h=render_fit(data)
         print(label,k,h,'clockwise degrees',np.angle(k,deg=True))
@@ -53,7 +52,6 @@ def audit():
         for mode in modes:
             f=model(data,mode)
             loo=[err(model(data,mode,i)(x[i]),u[i]) for i in np.flatnonzero(mask)]
-            # Score both editions of H7 at exactly the same five checks and two tentative matches.
             records,v,t,_=city if data is city else revised
             primary=[];extra=[]
             for r,z,w in zip(records,v,t):
@@ -62,19 +60,11 @@ def audit():
                 if r['role']=='check':
                     (extra if r['id'] in ('N04','S01') else primary).append(e)
                 details.append([label,mode,r['id'],r['role'],*geo(f(z)).round(7),*geo(w).round(7),round(e,1)])
-            d=[]
-            if data is not city:
-                for row in read('trace.csv'):
-                    if 690<=int(row['y'])<=1454:
-                        lon,lat=geo(f(complex(int(row['canal_x']),int(row['y']))))
-                        d.append(offset(water,lat,lon))
-                        canal.append([label,mode,row['y'],round(d[-1],1)])
-            summary.append([label,mode,rms(loo),rms(primary),rms(primary+extra),rms(d) if d else ''])
-    write('scores.csv','source mode fit_loo_m primary_rms_m all_checks_rms_m canal_ew_rms_m',summary)
+            summary.append([label,mode,rms(loo),rms(primary),rms(primary+extra)])
+    write('scores.csv','source mode fit_loo_m primary_rms_m all_checks_rms_m',summary)
     write('verification.csv','source mode id role map_lon map_lat modern_lon modern_lat distance_m',details)
-    write('canal.csv','source mode y osm_minus_mapped_east_m',canal)
     f=model(city)
-    line=shape(new)
+    line=shape(build()[0])
     values=[]
     for x,y in [(850,110),(884,207),(893,280),(881,318),(849,350)]:
         ll=geo(f(complex(x,y)))

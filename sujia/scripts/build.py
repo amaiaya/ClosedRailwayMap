@@ -102,15 +102,3 @@ seg=add(track,'trkseg')
 for x,y in ll:add(seg,'trkpt',lat=f'{y:.7f}',lon=f'{x:.7f}')
 save(gp,'sujia.gpx')
 print(len(ll),k[-1],[(s,sum(r['length_m'] for r in legs if r['grade']==s)) for s in colors])
-# Show only the divergent section in a separate, non-import comparison.
-a,b,h=build(ROOT/'research/trials/06.csv')
-rt,dd=doc('盛泽 · 两种假设（勿当作两条铁路导入）')
-for tag,points,col,station in [
-        ('南侧 · 主方案',ll[ix['P02']:ix['P07']+1],'fff68320',ll[ix['S5']]),
-        ('北侧 · 备选',a[b['P02']:b['P07']+1],'ff4258ca',a[b['S5']])]:
-    style=add(add(dd,'Style',id='alt'+col),'LineStyle')
-    add(style,'color',col)
-    add(style,'width',5)
-    line(dd,tag,points,'分歧区间。两方案的盛泽旧站均为假设。','alt'+col)
-    tagpoint(dd,dict(lon=str(station[0]),lat=str(station[1])),'盛泽站 · '+tag,'候选站场')
-save(rt,'shengze_comparison.kml')

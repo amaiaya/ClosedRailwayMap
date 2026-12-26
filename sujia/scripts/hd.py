@@ -63,21 +63,19 @@ def audit():
           [[r['id'],r['role'],*ll(xy(r)).round(7),round(error(i,matrix),1),
             round(error(i,fit(i)),1) if control[i] else ''] for i,r in enumerate(ties)])
     obs=read('trace.csv')
-    a,ix,k=build(ROOT/"research/joint/baseline.csv")
-    old=shape(build(folder/'baseline.csv')[0])
-    line=shape(a)
+    line=shape(build()[0])
     rows=[]
     for r in obs:
         pt=ll(xy(r))
         w=Point(*project.transform(*pt))
         rows.append([r['sheet'],r['x'],r['y'],r['mark'],*pt.round(7),
-                     round(line.project(w),1),round(old.distance(w),1),round(line.distance(w),1)])
-    write('samples.csv','sheet x y mark lon lat nearest_chain_m old_m new_m',rows)
+                     round(line.project(w),1),round(line.distance(w),1)])
+    write('samples.csv','sheet x y mark lon lat nearest_chain_m distance_m',rows)
     for key in frames:
-        d=np.array([r[-2:] for r in rows if r[0]==key])
+        d=np.array([r[-1] for r in rows if r[0]==key])
         if len(d):
             print(key,len(d),np.median(d,axis=0),d.max(axis=0))
-    assert np.all(np.diff([r[-3] for r in rows])>=-15)
+    assert np.all(np.diff([r[-2] for r in rows])>=-15)
     assert {r[0] for r in rows}==set(frames)-{'030'}
 
 if __name__=='__main__':

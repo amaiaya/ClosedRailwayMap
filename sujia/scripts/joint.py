@@ -48,16 +48,14 @@ def checks():
             for r in ties if r['role']=='check']
 
 def alignment():
-    base = read('baseline.csv')
-    named = {r['id']:r for r in base}
-    rows = base[:list(named).index('M01')]
+    rows = []
     for r in read('tangents.csv'):
-        if r['sheet']:
-            x,y = ll(xy(r))
-            rows.append(dict(id=r['id'],lon=f'{x:.8f}',lat=f'{y:.8f}',
-                             radius_m=r['radius_m'],reason=r['reason']))
+        if r['atlas']=='WGS84':
+            lon,lat = r['x'],r['y']
         else:
-            rows.append(named[r['id']])
+            locate = {'H20': lambda: hd.ll(hd.xy(r)), 'H21': lambda: ll(xy(r))}
+            lon,lat = (f'{v:.8f}' for v in locate[r['atlas']]())
+        rows.append(dict(id=r['id'],lon=lon,lat=lat,radius_m=r['radius_m'],reason=r['reason']))
     assert len({r['id'] for r in rows}) == len(rows)
     return rows
 
@@ -78,20 +76,19 @@ def audit():
     write('residuals.csv','id role mapped_lon mapped_lat gap_m loo_m',
           [[r['id'],r['role'],*ll(xy(r)).round(7),round(gap(r),1),
             round(gap(r,solve(r)),1) if r['role']=='fit' else ''] for r in ties])
-    old = hd.shape(build(folder/'baseline.csv')[0])
     line = hd.shape(build()[0])
     rows = []
     for r in read('trace.csv'):
         pt = ll(xy(r))
         w = Point(*project.transform(*pt))
         rows.append([r['sheet'],r['x'],r['y'],r['mark'],*pt.round(7),
-                     round(line.project(w),1),round(old.distance(w),1),round(line.distance(w),1)])
-    write('samples.csv','sheet x y mark lon lat nearest_chain_m old_m new_m',rows)
+                     round(line.project(w),1),round(line.distance(w),1)])
+    write('samples.csv','sheet x y mark lon lat nearest_chain_m distance_m',rows)
     for key in frames:
-        d=np.array([r[-2:] for r in rows if r[0]==key])
+        d=np.array([r[-1] for r in rows if r[0]==key])
         if len(d):
             print(key,len(d),np.median(d,axis=0),d.max(axis=0))
-    assert np.all(np.diff([r[-3] for r in rows])>=-15)
+    assert np.all(np.diff([r[-2] for r in rows])>=-15)
     assert {r[0] for r in rows} == set(frames)-{'130'}
 
 if __name__=='__main__':

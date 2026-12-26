@@ -2,7 +2,7 @@
 import argparse,math,csv,hashlib
 from pathlib import Path
 from PIL import Image
-from jiaxing import ROOT,J,a,b,geo,read
+from jiaxing import ROOT,J,geo,read
 import numpy as np
 
 # Leaflet bounds are SW/NE lat-lon. Pixels in each output are linear in EPSG:3857.
@@ -22,11 +22,12 @@ def on_scan(n,lon,lat):
     x,y=(p+(q-p)*t)*(1-f)+(r+(s-r)*t)*f
     return float(x),float(y)
 def ams():
-    west,east=120.23,121.12
-    w=2320
+    # Complete 1° × 1°30′ neatlines of Shanghai West and Hangchow.
+    west,east=120,121.5
+    w=3960
     scale=math.radians(east-west)/w
-    north=math.ceil((merc(31.46)-merc(31))/scale)
-    south=math.ceil((merc(31)-merc(30.64))/scale)
+    north=round((merc(32)-merc(31))/scale)
+    south=round((merc(31)-merc(30))/scale)
     im=Image.new('RGB',(w,north+south))
     for n,start,end in [(1,0,north),(5,north,north+south)]:
         source=Image.open(ROOT/f'maps/NH51-{n}.jpg')
@@ -69,7 +70,7 @@ def make_sheets(folder):
     src.paste(assemble(14,13679,6706,6,12),(13679*256-left,6706*256-top))
     src.save(J/'sheets.webp',quality=86,method=5)
 
-def h7(a=a,b=b):
+def h7(a,b):
     # Coordinates of the old control-point origin relative to the complete raw sheet pair.
     x0,y0,x1,y1=frame()
     offset=complex(13679*256+510-x0,6706*256+310-y0)
@@ -83,7 +84,7 @@ def h7(a=a,b=b):
     origin=(complex(l,t)-b)*c+offset
     mat=(c.real,-c.imag,origin.real,c.imag,c.real,origin.imag)
     view=im.convert('RGBA').transform((r-l,bottom-t),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
-    for row in read('trace.csv')+read('controls.csv'):
+    for row in read('trace.csv')+read('revised.csv'):
         xy=complex(int(row['x']),int(row['y']))
         z=a*xy+b
         assert abs((z-complex(l,t))*c+origin-offset-xy)<1e-7
@@ -107,6 +108,7 @@ if __name__=='__main__':
     p.add_argument('--tiles',type=Path,help='Directory of CCTS PNGs catalogued in sheets.csv')
     args=p.parse_args()
     if args.tiles:make_sheets(args.tiles)
-    for proc in [ams,h7]:
+    from registration import render_fit,revised
+    for proc in [ams,lambda: h7(*render_fit(revised))]:
         raster,bounds=proc()
         print(proc.__name__,raster.size,bounds)

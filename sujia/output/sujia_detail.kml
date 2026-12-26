@@ -109,7 +109,7 @@
       <Placemark>
         <name>08 · C 松陵北入站</name>
         <description>走廊推定｜模型 18.527–21.837 km
-吴江站在县城图北界外。沿用西原圩及工农路供电设施附近的控制点。
+吴江站在县城图北界外。按西原圩及工农路供电设施附近的控制点。
 依据 R03 R05（见资料表）</description>
         <styleUrl>#C</styleUrl>
         <LineString>
@@ -329,7 +329,7 @@
       <Placemark>
         <name>28 · C 嘉兴站东北咽喉</name>
         <description>走廊推定｜模型 73.620–74.220 km
-沿沪杭线站场股道带收束，终点保留清绘图站场中轴估读位置。
+沿沪杭线站场股道带收束，终点取清绘图站场中轴估读位置。
 依据 H20 H21 R01（见资料表）</description>
         <styleUrl>#C</styleUrl>
         <LineString>
@@ -361,7 +361,7 @@
       <Placemark>
         <name>吴江 · 21.529 km</name>
         <description>站位 C｜模型 21.837 km｜累计差 +308 m
-位于吴江县城图以北。工农路供电设施附近保留原切线交点，南向接线改变使弧中点略移。
+位于吴江县城图以北。按西原圩与工农路供电设施附近的记载估计。
 依据 R01 R03 V1</description>
         <Point>
           <coordinates>120.645847,31.170983,0</coordinates>
@@ -406,7 +406,7 @@
       <Placemark>
         <name>嘉兴 · 74.440 km</name>
         <description>站位 C｜模型 74.220 km｜累计差 -220 m
-联界图可见接轨处股道。保留清绘图嘉兴车站注记旁站场中轴估读点。
+联界图可见接轨处股道。取清绘图嘉兴车站注记旁站场中轴估读点。
 依据 R01 R12 H20 H21</description>
         <Point>
           <coordinates>120.758558,30.765718,0</coordinates>
@@ -449,7 +449,7 @@
       </Placemark>
       <Placemark>
         <name>盛泽汽车客运站附近</name>
-        <description>今客运站。仅供比较北侧备选。
+        <description>今客运站。作现代方位参照。
 依据 R01 V1</description>
         <Point>
           <coordinates>120.6473,30.9271,0</coordinates>
@@ -473,7 +473,7 @@
       </Placemark>
       <Placemark>
         <name>群铁村东跨运河候选</name>
-        <description>高清图修订线与现代运河中心线交点，非实测桥墩。
+        <description>线路模型与现代运河中心线交点，非实测桥墩。
 依据 O1 H21</description>
         <Point>
           <coordinates>120.707516,30.897202,0</coordinates>

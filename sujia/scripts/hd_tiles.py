@@ -7,10 +7,10 @@ from PIL import Image, ImageDraw
 import numpy as np
 from shapely.geometry import Polygon, box
 import hd, joint
-from hd import width, height, build
+from hd import width, height
 
 # Leaflet uses a 256-pixel world at z0. 1280 px tiles at z17 give ~1.02 m/px.
-SIZE, LOW, HIGH = 1280, 11, 17
+SIZE, LOW, HIGH = 1280, 10, 17
 HALF = math.pi*6378137
 SCALE = 256*2**HIGH/(2*HALF)
 corners = np.array([[0,0],[width,0],[width,height],[0,height]])
@@ -22,16 +22,11 @@ def projective(out, src):
         equations.extend(([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]))
     return tuple(np.linalg.solve(equations,src.flatten()))
 
-# Out-of-frame insets continue the railway west of the usual grid.
-# The white tear on t137 is excluded only from the web overlay.
-outlines = {
-    '137': [(0,0),(1200,0),(1200,940),(727,940),(693,917),(637,904),
-            (605,917),(553,928),(512,926),(477,940),(0,940)],
-    '142': [(0,0),(1200,0),(1200,940),(-265,940),(-265,746),(-175,746),
-            (-175,670),(-110,650),(-60,663),(-27,625),(0,625)],
-    '143': [(-242,10),(0,10),(0,0),(1200,0),(1200,940),(0,940),
-            (0,516),(-98,516),(-98,470),(-235,470)],
-}
+def rectangle(key):
+    # Keep the whole neatline, including damaged paper. Both western
+    # extensions need a full-height strip for the Pingwang station tracks.
+    west = -285 if key in ('142','143') else 0
+    return np.array([[west,0],[width,0],[width,height],[west,height]])
 
 def render(dest, atlas, layer, directory_name):
     scans = (hd.folder.parent if atlas is hd else atlas.folder)/'scans'
@@ -57,11 +52,11 @@ def render(dest, atlas, layer, directory_name):
         src=np.array([float(v) for v in list(frame.values())[2:]]).reshape(4,2)
         offset=hd.origin(frame['grid'])
         grid=corners+offset
-        outline=np.array(outlines.get(key,corners))+offset
+        outline=rectangle(key)+offset
         out=pixels(grid)
         boundary=pixels(outline)
         quad=Polygon(boundary)
-        directory.append(dict(id=key,name=r['file'].removeprefix('t')[3:-5],
+        directory.append(dict(id=key,grid=r['grid'],name=r['file'].removeprefix('t')[3:-5],
                               corners=[atlas.ll(p)[::-1].tolist() for p in outline]))
         sheets[key]=(r,src,out,boundary)
         lo,hi=[np.floor(fn(boundary,axis=0)/SIZE).astype(int) for fn in (np.min,np.max)]
@@ -122,7 +117,5 @@ def export(dest,model):
         render(dest,joint,model,'joint')
     finally:
         Image.MAX_IMAGE_PIXELS = limit
-    old,ix,_=build(joint.folder/'baseline.csv')
-    model['tenPrevious']=old[ix['S2']:].tolist()
     model['checks']['ten']=hd.checks()
     model['checks']['joint']=joint.checks()+hd.checks()

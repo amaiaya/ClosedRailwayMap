@@ -32,9 +32,11 @@ with (ROOT/'research/landmarks.csv').open(encoding='utf8') as src:
     sites=list(csv.DictReader(src))
 markers=[f for f in gj['features'] if f['geometry']['type']=='Point' and 'id' not in f['properties']]
 assert len(pts)==8+len(sites) and len(markers)==len(sites)
-bridges={'beidou':65,'rail75':75,'pier76':76,'pier93':93,'pier97':97,'pier99':99}
-assert len(sites)==len(bridges)
-assert {r['key']:r['label'] for r in sites}=={k:f'{n}号桥' for k,n in bridges.items()}
+bridges={'pier40':40,'pier42':42,'beidou':65,'rail75':75,'pier76':76,'pier93':93,'pier97':97,'pier99':99}
+labels={r['key']:r['label'] for r in sites}
+assert len(labels)==len(set(labels.values()))==len(sites)
+assert all(labels[key]==f'{number}号桥' for key,number in bridges.items())
+assert labels['changhong']=='长虹村碉堡群'
 names=read('sujia_detail.kml').findall('.//{*}Placemark[{*}Point]/{*}name')
 assert len(names)==len(pts)
 for r,f,c,name in zip(sites,markers,pts[8:],names[8:]):
@@ -44,6 +46,13 @@ for r,f,c,name in zip(sites,markers,pts[8:],names[8:]):
     assert [float(r['lon']),float(r['lat'])]==f['geometry']['coordinates']==list(map(float,c.text.split(',')[:2]))
 s=shape(ll)
 assert s.is_simple and s.is_valid and np.isfinite(ll).all()
+# Measure only after reading the independent landmark coordinates.
+offsets=[]
+for site in sites:
+    p=Point(*project.transform(float(site['lon']),float(site['lat'])))
+    q=s.interpolate(s.project(p))
+    offsets.append([site['label'],f'{p.distance(q):.1f}',f'{p.x-q.x:.1f}',f'{p.y-q.y:.1f}'])
+write('research/landmark_offsets.csv','label distance_m east_m north_m',offsets)
 d=np.diff(k)*1000
 assert min(d)>0 and max(d)<40.05
 data=json.loads((ROOT/'maps/osm.json').read_text(encoding='utf8'))
@@ -71,7 +80,7 @@ report=f"""# 离线验证
 
 - 简版一条连续线，共 {len(ll)} 点，WGS84 椭球测地线累计 {k[-1]:.6f} km。最大相邻间隔 {max(d):.2f} m。无相邻重复点及平面自交。
 - 详版 {len(detail)} 段首尾相接。拼回后与简版、GPX、GeoJSON 的经纬度逐点一致。八个站点与对应轨迹采样点在取整误差内重合。
-- {len(sites)} 个参照地物的网页定位标识唯一，详版 KML 和 GeoJSON 名称、坐标与[参照地物表](landmarks.csv)一致。
+- {len(sites)} 个参照地物的网页定位标识唯一，详版 KML 和 GeoJSON 名称、坐标与[参照地物表](landmarks.csv)一致。另列[点到复原线的距离](landmark_offsets.csv)，东西和南北分量以线上最近点为原点，向东、向北为正。
 - 与选取的现代京杭大运河中心线相交两次。定量结果见 [水系检查](crossings.csv)。
 - 检测覆盖文件解析、内部一致性与所选水系数据。不能据此确认历史桥位、站房或应用实际导入效果。
 """

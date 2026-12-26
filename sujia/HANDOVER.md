@@ -4,7 +4,7 @@
 
 ## 线路和证据
 
-[主线](output/sujia.kml)有 2689 点、28 个分段、8 站、6 个参照点，长 74.231312 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
+[主线](output/sujia.kml)有 2689 点、28 个分段、8 站、9 个参照点，长 74.231312 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
 
 [线路输入](research/joint/tangents.csv)按里程递增。WGS84 行的 x、y 为经纬度，H20、H21 行为各自图幅的 1200 × 940 局部坐标。西侧加绘允许负横坐标。修改后运行 `python scripts/joint.py --write` 更新 [alignment.csv](research/alignment.csv)。有图段统一用联界图 H21 记录切线点，H20 清绘图用于辅助对照。半径为试拟值。站名、参考里程、证据与区间分别维护在 [input.csv](stations/input.csv)、[segments.csv](research/segments.csv) 和 [landmarks.csv](research/landmarks.csv)。
 
@@ -32,7 +32,9 @@ python scripts/osm_map.py
 
 ## 本地预览
 
-参照地物只收录有独立位置依据的铁路遗存或相关实物。水系计算交点留在 crossings.csv，车站方位线索写入站址或分段说明。网页默认显示参照地物，定位菜单与链接共用 landmarks.csv 的 key 列。桥名和位置写入 note，label 只写桥号。可打开[65号桥](http://127.0.0.1:8000/#satellite-beidou)、[75号桥](http://127.0.0.1:8000/#satellite-rail75)、[76号桥](http://127.0.0.1:8000/#satellite-pier76)、[93号桥](http://127.0.0.1:8000/#satellite-pier93)、[97号桥](http://127.0.0.1:8000/#satellite-pier97)和[99号桥](http://127.0.0.1:8000/#satellite-pier99)，切换到江浙联界图比较线位。变更模型后复算[北斗桥与史家浜](imagery/README.md#北斗桥与史家浜短轨)、[王江泾与东方桥](imagery/README.md#王江泾与东方桥)、[晓星化纤北侧](imagery/README.md#晓星化纤北侧)及[车站河](imagery/README.md#东方路与车站河)六个参照点到主线的距离，并同步更新说明。
+参照地物只收录有独立位置依据的铁路遗存或相关实物。水系计算交点留在 crossings.csv，车站方位线索写入站址或分段说明。网页默认显示参照地物，定位菜单与链接共用 landmarks.csv 的 key 列。编号桥的 label 只写桥号，别名和位置写入 note。建筑群以名称标注。变更模型后用 audit.py 复算[点到线的距离及方向](research/landmark_offsets.csv)，同步核对[影像判读](imagery/README.md)和弹窗。尤其注意[彻浦港与白龙桥港](imagery/README.md#彻浦港与白龙桥港)两处候选墩位相对线路的共同偏差。
+
+本地核对可直达[40号桥](http://127.0.0.1:8000/#satellite-pier40)、[42号桥](http://127.0.0.1:8000/#satellite-pier42)、[65号桥](http://127.0.0.1:8000/#satellite-beidou)、[75号桥](http://127.0.0.1:8000/#satellite-rail75)、[76号桥](http://127.0.0.1:8000/#satellite-pier76)、[长虹村碉堡群](http://127.0.0.1:8000/#satellite-changhong)、[93号桥](http://127.0.0.1:8000/#satellite-pier93)、[97号桥](http://127.0.0.1:8000/#satellite-pier97)、[99号桥](http://127.0.0.1:8000/#satellite-pier99)。切换到江浙联界图比较线位。
 
 ```bash
 python scripts/webmap.py --out ../dist

@@ -142,8 +142,8 @@
       <Placemark>
         <name>11 · B 南下白龙桥村</name>
         <description>较有依据｜模型 26.197–28.762 km
-益郎浜图西侧铁路由东南转南。以运河西岸黑白铁路符号为准。
-依据 H21 R04 R05（见资料表）</description>
+益郎浜图西侧铁路由东南转南，经彻浦港 40 号桥。南岸候选墩位在复原线以西约 29 米。
+依据 H21 R05 R19 V2（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -153,8 +153,8 @@
       <Placemark>
         <name>12 · B 云龙大桥西堍</name>
         <description>较有依据｜模型 28.762–29.939 km
-沿益郎浜图铁路穿过横港。云龙大桥西侧有两对铁路桥墩，北跨彻浦港，南跨白龙桥港，具体桥号与墩位待核。
-依据 H21 R04 R05（见资料表）</description>
+沿益郎浜图铁路南下，经白龙桥港 42 号桥。北岸候选墩位与 40 号桥同向偏西约 29 米，未以两点调整线位。
+依据 H21 R04 R05 R19 V2（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -252,8 +252,8 @@
       <Placemark>
         <name>21 · B 盛泽至群铁村</name>
         <description>较有依据｜模型 53.362–56.858 km
-经盛泽镇图东北角接王江泾镇图，循铁路带至七五号桥。炮楼旁短轨作位置参照，是否原位待核。
-依据 H21 H20 R14 V3 V2（见资料表）</description>
+经盛泽镇图东北角接王江泾镇图，循铁路带至七五号桥。炮楼旁的纪念短轨只作位置参照。
+依据 H21 H20 R14 R31 V3 V2（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -263,8 +263,8 @@
       <Placemark>
         <name>22 · B 史家浜至王江泾</name>
         <description>较有依据｜模型 56.858–59.803 km
-清绘图标出七六號橋，联界图可辨跨运河铁路与王江泾站场。东岸桥墩用于独立核对。过河后南转，取站名注记旁双线中轴。
-依据 H21 H20 R09 R10 R23 R25（见资料表）</description>
+清绘图标出七六號橋，联界图可辨跨运河铁路与王江泾站场。东岸墩体和长虹村碉堡群分别用于核对桥位和站场范围。过河后南转，取站名注记旁双线中轴。
+依据 H21 H20 R09 R10 R21 R23 R25（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -416,6 +416,22 @@
     <Folder>
       <name>参照地物</name>
       <Placemark>
+        <name>40号桥</name>
+        <description>彻浦桥。云龙大桥西堍以北，跨彻浦港，近九里石塘南端。《益郎浜》标“四十號橋”。取国道辅道西侧、南岸伸入水中的矩形墩体作候选点，距复原线向西约 29 米。北岸有树木遮挡。
+依据 H21 R05 R19 R29 V2 V3</description>
+        <Point>
+          <coordinates>120.668863,31.121086,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>42号桥</name>
+        <description>白龙桥，跨白龙桥港（五方港），在白龙桥村与友谊村交界。《益郎浜》标“四二號橋”。取北岸厂房前伸入水中的矩形墩体作候选点，距复原线向西约 29 米。南岸菜地和两岸收窄处与踏查照相符。
+依据 H21 R04 R05 R19 R29 V2 V3</description>
+        <Point>
+          <coordinates>120.668603,31.106761,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>65号桥</name>
         <description>平望北斗桥，又称钵头桥。标记取遗址公园圆形广场内的混凝土拱桥中心。桥号按《吴江日报》记为 65 号，另有报道记为 64 号。复原线在桥体以西约 36 米。
 依据 R05 R06 R13 R20 V3 V2</description>
@@ -425,8 +441,8 @@
       </Placemark>
       <Placemark>
         <name>75号桥</name>
-        <description>盛泽镇群铁村史家浜。标记取西炮楼西北侧约 25 米长的短轨中点，距复原线约 22 米。短轨的铺设年代及原位关系待核，不能据此确定桥墩位置。
-依据 R13 R14 V3 V2</description>
+        <description>盛泽镇群铁村史家浜。日军西炮楼守桥，东炮楼守线。标记取炮楼北侧约 25 米长的短轨中点，距复原线约 22 米。据村方受访者，2002 年修复炮楼时在原址铺设旧轨作纪念。铺轨轴线待核，不能据此确定桥墩位置。
+依据 R13 R14 R31 V3 V2</description>
         <Point>
           <coordinates>120.695264,30.901666,0</coordinates>
         </Point>
@@ -437,6 +453,14 @@
 依据 H20 H21 R09 R23 R25 V3 V2</description>
         <Point>
           <coordinates>120.707879,30.897001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>长虹村碉堡群</name>
+        <description>王江泾旧站旁，北虹东路北侧。日军为守站修建三座碉堡和营房。标记取北部营房东南角的圆形碉堡，另两座在营房西北角和南侧。可核对站场范围，不能据此确定股道中心。
+依据 R21 R11 F4 V3 V2</description>
+        <Point>
+          <coordinates>120.712999,30.886056,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>

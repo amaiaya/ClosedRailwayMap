@@ -6,25 +6,27 @@
 
 ## 历史地图叠加
 
-[下载交互地图 HTML](https://github.com/amaiaya/ClosedRailwayMap/raw/refs/heads/main/sujia/maps/sujia_osm.html)，用浏览器打开。选择「全线旧图」查看 1959 年印刷的美军地形图，或选择「嘉兴旧图」查看王江泾到嘉兴的浙江五万分一图。嘉兴旧图已按图幅边界南北拼接。两条滑块分别控制旧图与复原主线的不透明度。可在新旧配准之间切换，点「配准偏差」查看五处检查点，点米数放大，点「查看整图」返回。「县城图 · 1936」提供 1∶1 万《嘉兴县治》和三处单独的检查点。所有底图均可离线使用。详见[处理方法](HANDOVER.md#历史地图叠加)。
+点「盛泽对照」查看[盛泽至王江泾的分歧](research/shengze/README.md)。红线为现有主线，青线为浙江五万分一图上的铁路判读线。模型盛泽站距后者约 1.21 公里，跨运河后差距缩小。本轮未移动主线。[另存的对照 KML](output/shengze_h7.kml)仅用于比对。
+
+选择「全线旧图」查看 1959 年印刷的美军地形图，或选择「嘉兴旧图」查看王江泾到嘉兴的浙江五万分一图。嘉兴旧图已按图幅边界南北拼接。两条滑块分别控制旧图与复原主线的不透明度。可在新旧配准之间切换，点「配准偏差」查看五处检查点，点米数放大，点「查看整图」返回。「县城图 · 1936」提供 1∶1 万《嘉兴县治》和三处单独的检查点。网页按需加载旧图。详见[处理方法](HANDOVER.md#历史地图叠加)。
 
 ## 本次修订 · 王江泾至嘉兴
 
 浙江五万分一地形图显示，铁路出王江泾后沿运河东岸南行，随后向东南折出。修订线相对上版最大向西移约 600 米。王江泾至嘉兴段增加约 110 米，仍比文献短 532 米。[重新配准并查核日本地图](research/jiaxing/registration.md)后，五处检查点与五万分一旧图相差约 39–233 米，实际轨道中心误差未知。
 
-[旧图、遗迹与配准记录](research/jiaxing/README.md) · [四线对照 KML](output/jiaxing_comparison.kml) · [交互地图](maps/sujia_osm.html) 选择「嘉兴对照」，紫红虚线为上版，绿点线为旧图直接配准结果。
+[旧图、遗迹与配准记录](research/jiaxing/README.md) · [四线对照 KML](output/jiaxing_comparison.kml)。网页选择「嘉兴对照」，紫红虚线为上版，绿点线为旧图直接配准结果。
 
 [![王江泾至嘉兴，新旧线位及两处历史地图局部](maps/jiaxing_comparison.png)](maps/jiaxing_comparison.png)
 
 ## OSM 线路地图
 
-[交互地图（下载 HTML）](maps/sujia_osm.html) · [高清全线图](maps/sujia_osm.png) · [工作交接与分析过程](HANDOVER.md)
+[高清全线图](maps/sujia_osm.png) · [工作交接与分析过程](HANDOVER.md)
 
 图中彩线为推定的历史正线，浅色道路、水系与灰色铁路为现代参照。站名旁的数字是文献累计公里。底图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
 
 [![苏嘉铁路在现代 OpenStreetMap 底图上的推定线位，含八站、运河及桥址参照](maps/sujia_osm.png)](maps/sujia_osm.png)
 
-在 GitHub 打开交互地图文件页，选择 **Download raw file**，用浏览器打开下载的 HTML。默认可离线缩放、定位车站、点选线段查看依据。选择「盛泽两案」对比南北走向，开启「在线 OSM」可联网查看街道级细节。
+「图层」中可另开盛泽北案、嘉兴对照线和在线 OSM 详图。
 
 ## 其他文件
 
@@ -84,6 +86,7 @@ python scripts/jiaxing.py
 python scripts/jiaxing_map.py
 python scripts/map.py
 python scripts/osm_map.py
+python scripts/shengze.py
 python scripts/webmap.py
 ```
 

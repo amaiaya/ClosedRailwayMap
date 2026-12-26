@@ -1,6 +1,6 @@
 # 王江泾到嘉兴，旧铁路在哪里离开运河？
 
-2026-12-26 第二次复原 · [主线 KML](../../output/sujia.kml) · [四线对照 KML](../../output/jiaxing_comparison.kml) · [交互图](../../maps/sujia_osm.html) · [交接说明](../../HANDOVER.md)
+2026-12-26 第二次复原 · [主线 KML](../../output/sujia.kml) · [四线对照 KML](../../output/jiaxing_comparison.kml) · [盛泽对照](../shengze/README.md) · [交接说明](../../HANDOVER.md)
 
 **最新进展**　[嘉兴再配准与日本地图查核](registration.md)记录 1∶1 万《嘉兴县治》、外邦图覆盖范围、分幅试验和五点复核。下文保留首轮计算，网页已可切换两版配准。四线对照 KML 延续首轮参数。
 

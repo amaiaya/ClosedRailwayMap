@@ -4,11 +4,17 @@
 
 1936 年通车，沿线八站。文献全长 74.440 公里，复原主线长 74.205 公里。坐标为 WGS84，含推定区间。
 
-**[下载离线交互地图](https://github.com/amaiaya/ClosedRailwayMap/raw/refs/heads/main/sujia/maps/sujia_osm.html)**　·　[主线 KML](sujia/output/sujia.kml)　·　[GPX](sujia/output/sujia.gpx)　·　[线路与史料](sujia/README.md)　·　[工作交接](sujia/HANDOVER.md)
+**[主线 KML](sujia/output/sujia.kml)**　·　[GPX](sujia/output/sujia.gpx)　·　[线路与史料](sujia/README.md)　·　[工作交接](sujia/HANDOVER.md)
 
-[![苏嘉铁路地图（前版界面），左侧可选历史图幅并调节不透明度](sujia/maps/web_preview.jpg)](sujia/maps/sujia_osm.html)
+### 盛泽至王江泾
 
-下载 HTML 后用浏览器打开，地图、旧图、线路和 KML 均已内置。在手机上点「图层」展开更多选项。
+[旧图与主线的分歧](sujia/research/shengze/README.md) · [两条线对照 KML](sujia/output/shengze_h7.kml) · [全线静态地图](sujia/maps/sujia_osm.png)
+
+[![盛泽站候选点距旧图铁路约 1210 米，过运河后两线逐渐靠拢](sujia/research/shengze/comparison.jpg)](sujia/research/shengze/README.md)
+
+### 交互地图
+
+在网页点「盛泽对照」查看两条线和四处差距。原北案仍可在「图层」中开启。网页由[构建脚本](sujia/scripts/webmap.py)生成，底图按需加载。站点构建结果不入库。
 
 | 视图 | 适合查看 |
 |---|---|
@@ -22,7 +28,5 @@
 嘉兴旧图支持「上版配准」和「新版配准」原位切换。五处检查点的均方根偏差由 164 米降至 155 米，城图另三处约 48 米。
 
 拖动「旧图不透明度」在现代与历史底图之间比较。0% 隐藏旧图，100% 显示旧图原色。「主线不透明度」单独控制线路与白色描边。嘉兴旧图下点「查看整图」回到两幅全景，点「配准偏差」检查图上错位，点击米数放大。站名和对照线另行开关。「嘉兴对照」会额外显示上一版复原线及旧图直接配准的线迹。详见[配准方法与误差](sujia/research/jiaxing/README.md)。
-
-静态网站入口为 [index.html](index.html)。本地单文件使用请直接打开 [sujia_osm.html](sujia/maps/sujia_osm.html)。
 
 底图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依 ODbL 提供。浙江图层 © 中央研究院，仅作非商业研究节选。影像、文献与图件各自的署名和许可见[来源说明](sujia/references/README.md)。

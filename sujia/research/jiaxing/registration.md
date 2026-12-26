@@ -1,6 +1,6 @@
 # 嘉兴旧图再配准与日本地图查核
 
-2026-12-26 · [下载交互地图](https://github.com/amaiaya/ClosedRailwayMap/raw/refs/heads/main/sujia/maps/sujia_osm.html) · [前期线位考证](README.md) · [交接](../../HANDOVER.md)
+2026-12-26 · [盛泽对照](../shengze/README.md) · [前期线位考证](README.md) · [交接](../../HANDOVER.md)
 
 本轮更新网页图层，保留 0fb53e1 中的复原主线、KML 和 GPX。查看嘉兴站时，先选「县城图 · 1936」，把主线降至约 40%，在沪杭线东北咽喉处比较曲线。查看王江泾时，选「嘉兴旧图」和「配准偏差」，再切换「上版配准」与「新版配准」。数字表示同一地物在旧图与今图之间的距离。
 
@@ -57,10 +57,11 @@
 
 ## 四、离线复算
 
-以下两条命令在 sujia 目录依次运行。
+以下命令在 sujia 目录依次运行。
 
 ```sh
 python scripts/registration.py
+python scripts/shengze.py
 python scripts/webmap.py
 ```
 

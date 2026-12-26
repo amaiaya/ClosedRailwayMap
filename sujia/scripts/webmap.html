@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>苏嘉铁路 · 旧线地图 | ClosedRailwayMap</title>
-<style>/*CSS*/</style>
+<link rel="stylesheet" href="leaflet.css">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#183b40;background:#fbfaf5;font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
 header,.row,nav,.tabs,.title{display:flex;align-items:center;gap:10px}header{padding:14px 24px;color:white;background:#103839;min-height:72px;justify-content:space-between}
@@ -33,7 +33,7 @@ input{accent-color:#056960;cursor:pointer}input[type=range]{min-width:0;width:10
 </style>
 </head>
 <body>
-<header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 31L12 23M30 31L24 23M9 28H27"/><rect x="6" y="3" width="24" height="21" rx="5"/><path d="M7 14H29M18 3V14M10 19H14M22 19H26"/></svg><h1>苏嘉铁路</h1><small>1936 年旧线复原　 /　ClosedRailwayMap</small></div><a id="save" download="sujia.kml">下载 KML</a></header>
+<header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 31L12 23M30 31L24 23M9 28H27"/><rect x="6" y="3" width="24" height="21" rx="5"/><path d="M7 14H29M18 3V14M10 19H14M22 19H26"/></svg><h1>苏嘉铁路</h1><small>1936 年旧线复原　 /　ClosedRailwayMap</small></div><a id="save" href="sujia.kml" download="sujia.kml">下载 KML</a></header>
 <main><aside aria-label="地图工具">
 <div class="route"><strong>吴县（苏州） → 嘉兴</strong><p>全线 8 站　·　推定 74.205 km　·　WGS84</p></div>
 <section>
@@ -46,7 +46,7 @@ input{accent-color:#056960;cursor:pointer}input[type=range]{min-width:0;width:10
 <p id="evidence" hidden><b>● 旧图</b> 与 <strong>● 现代</strong> 以实距连线。点击米数放大检查点。</p>
 </section>
 <section><h2>快速定位</h2>
-<nav><button id="all">全线</button><button id="sz">盛泽两案</button><button id="jx">嘉兴对照</button><button id="toggle" aria-controls="options" aria-expanded="false">图层</button></nav>
+<nav><button id="all">全线</button><button id="sz">盛泽对照</button><button id="jx">嘉兴对照</button><button id="toggle" aria-controls="options" aria-expanded="false">图层</button></nav>
 <div id="stationBox"><select id="stations" aria-label="定位车站"><option value="">定位车站　/　八站里程</option></select></div>
 </section>
 <div id="options">
@@ -56,22 +56,25 @@ input{accent-color:#056960;cursor:pointer}input[type=range]{min-width:0;width:10
 <label><input type="checkbox" id="land">参照地物</label>
 <label><input type="checkbox" id="alt">盛泽北案</label>
 <label><input type="checkbox" id="jh">嘉兴对照线</label>
+<label><input type="checkbox" id="sztrace">盛泽旧图线</label>
 <label><input type="checkbox" id="online">在线 OSM</label></div>
 <p id="key" hidden></p></section>
 <div id="info"><h2>线位依据</h2>
 <div class="legend"><span style="--c:#1274b6">路基有据</span><span style="--c:#de8318">走向推定</span><span style="--c:#ba435b">位置待核</span></div>
 <p class="sub">点选线路和车站查看史料依据。旧图存在偏移，线路为推定位置。</p>
-<p class="sub"><a href="https://github.com/amaiaya/ClosedRailwayMap/tree/main/sujia/research/jiaxing" target="_blank" rel="noopener">嘉兴配准记录</a>　<a href="https://github.com/amaiaya/ClosedRailwayMap/tree/main/sujia/references" target="_blank" rel="noopener">史料目录</a></p></div>
+<p class="sub"><a href="https://github.com/amaiaya/ClosedRailwayMap/tree/main/sujia/research/jiaxing" target="_blank" rel="noopener">嘉兴配准记录</a>　<a href="https://github.com/amaiaya/ClosedRailwayMap/tree/main/sujia/research/shengze" target="_blank" rel="noopener">盛泽偏差</a>　<a href="https://github.com/amaiaya/ClosedRailwayMap/tree/main/sujia/references" target="_blank" rel="noopener">史料目录</a></p></div>
 </div></aside>
 <div id="map" aria-label="苏嘉铁路交互地图"></div><div id="warning" role="status" hidden></div>
 </main>
-<script>/*LIB*/</script>
+<script src="leaflet.js"></script>
 <script>
-const data=/*INSERT_MODEL*/;
+fetch('map.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+ .then(start).catch(()=>{const msg=document.getElementById('warning');msg.hidden=false;msg.textContent='线路数据加载失败，请刷新网页。'});
+function start(data){
 const el=id=>document.getElementById(id);
-el('save').href='data:application/vnd.google-earth.kml+xml;base64,'+data.kml;
+
 function warn(t){el('warning').textContent=t;el('warning').hidden=false}
-if(!window.L)warn('无法加载地图，请重新下载完整 HTML。');
+if(!window.L)warn('无法加载地图，请刷新网页。');
 else {
 const map=L.map('map',{zoomSnap:.1,zoomDelta:.5,maxZoom:19,minZoom:7,zoomControl:false});
 L.control.zoom({position:'topright'}).addTo(map);
@@ -82,11 +85,18 @@ for(const [pane,order] of [['paper',170],['history',290]]){
 }
 function raster(id,pane,source){
  const {src,bounds}=data.rasters[id];
- return L.imageOverlay(src,bounds,{pane,attribution:source,alt:''}).on('error',()=>warn('地图图像加载失败，请用支持 WebP 的浏览器打开完整文件。'))
+ return L.imageOverlay(src,bounds,{pane,attribution:source,alt:''}).on('error',()=>warn('地图图像加载失败，请刷新网页。'))
 }
 const backdrop=raster('base','paper',credit).addTo(map);
-const context=raster('context','paper',credit).addTo(map);
-const detail=raster('detail','paper',credit).addTo(map);
+const context=raster('context','paper',credit).setZIndex(2);
+const detail=raster('detail','paper',credit).setZIndex(3);
+function updateBackground(){
+ for(const [layer,min] of [[context,12],[detail,13]]){
+  if(map.getZoom()>=min&&map.getBounds().intersects(layer.getBounds()))layer.addTo(map);
+  else layer.remove()
+ }
+}
+map.on('moveend',updateBackground);
 const sheets={city:raster('city','history','浙江省陆地测量局 · 1936 年 3 月《嘉兴县治》'),prior:raster('prior','history','© 中央研究院 CCTS · 浙江五万分一图'),ams:raster('ams','history','AMS 1959 · UT Austin'),h7:raster('h7','history','© 中央研究院 CCTS · 浙江五万分一图')};
 const notes={modern:'现代 OpenStreetMap 底图。切回旧图可保留上次的不透明度。',ams:'1959 年印刷 · 美军 1∶25 万地形图。红色道路不代表旧铁路。',h7:'浙江 1∶5 万 · 顺时针 0.63°。5 处检查点相差 39–233 米，图边精度未知。',prior:'上版 1∶5 万 · 顺时针 0.89°。同样 5 处相差 67–247 米。',city:'1936 年 3 月《嘉兴县治》1∶1 万 · 逆时针 0.17°。3 处相差 36–57 米。'};
 const railPane=map.createPane('rail');
@@ -132,6 +142,7 @@ function selectSheet(id,locate=false){
  el('prior').hidden=id==='city';
  el('prior').textContent=id==='prior'?'新版配准':'上版配准';
  sheet=id;alignment=groups[id]||groups.h7;
+ drawShengze(id==='prior'?'prior':'h7');
  h7trace.setLatLngs((id==='prior'?data.original:data.historical).map(latlon));
  for(const key of Object.keys(notes))el(key).setAttribute('aria-pressed',String(key===id||key==='h7'&&id==='prior'));
  if(keep)toggleErrors(true);
@@ -158,13 +169,13 @@ base.on('tileerror',()=>{
 });
 L.control.scale({imperial:false}).addTo(map);
 const layers={},stations=[],latlon=([x,y])=>[y,x];
-for(const id of ['line','alt','land','st','jh']){
+for(const id of ['line','alt','land','st','jh','sztrace']){
  const group=layers[id]=L.featureGroup();
  el(id).onchange=()=>{
   if(el(id).checked)group.addTo(map);else group.remove();
   if(id==='line')routeOpacity();
-  el('key').hidden=!el('jh').checked&&!el('alt').checked;
-  el('key').textContent=(el('alt').checked?'紫色虚线为盛泽北案。':'')+(el('jh').checked?'紫红虚线为上版，绿点线为旧图直接配准。':'');
+  el('key').hidden=!el('jh').checked&&!el('alt').checked&&!el('sztrace').checked;
+  el('key').textContent=(el('sztrace').checked?'青色为盛泽旧图判读线，距离表示模型点到线的最短距离。':'')+(el('alt').checked?'紫色虚线为盛泽北案。':'')+(el('jh').checked?'紫红虚线为上版，绿点线为旧图直接配准。':'');
   if(layers.st)layers.st.bringToFront();
  };
  el(id).onchange();
@@ -213,19 +224,43 @@ for(const [key,points] of Object.entries(data.checks))for(const c of points){
  for(const layer of [segment,...ends])layer.on('click',zoomCheck);
  pin.getTooltip().on('click',zoomCheck);
 }
+function drawShengze(id){
+ const sz=data.sz[id],group=layers.sztrace;
+ group.clearLayers();
+ const points=sz.trace.map(latlon);
+ L.polyline(points,{color:'white',weight:7,interactive:false}).addTo(group);
+ L.polyline(points,{color:'#006561',weight:4,smoothFactor:0}).bindPopup('盛泽至王江泾 · H7 五万分一图直接判读，未做局部纠偏。').addTo(group);
+ for(const r of sz.gaps){
+  if(!['S5','P06','B75','S6'].includes(r.id))continue;
+  const p=latlon(r.track),q=latlon(r.historic);
+  const l=L.polyline([p,q],{color:'#34253d',weight:2.5,dashArray:'4 5'}).addTo(group);
+  const pin=L.circleMarker(q,{radius:5,color:'#fff',weight:2,fillColor:'#006561',fillOpacity:1}).addTo(group);
+  pin.bindTooltip(r.distance+' m',{direction:r.id==='S6'?'right':'top',permanent:true,offset:[0,0],opacity:1,className:'errorLabel'});
+  for(const a of [l,pin])a.bindPopup(card(r.name,'现有模型点距旧图线迹 '+r.distance+' 米。','旧图在盛泽缺少局部控制点，差距不等于轨道的实际定位误差。'))
+ }
+}
 function off(id){el(id).checked=false;el(id).onchange()}
-el('jx').onclick=()=>{selectSheet('h7');toggleErrors(false);off('alt');show('line');show('jh');show('st');fit(layers.jh)};
+el('jx').onclick=()=>{off('sztrace');selectSheet('h7');toggleErrors(false);off('alt');show('line');show('jh');show('st');fit(layers.jh)};
 function fit(group){map.closePopup();el('stations').value='';map.fitBounds(group.getBounds(),{paddingTopLeft:[90,44],paddingBottomRight:[59,45],animate:false})}
-el('all').onclick=()=>{if(groups[sheet])selectSheet('ams');off('jh');show('line');el('alt').checked=false;el('alt').onchange();fit(layers.line)};
-el('sz').onclick=()=>{if(groups[sheet])selectSheet('ams');off('jh');show('line');show('alt');show('st');map.closePopup();el("stations").value="";map.fitBounds(layers.alt.getBounds().extend(stations[5].getLatLng()),{paddingTopLeft:[35,55],paddingBottomRight:[92,45],animate:false})};
-el('stations').onchange=event=>{if(event.target.value==='')return;show('st');if(groups[sheet]&&+event.target.value<(sheet==='city'?7:6))selectSheet('ams');const m=stations[+event.target.value];map.setView(m.getLatLng(),el('online').checked?15:sheet==='city'?15:groups[sheet]?14:12.7,{animate:false});m.openPopup()};
-selectSheet('ams');el('all').onclick();
-if(location.hash==='#city')selectSheet('city',true);
-if(location.hash==='#h7')el('jx').onclick();
-if(location.hash==='#station'){
- selectSheet('city');map.setView([30.7704,120.7614],15.6);
- el('opacity').value=81;opacity();el('routeOpacity').value=62;routeOpacity();off('st')
+el('all').onclick=()=>{off('sztrace');if(groups[sheet])selectSheet('modern');off('jh');show('line');el('alt').checked=false;el('alt').onchange();fit(layers.line)};
+el('sz').onclick=()=>{
+ off('jh');off('alt');selectSheet('h7');toggleErrors(false);
+ show('line');show('sztrace');show('st');fit(layers.sztrace)
+};
+el('stations').onchange=event=>{if(event.target.value==='')return;show('st');if(groups[sheet]&&+event.target.value<(sheet==='city'?7:5))selectSheet('ams');const m=stations[+event.target.value];map.setView(m.getLatLng(),el('online').checked?15:sheet==='city'?15:groups[sheet]?14:12.7,{animate:false});m.openPopup()};
+function locate(){
+ if(location.hash==='#shengze')el('sz').onclick();
+ else if(location.hash==='#city'){off('sztrace');selectSheet('city',true)}
+ else if(location.hash==='#h7')el('jx').onclick();
+ else if(location.hash==='#station'){
+  off('sztrace');selectSheet('city');map.setView([30.7704,120.7614],15.6);
+  el('opacity').value=81;opacity();el('routeOpacity').value=62;routeOpacity();off('st')
+ }else{selectSheet('modern');el('all').onclick()}
+}
+window.addEventListener('hashchange',locate);
+locate();
 }
 }
 </script>
-</body></html>
+</body>
+</html>

@@ -1,7 +1,12 @@
-"""Rebuild the single-file interactive map. No network access needed at build time."""
+"""Build the multi-file web app outside the tracked source tree."""
+import argparse, shutil
 from pathlib import Path
 import json,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--out', type=Path, default=root.parent/'dist')
+dest=parser.parse_args().out.resolve()
+dest.mkdir(parents=True,exist_ok=True)
 data=json.loads((root/'output/sujia.geojson').read_text('utf8'))['features']
 assert len(data)==42 and len([r for r in data if 'id' in r['properties']])==8
 doc=ET.parse(root/'output/shengze_comparison.kml')
@@ -16,7 +21,9 @@ trace=[geo(reproject(complex(int(r['x']),int(r['y'])))).round(7).tolist() for r 
 model.update(previous=old.tolist(),historical=trace[3:],original=raw[3:].round(7).tolist(),site=site.tolist())
 model['checks']={name:checks(pts,transform(fit)) for name,pts,fit in
                  [('h7',revised,revised),('prior',revised,first),('city',city,city)]}
-import base64,io
+from shengze import mapped,gaps
+model['sz']={key:dict(trace=mapped(edition).round(7).tolist(),gaps=gaps(edition))
+             for key,edition in [('h7',revised),('prior',first)]}
 from PIL import Image
 from pyproj import Transformer
 from geometry import CRS
@@ -40,26 +47,24 @@ def base_map(name,x0,y0,step):
             mesh.append(((x,y,u,v),uv(x,y)+uv(x,v)+uv(u,v)+uv(u,y)))
     return im.transform((w,h),Image.Transform.MESH,mesh,Image.Resampling.BICUBIC,fillcolor='#e6ebe7'),bounds
 
-def layer(pair,quality):
+def layer(name,pair,quality):
     im,bounds=pair
-    buf=io.BytesIO()
-    im.save(buf,'WEBP',quality=quality,method=5)
-    return dict(bounds=bounds,src='data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode())
+    src=name+'.webp'
+    im.save(dest/src,'WEBP',quality=quality,method=5)
+    return dict(bounds=bounds,src=src)
+
 model['rasters']={
-    'base':layer(base_map('osm_base.png',-21600,40200,32),84),
-    'context':layer(base_map('jiaxing_context.webp',-13000,-4000,20),86),
-    'detail':layer(base_map('jiaxing_base.png',1600,-10700,10),85),
-    'ams':layer(ams(),80),
-    'h7':layer(h7(*render_fit(revised)),79),
-    'prior':layer(h7(),73),
-    'city':layer(county(*render_fit(city)),90),
+    'base':layer('base',base_map('osm_base.png',-21600,40200,32),84),
+    'context':layer('context',base_map('jiaxing_context.webp',-13000,-4000,20),86),
+    'detail':layer('detail',base_map('jiaxing_base.png',1600,-10700,10),85),
+    'ams':layer('ams',ams(),80),
+    'h7':layer('h7',h7(*render_fit(revised)),82),
+    'prior':layer('prior',h7(),82),
+    'city':layer('city',county(*render_fit(city)),90),
 }
-model['kml']=base64.b64encode((root/'output/sujia.kml').read_bytes()).decode()
-vendor=root/'scripts/leaflet'
-css=(vendor/'leaflet.css').read_text('utf8')
-js=(vendor/'leaflet.js').read_text('utf8').split('//# sourceMappingURL')[0]
-license_text=(vendor/'LICENSE').read_text('utf8')
-target=(root/'scripts/webmap.html').read_text('utf8')
-for key,value in {'CSS':css,'LIB':'/*'+license_text+'*/\n'+js,'INSERT_MODEL':json.dumps(model,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}.items():
-    target=target.replace('/*'+key+'*/',value)
-(root/'maps/sujia_osm.html').write_text(target,encoding='utf8')
+(dest/'map.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+for name in ('leaflet.css','leaflet.js','LICENSE'):
+    shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)
+shutil.copyfile(root/'scripts'/'webmap.html',dest/'index.html')
+shutil.copyfile(root/'output'/'sujia.kml',dest/'sujia.kml')
+print('Web assets written to',dest)

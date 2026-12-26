@@ -1,6 +1,6 @@
 # 苏嘉铁路旧线复原工作交接
 
-**接手时先看** [OSM 全线图](maps/sujia_osm.png) · [交互地图](maps/sujia_osm.html) · [25 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
+**接手时先看** [OSM 全线图](maps/sujia_osm.png) · [盛泽旧图测距](research/shengze/README.md) · [25 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
 
 交接日期为 2026-12-26。上版为 [be50bc7](https://github.com/amaiaya/ClosedRailwayMap/commit/be50bc7f9a68b6e4c7efa9b5d0a4159224137da3)。本次迁移保留了初版、OSM 版、嘉兴修订版三个项目快照。独立仓库中的项目目录为 sujia/。下文命令均在该目录执行。
 
@@ -8,7 +8,7 @@
 
 目标是复原 1936 年苏嘉铁路通车时，从吴县站到嘉兴站的一条连续正线，供历史地图叠加及个人轨迹补绘。两端取站场内的估计里程基点。没有尝试还原道岔群、每条到发线或后续规划线。
 
-**优先复核沿运河段如何接入东方路。** [嘉兴专题](research/jiaxing/README.md)列出逐点差异、原始坐标、年代和残差。旧图支持离河折向东南，南段与今道路仍有数百米错位。站距仍短 532 米。第二个缺口是盛泽旧站与桥北荡的相对位置。
+**优先复核盛泽镇北和桥北荡。** [分歧记录](research/shengze/README.md)中，模型 S5 至 H7 线迹相差 1210 米，前后配准的差距只有 11 米。原北侧备选亦不能重合。其次核对沿运河段如何接入东方路。 [嘉兴专题](research/jiaxing/README.md)列出逐点差异、原始坐标、年代和残差。旧图支持离河折向东南，南段与今道路仍有数百米错位。站距仍短 532 米。
 
 | 检查项 | 基准 | 解释 |
 |---|---|---|
@@ -56,7 +56,7 @@
 ## 3. 如何用地图复查
 
 - [静态全线图](maps/sujia_osm.png)按 32 米/像素绘制。底图由江苏、浙江 OSM 数据裁剪、简化，现代水系、道路与铁路保留作参照。线色表示证据等级，站牌数字为文献公里。为方便阅读，地名标注做了避让。不能根据图片像素反推精确坐标。
-- 将 [交互图](maps/sujia_osm.html) 下载到本地，用浏览器打开。默认内置底图、Leaflet、25 段线位、17 个点和北案，无需服务器。按「盛泽两案」查看差异，再开启「参照地物」核对中和桥和炮楼。选择车站可看坐标，点线可看依据。按「嘉兴对照」可见上版、旧图直接配准线及秋泾桥网页标点。按「全线」返回并隐藏对照。
+- 网页选择「盛泽对照」查看实读的 H7 线迹与现有模型。用「图层」另开北案，再开启「参照地物」核对中和桥和炮楼。选择车站可看坐标，点线可看依据。按「嘉兴对照」可见上版、旧图直接配准线及秋泾桥网页标点。按「全线」返回并隐藏对照。
 - 内置底图是有限范围的概览，放大后会模糊。需要街道级对照时，可联网开启「在线 OSM」，这会向 OSM 请求当前视窗的瓦片。在线地图随时间更新，和归档底图可能有差异。
 - 在 GIS 中用 [sujia.geojson](output/sujia.geojson) 按 geometry 类型分开加载线与点，再叠加待验证地物。比较距离用米制投影，坐标轴始终按经度、纬度。局部投影参数见 [geometry.py](scripts/geometry.py)。
 
@@ -68,7 +68,7 @@
 
 [嘉兴南北两幅](research/jiaxing/sheets.webp) 用图幅格网拼接。[原始分块清单](research/jiaxing/sheets.csv)包含 132 个分块，中央研究院 CCTS 图像保留原版权，用于非商业历史研究。旧版 corridor.webp 仅用于复核上版裁切。新版按 [jiaxing.py](scripts/jiaxing.py) 的原控制点原点换算两幅全景的像素偏移，再按相似变换逆采样到 Web Mercator。具体范围、误差和选型见[嘉兴专题](research/jiaxing/README.md)。有原始分块时，执行 python scripts/historical.py --tiles 分块目录 可校验并重新生成全景。日常构建无需重取瓦片。用 python scripts/jiaxing_background.py 地图目录 可由两省 PBF 重建两幅全景下面的现代底图。
 
-[scripts/webmap.py](scripts/webmap.py) 将三套旧图、本地 OSM 底图、主线 KML 和 Leaflet 嵌入 HTML。浏览器的旧图层位于现代底图上方、矢量线下方。两条滑块分别改变旧图和主线所在的图层，主线的描边同步淡出。测试 0%、中间值和 100%，核对两种比较模式、离线回退及 KML 下载。网页预览为浏览器截图，重新排版后应更新。
+[scripts/webmap.py](scripts/webmap.py) 向仓库根目录下被忽略的 dist/ 输出站点，也可通过 --out 指定部署目录。网页、Leaflet、地图数据、WebP 底图和下载用 KML 各为独立文件。使用静态站点服务发布整个输出目录，仓库仅维护模板和构建输入。默认显示现代 OSM，选择旧图后请求对应图幅，嘉兴局部底图按视窗和缩放级别加载。用 #shengze、#h7、#city、#station 可直达专题。
 
 ## 4. 重跑与修改
 
@@ -83,6 +83,7 @@ python scripts/jiaxing.py
 python scripts/jiaxing_map.py
 python scripts/map.py
 python scripts/osm_map.py
+python scripts/shengze.py
 python scripts/webmap.py
 ```
 
@@ -92,7 +93,7 @@ python scripts/webmap.py
 | 补充参照物 | research/landmarks.csv、references/index.csv | 同步审查 audit.py 的点数、osm_map.py 的注记索引、webmap.py 的数量检查 |
 | 新增试线 | research/trials/ 下两个数字命名的 CSV，保留 S0–S7 | audit.py 生成试线比较、过水记录和验证报告。若更换北案，需同步调整 build.py 与 map.py 中的 06.csv |
 | 更新静态图 | maps/osm_base.png 与 output/sujia.geojson | osm_map.py 输出 sujia_osm.png。换线后复查标注偏移，避免站牌遮线 |
-| 更新交互图 | scripts/webmap.html 模板、scripts/leaflet、底图、GeoJSON 和比较 KML | webmap.py 将底图校正到 Web Mercator 后生成独立 HTML。模板中的占位符需经过脚本替换 |
+| 更新交互图 | scripts/webmap.html 模板、scripts/leaflet、底图、GeoJSON 和比较 KML | webmap.py 将底图校正到 Web Mercator 后输出多文件站点，发布 dist/ 内容 |
 
 **只改线不需要重新取 OSM。** 现代水系校验用 maps/osm.json，制图用 maps/osm_base.png，两份数据用途不同。若需要重建底图，下载 O1 两省 PBF 并按[来源总表](references/index.csv)核对哈希，放进同一目录并命名为 jiangsu.pbf、zhejiang.pbf。用 Python 3.12、osmium 4.4.0、Shapely 2.2.0 运行下列命令，随后重跑两种 OSM 制图脚本。
 

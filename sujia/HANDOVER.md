@@ -62,7 +62,7 @@
 
 ### 历史地图叠加
 
-最新变换见[嘉兴复核与日本地图查核](research/jiaxing/registration.md)。先执行 python scripts/registration.py 重算 13 组对照，再执行 python scripts/webmap.py。H7 默认用 revised.csv 的 10 个控制点，网页可原位切回原表 9 点。新增 1936 年 3 月县城图，以 city.csv 独立配准。进站弯道五个试读点支持现有走向，未据此移动主线。继续查档时应优先调阅 JACAR C11111085600 和浙江一万分一江浙联界相邻图。
+最新变换见[嘉兴复核与日本地图查核](research/jiaxing/registration.md)。先执行 python scripts/registration.py 重算 13 组对照，再执行 python scripts/webmap.py。H7 默认用 revised.csv 的 10 个控制点，网页可原位切回原表 9 点。新增 1936 年 3 月县城图，以 city.csv 独立配准。进站弯道五个试读点支持现有走向，未据此移动主线。已查阅 JACAR C11111085600 上下半图。请先读[两套五万分一图的过河分歧与一万分一馆藏目录](research/atlas/README.md)。优先查 016061 盛泽镇和 016062 王江泾镇，核对 1936 年版和 1937 年清绘图。
 
 [historical.py](scripts/historical.py) 从两张 AMS 原图读取东经 120°30′、120°45′ 与北纬 31°、31°15′ 或 30°45′ 的交点。对各幅经纬网做双线性插值，再按 Web Mercator 像素逆采样，沿北纬 31° 拼接。两图下边注均标 4-59，指印刷日期。局部纸张变形、旧测量基准和外插均会造成偏差，未用 AMS 公路线校准轨道。
 

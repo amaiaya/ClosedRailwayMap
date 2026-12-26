@@ -46,6 +46,8 @@ H10,鐵路雜誌 1936 年第 2 卷第 3 期,https://upload.wikimedia.org/wikiped
 H7a,浙江省五萬分一地形圖 · 接合索引,https://catalog.digitalarchives.tw/item/00/85/b0/1e.html,,,同名系列著录年代为1930年代。不能推及单幅或线路实测日期。
 H11,江浙聯界地形圖·嘉興縣治 1:10000,https://sjm460405.blogspot.com/2021/08/249.html,research/jiaxing/Jiaxing1936.jpg,fb13ad775a2135c99bc887c6c8fca3d7e0969ceed3c8503e1f308073bca08f2c,图录链接，哈希对应原始插图。民国二十五年三月测图，浙江省陆地测量局。
 H12,平望鎭 1:50000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH003999.jpg,research/jiaxing/TH003999-overview.jpg,,日本东北大学外邦图，1926年印。研究缩览，浙江侧留白，分块指纹见 search.txt。
-H13,第３図 嘉興－平望鎮－南潯鎮間地誌図,https://www.jacar.archives.go.jp/das/meta/C11111085600,,,第114师团作战资料缀，1937年。仅查目录和摘要。
+H13,第３図 嘉興－平望鎮－南潯鎮間地誌図,https://www.jacar.archives.go.jp/das/meta/C11111085600,,,第114师团作战资料缀，1937年。已读分拍上下图。校验值见 research/atlas/archive.sha256。
 H14,中国大陸地図集成 51-AM-4,https://d-arch.ide.go.jp/map/mokuroku/mokuroku-51-AM-4%26category-04.html,,,日本亚洲经济研究所目录，第39和40项。未判明版次。
 H15,东北大学外邦图目录范围查询,https://www.library.tohoku.ac.jp/search/detail/2261022101_gaihozu.html,research/jiaxing/gaihozu.json,b8055a7d6ae1a43efe2833423179d506760903389469dd102b4694e83fe5b07a,哈希对应37条查询记录，具体请求见 search.txt。
+H16,中央研究院 CCTS 江蘇省五萬分一地形圖,https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Jiangsu&s=ccts,,,目视检查盛泽至王江泾。来源与哈希见 research/atlas/tiles.txt。
+H17,中央研究院地圖數位典藏整合查詢系統 廣惠專案,https://map.rchss.sinica.edu.tw/,,,43 条馆藏及直达链接见 research/atlas/catalog.csv。查验目录，未取得扫描图。

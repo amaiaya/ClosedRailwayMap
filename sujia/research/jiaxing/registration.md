@@ -50,7 +50,7 @@
 | [TH003999 平望鎭](https://nakaya-geolab.com/GaihozuTiles/?imageid=TH003999.jpg) · [缩览](TH003999-overview.jpg) | 上海近傍 45 号，1∶5 万，目录 1916 年测、1926 年印。图框南至约 30°50′，浙江一带留白。 | 王江泾在框内，所在处没有可用地物。 |
 | [TH004000 嘉興縣城](https://nakaya-geolab.com/GaihozuTiles/?imageid=TH004000.jpg) · [缩览](TH004000-overview.jpg) | 上海近傍 46 号，1∶5 万，1937 年 10 月发行。见[边注](TH004000.jpg)，浙江底本为 1915 年。 | 可校读老水系，未辨出与 H7 对应的连续进站线。 |
 | [TH002923 嘉興縣](https://nakaya-geolab.com/GaihozuTiles/?imageid=TH002923.jpg) · [缩览](TH002923-overview.jpg) | 1∶10 万，1937 年 3 月发行。[边注](TH002923.jpg)追溯至浙江 1915 年、江苏 1916 年。 | 空心双线性质待查。不能用发行年推定铁路已实测。 |
-| [JACAR C11111085600](https://www.jacar.archives.go.jp/das/meta/C11111085600) · [阅览器](https://www.jacar.archives.go.jp/das/image/C11111085600) | 第114师团作战资料缀《第３図 嘉興－平望鎮－南潯鎮間地誌図》，卷期为 1937 年 11 月 5 日至 12 月 14 日。日本防卫研究所藏。目录摘要涉及道路、桥梁、运河及局部比例问题。 | 仅核对目录与文字摘要，未取得图像，比例尺、铁路标示未核。 |
+| [JACAR C11111085600](https://www.jacar.archives.go.jp/das/meta/C11111085600) · [阅览器](https://www.jacar.archives.go.jp/das/image/C11111085600) | 第114师团作战资料缀《第３図 嘉興－平望鎮－南潯鎮間地誌図》，卷期为 1937 年 11 月 5 日至 12 月 14 日。日本防卫研究所藏。目录摘要涉及道路、桥梁、运河及局部比例问题。 | 已读分拍上下图，可辨铁路大致走向，详见[图面判读与馆藏线索](../atlas/README.md)。 |
 | [JETRO 亚洲经济研究所 51-AM-4](https://d-arch.ide.go.jp/map/mokuroku/mokuroku-51-AM-4%26category-04.html) | 陆地测量部《中国大陆地图集成》目录第 39、40 项，呉江、嘉興県城。 | 查找不同版次的入口，未当作另一份实测。 |
 
 外邦图缩览由东北大学藏图的公开阅览分块拼成，供研究比较。目录和取图清单见 [search.txt](search.txt)，各行依次为文件标记、HTTP 状态、字节数、SHA-256、地址。现代影像仅供读数，不在库内转存影像。图源权利归原权利人。优先续查有修测日期和铁路符号的战时版、江浙联界相邻万分图及跨河桥台位置。

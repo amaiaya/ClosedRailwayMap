@@ -51,3 +51,6 @@ H14,中国大陸地図集成 51-AM-4,https://d-arch.ide.go.jp/map/mokuroku/mokur
 H15,东北大学外邦图目录范围查询,https://www.library.tohoku.ac.jp/search/detail/2261022101_gaihozu.html,research/jiaxing/gaihozu.json,b8055a7d6ae1a43efe2833423179d506760903389469dd102b4694e83fe5b07a,哈希对应37条查询记录，具体请求见 search.txt。
 H16,中央研究院 CCTS 江蘇省五萬分一地形圖,https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Jiangsu&s=ccts,,,目视检查盛泽至王江泾。来源与哈希见 research/atlas/tiles.txt。
 H17,中央研究院地圖數位典藏整合查詢系統 廣惠專案,https://map.rchss.sinica.edu.tw/,,,43 条馆藏及直达链接见 research/atlas/catalog.csv。查验目录，未取得扫描图。
+H18,地图114网 · 1937年一万分一浙江地形图清绘图（137幅）,https://www.ditu114.com/ditu/1386.html,,,036、037 目录与中研院对应。仅浏览公开样图。
+H18a,盛澤鎮 · 局部样图,https://www.ditu114.com/zb_users/upload/2025/08/202508171755388085235120.jpg,,c6dcbc09729e32106caca117048ff87cb161f995d65b7526167ff792d5656dbf,可见至東港及北图边。
+H18b,嘉興縣治 · 064 预览,https://www.ditu114.com/zb_users/upload/2025/08/202508171755388014186118.jpg,,e938942e530805484d79f3c0fb44904610701de5a51e7034f15e6e741d006150,网页缩图，未用于配准。

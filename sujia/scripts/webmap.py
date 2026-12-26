@@ -28,6 +28,7 @@ from PIL import Image
 from pyproj import Transformer
 from geometry import CRS
 from historical import ams,h7,county
+from jiangsu import jiangsu
 
 def base_map(name,x0,y0,step):
     """Rectify a local TM raster onto a Web Mercator grid."""
@@ -58,6 +59,7 @@ model['rasters']={
     'context':layer('context',base_map('jiaxing_context.webp',-13000,-4000,20),86),
     'detail':layer('detail',base_map('jiaxing_base.png',1600,-10700,10),85),
     'ams':layer('ams',ams(),80),
+    'h16':layer('h16',jiangsu(),85),
     'h7':layer('h7',h7(*render_fit(revised)),82),
     'prior':layer('prior',h7(),82),
     'city':layer('city',county(*render_fit(city)),90),

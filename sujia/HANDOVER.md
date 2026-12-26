@@ -68,7 +68,9 @@
 
 [嘉兴南北两幅](research/jiaxing/sheets.webp) 用图幅格网拼接。[原始分块清单](research/jiaxing/sheets.csv)包含 132 个分块，中央研究院 CCTS 图像保留原版权，用于非商业历史研究。旧版 corridor.webp 仅用于复核上版裁切。新版按 [jiaxing.py](scripts/jiaxing.py) 的原控制点原点换算两幅全景的像素偏移，再按相似变换逆采样到 Web Mercator。具体范围、误差和选型见[嘉兴专题](research/jiaxing/README.md)。有原始分块时，执行 python scripts/historical.py --tiles 分块目录 可校验并重新生成全景。日常构建无需重取瓦片。用 python scripts/jiaxing_background.py 地图目录 可由两省 PBF 重建两幅全景下面的现代底图。
 
-[scripts/webmap.py](scripts/webmap.py) 向仓库根目录下被忽略的 dist/ 输出站点，也可通过 --out 指定部署目录。网页、Leaflet、地图数据、WebP 底图和下载用 KML 各为独立文件。使用静态站点服务发布整个输出目录，仓库仅维护模板和构建输入。默认显示现代 OSM，选择旧图后请求对应图幅，嘉兴局部底图按视窗和缩放级别加载。用 #shengze、#h7、#city、#station 可直达专题。
+[scripts/webmap.py](scripts/webmap.py) 向仓库根目录下被忽略的 dist/ 输出站点，也可通过 --out 指定部署目录。网页、Leaflet、地图数据、WebP 底图和下载用 KML 各为独立文件。使用静态站点服务发布整个输出目录，仓库仅维护模板和构建输入。默认显示现代 OSM，选择旧图后请求对应图幅，嘉兴局部底图按视窗和缩放级别加载。用 #shengze、#h7、#city、#station 可直达原有专题。#h16 显示平望镇整幅，#compare 对照盛泽至王江泾两图，#bridge 定位过河处。H16 以修订版 H7 为底配准，未用于修改 KML。
+
+首次构建会从 CCTS 读取 120 块江苏图瓦片，校验后缓存在仓库根目录 dist-cache/jiangsu/，不入库。用 SUJIA_H16_CACHE 指定已有的瓦片目录可离线构建。若来源内容改变，核对新图和旧图差异后再更新指纹。见 [江苏整幅与万分之一图的新来源](research/atlas/README.md)。
 
 ## 4. 重跑与修改
 

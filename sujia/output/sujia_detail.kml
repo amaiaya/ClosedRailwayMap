@@ -263,8 +263,8 @@
       <Placemark>
         <name>22 · B 史家浜至王江泾</name>
         <description>较有依据｜模型 56.858–59.803 km
-王江泾镇图可见跨河铁路和站场。过河后南转，取站名注记旁双线中轴。
-依据 H21 H20 R09 R10（见资料表）</description>
+清绘图标出七六號橋，联界图可辨跨运河铁路与王江泾站场。东岸桥墩用于独立核对。过河后南转，取站名注记旁双线中轴。
+依据 H21 H20 R09 R10 R23 R25（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -307,8 +307,8 @@
       <Placemark>
         <name>26 · B 塘汇镇至嘉兴北</name>
         <description>较有依据｜模型 70.552–73.232 km
-沿两版塘汇镇图向南，接嘉兴县治图北部铁路及车站河。
-依据 H21 H20（见资料表）</description>
+沿两版塘汇镇图向南，在今东方桥附近跨长纤塘，接嘉兴县治图北部铁路及车站河。97 号桥墩位于东方桥下。
+依据 H21 H20 R23 R24（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -318,8 +318,8 @@
       <Placemark>
         <name>27 · B 车站河弯道</name>
         <description>较有依据｜模型 73.232–73.617 km
-联界图《嘉兴县治》可辨车站河以南的铁路弯道，线迹向西南转入沪杭线站场。曲线半径为拟合值。
-依据 H21 H20 R17（见资料表）</description>
+联界图《嘉兴县治》可辨车站河以南的铁路弯道。经 99 号桥附近向西南转入沪杭线站场，曲线半径为拟合值。
+依据 H21 H20 R23 R26（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -480,11 +480,35 @@
         </Point>
       </Placemark>
       <Placemark>
+        <name>76 号桥墩（王江泾长虹）</name>
+        <description>取京杭大运河东岸近水处的矩形墩体。清绘图标有七六號橋。复原线距此约 5 米，墩心为影像估读。可以与西北侧的运河中心线交点对照。
+依据 H20 H21 R09 R23 R25 V3 V2</description>
+        <Point>
+          <coordinates>120.707879,30.897001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>北虹大桥</name>
         <description>原站在桥东约三百米一带。
 依据 R01 R09</description>
         <Point>
           <coordinates>120.7096,30.8851,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>97 号桥墩（东方桥下）</name>
+        <description>旧称洋桥洞。东方路跨长纤塘处的桥面遮住旧墩，标记取现代桥面跨水段中部。复原线距此约 18 米，旧墩中心待核。
+依据 R23 R24 H21 H20 V1 V2 V3</description>
+        <Point>
+          <coordinates>120.759527,30.779845,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>99 号桥遗址（东方路）</name>
+        <description>取城东路口以南、东方路东侧两处疑似墩体的中点。树冠遮挡，原墩位置待现场核验。复原线距此约 11 米。2018 年纪念雕塑建在遗址旁。
+依据 R23 R26 R17 H21 H20 V3 V2</description>
+        <Point>
+          <coordinates>120.762241,30.773277,0</coordinates>
         </Point>
       </Placemark>
     </Folder>

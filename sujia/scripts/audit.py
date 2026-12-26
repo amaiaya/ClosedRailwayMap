@@ -20,7 +20,7 @@ assert np.array_equal(lines('sujia.kml')[0],ll)
 detail=lines('sujia_detail.kml')
 assert np.array_equal(join(detail),ll)
 pts=read('sujia_detail.kml').findall('.//{*}Point/{*}coordinates')
-assert len(pts)==17
+assert len(pts)==8+12
 for j,c in enumerate(pts[:8]):
     x,y=map(float,c.text.split(',')[:2])
     assert geod.inv(x,y,*ll[ix['S'+str(j)]])[-1]<.12
@@ -34,6 +34,7 @@ with (ROOT/'research/landmarks.csv').open(encoding='utf8') as src:
 markers=[f for f in gj['features'] if f['geometry']['type']=='Point' and 'id' not in f['properties']]
 assert len(sites)==len(markers)==len(pts[8:])
 assert len({r['key'] for r in sites})==len(sites)
+assert {'quntie','pier76','pier97','pier99'} <= {r['key'] for r in sites}
 for r,f,c in zip(sites,markers,pts[8:]):
     assert r['key'] and f['properties']['key']==r['key']
     assert [float(r['lon']),float(r['lat'])]==f['geometry']['coordinates']==list(map(float,c.text.split(',')[:2]))

@@ -43,10 +43,18 @@ for x,y,label in [(450,236,'苏州市区'),(481,366,'吴中区'),(778,716,'同�
     txt(x,y,label,26,'#5d6a70','Bold',halo=3)
 for width in [20,11]:
     for p,pts in lines:drawline(pts,'white' if width==20 else p['stroke'],width)
-# Anchor to the nine-point reference layer; only two of those sites are canal intersections.
-sites=[(p['properties'],xy(*p['geometry']['coordinates'])) for p in layers if p['geometry']['type']=='Point' and not p['properties'].get('id')]
-for i,label,dist,delta in [(0,'尹山南 · 跨运河推定点',72,-28),(1,'云龙大桥西堍',78,-22),(3,'平望北斗桥桥体',103,-45),(6,'75 号炮楼旁短轨',-88,102),(7,'群铁村东 · 跨运河推定点',84,-62)]:
-    x,y=sites[i][1];side=1 if dist>0 else -1
+# At this scale the canal intersection and the east-bank pier share a symbol.
+sites={p['properties']['key']:xy(*p['geometry']['coordinates']) for p in layers if 'key' in p['properties']}
+for key,label,dist,delta in [
+    ('yinshan','尹山南 · 跨运河推定点',72,-28),
+    ('yunlong','云龙大桥西堍',78,-22),
+    ('beidou','平望北斗桥桥体',103,-45),
+    ('rail75','75 号炮楼旁短轨',-88,102),
+    ('pier76','76 号桥墩 · 运河东岸',84,-62),
+    ('pier97','97 号桥址 · 东方桥下',78,-84),
+    ('pier99','99 号桥址 · 东方路',85,-48),
+]:
+    x,y=sites[key];side=1 if dist>0 else -1
     ex=x+dist;ey=y+delta
     drawline([(x,y),(ex,ey),(ex+side*18,ey)],paper,6)
     drawline([(x,y),(ex,ey),(ex+side*18,ey)],ink,2)

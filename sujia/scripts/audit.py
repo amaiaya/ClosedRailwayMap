@@ -37,6 +37,7 @@ labels={r['key']:r['label'] for r in sites}
 assert len(labels)==len(set(labels.values()))==len(sites)
 assert all(labels[key]==f'{number}号桥' for key,number in bridges.items())
 assert labels['changhong']=='长虹村碉堡群'
+assert labels['wjbank']=='王江泾疑似路基'
 names=read('sujia_detail.kml').findall('.//{*}Placemark[{*}Point]/{*}name')
 assert len(names)==len(pts)
 for r,f,c,name in zip(sites,markers,pts[8:],names[8:]):

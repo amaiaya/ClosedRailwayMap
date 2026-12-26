@@ -263,8 +263,8 @@
       <Placemark>
         <name>22 · B 史家浜至王江泾</name>
         <description>较有依据｜模型 56.858–59.803 km
-清绘图标出七六號橋，联界图可辨跨运河铁路与王江泾站场。东岸墩体和长虹村碉堡群分别用于核对桥位和站场范围。过河后南转，取站名注记旁双线中轴。
-依据 H21 H20 R09 R10 R21 R23 R25（见资料表）</description>
+清绘图标出七六號橋，联界图可辨跨运河铁路与王江泾站场。东岸墩体和长虹村碉堡群分别用于核对桥位和站场范围。东岸塘田间有疑似路基，未用于拟合。过河后南转，取站名注记旁双线中轴。
+依据 H21 H20 R09 R10 R21 R22 R23 R25 V2 V3 V4（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -453,6 +453,14 @@
 依据 H20 H21 R09 R23 R25 V3 V2</description>
         <Point>
           <coordinates>120.707879,30.897001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>王江泾疑似路基</name>
+        <description>76号桥东岸至旧站方向，两排塘田之间可辨约 185 米的狭长地带，向东南弯曲。标记取两片树丛之间的地块中部。多期影像可核对地形，尚未证实保留原路基填土。
+依据 H21 R22 V2 V3 V4</description>
+        <Point>
+          <coordinates>120.709469,30.896342,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>

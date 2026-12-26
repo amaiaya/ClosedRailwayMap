@@ -34,6 +34,7 @@ O1-zhejiang,zhejiang,https://download.geofabrik.de/asia/china/zhejiang/zhejiang-
 V1,高德地图,https://www.amap.com/,,,现代地物识别。见 imagery/README.md。
 V2,Esri World Imagery,https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer,,,现代地物识别。见 imagery/README.md。
 V3,Google Maps 图像和地图,https://www.google.com/maps/,,,现代地物识别。见 imagery/README.md。
+V4,Esri World Imagery Wayback,https://livingatlas.arcgis.com/wayback/,,,历史版本号与范围见 imagery/wayback.csv。版本发布日期不代表航摄日期。
 T1,CHMap,https://chmap.mpiwg-berlin.mpg.de/,,,检索线索，未取得可配准的当年图幅。
 T2,"美国国会图书馆 Eastern China 1:50,000",https://www.loc.gov/resource/g7820m.gct00114/?st=gallery,,,检索线索，未取得可配准的当年图幅。
 T3,USGS 解密卫星影像 1,https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1,,,检索线索，未取得可配准的当年图幅。
@@ -48,6 +49,7 @@ R28,苏州历史文化网 · 杜祯彬《苏嘉铁路桥》,https://image.jnwhcn
 R29,吴江区人民政府 · 江陵街道,https://www.wujiang.gov.cn/zgwj/jljd/ljwj_img_tts.shtml,,aadb105193eba82a157899cb9852d4add15bac3a3716c3a083703dc248764af2,将苏嘉铁路桥墩列为市级文保单位。未列每座桥的编号与位置。
 R30,吴江通 · 很多人不知道，吴江境内曾有过铁路！,https://www.sohu.com/a/122054334_556535,,d2e33b688cbf11a92df1694d9eac0fa9c28b47459344c6c5078cf25986391e31,22、68、75、76 号桥及沿线守备建筑的历史线索。未据此推定现存。
 R31,陈军、范晓菲《勿忘国耻，谨记日本侵略的历史》转载,https://read01.com/RPRxDP.html,,,据检索到的转载正文。群铁村受访者称 2002 年修复炮楼时在北侧原址铺旧轨 25 米。原报版面和放样资料待核。
+R32,看秀洲 · 这条铁路，为抗战而建！遗址公园就在秀洲,https://www.sohu.com/a/929799680_121123527,,,遗址公园展示的路基和铁轨为复建，不能据此定位残存的路基。
 H7,中央研究院 CCTS 浙江省五萬分一地形圖,https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Zhejiang&s=ccts,,,图层 China_50K_Zhejiang，分块指纹和像素见 research/jiaxing。未断定图幅年份。
 H8,嘉興縣 1:100000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH002923.jpg,,,1937-03-25 发行。浙江底本为民国四年，江苏为五年。东北大学外邦图，分块指纹见 research/jiaxing。
 H9,嘉興縣城 1:50000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH004000.jpg,,,1937-10 发行，底本为民国四年浙江陆军测量局图。东北大学外邦图，分块指纹见 research/jiaxing。

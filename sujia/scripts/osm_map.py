@@ -45,7 +45,7 @@ for width in [20,11]:
     for p,pts in lines:drawline(pts,'white' if width==20 else p['stroke'],width)
 # Only label placement varies between the overview and the interactive map.
 offsets={'pier40':(90,-38),'pier42':(104,19),'changhong':(-85,116),
-         'beidou':(103,-45),'rail75':(-88,102),'pier76':(84,-62),
+         'beidou':(103,-45),'rail75':(-88,102),'pier76':(84,-70),'wjbank':(123,-12),
          'pier93':(-80,-65),'pier97':(78,-84),'pier99':(85,-48)}
 for feature in layers:
     p=feature['properties']

@@ -1,5 +1,6 @@
 """H20. Rectified sheet pixels → common grid → Web Mercator → WGS84."""
 import csv,json
+import adjust
 import numpy as np
 from pyproj import Transformer
 from geometry import ROOT, build, project, geod
@@ -70,12 +71,28 @@ def amplitude(m, omit_group=None):
 
 shift_y = amplitude(matrix)
 
-def warp(p,amount=shift_y):
+def corrections(drift):
+    return {tuple(origin(k)): (k,d) for k,d in adjust.fit(matrix,drift,to_map).items()}
+
+south = corrections(np.zeros(2))
+
+def warp(p,amount=shift_y,fields=south):
     x,y = p
+    base = (x//width*width,y//height*height)
+    if base in fields:
+        grid,delta = fields[base]
+        return np.asarray(p) + delta*adjust.weight(grid,x-base[0],y-base[1])
     return np.array([x,y+amount*influence(x,y)])
 
-def unwarp(x,v):
+def unwarp(x,v,grid="015061",fields=south):
     # Vectorized fixed-point inverse for the web tile mesh.
+    if grid in adjust.groups:
+        dx,dy = fields[tuple(origin(grid))][1]
+        u,y = x,v
+        for _ in range(12):
+            w = adjust.weight(grid,u,y)
+            u,y = x-dx*w,v-dy*w
+        return u,y
     y = v
     for _ in range(9):
         y = v-shift_y*influence(x,y)

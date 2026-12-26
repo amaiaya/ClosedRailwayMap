@@ -48,6 +48,8 @@ import hd_tiles
 hd_tiles.export(dest,model)
 # Keep the directional shoreline measurements separate from 2-D check points.
 import hd
+import review
+model['review'] = review.web_data()
 model['water'] = json.loads((hd.folder/'water.geojson').read_text('utf8'))
 shore = hd.read('shore_residuals.csv')
 w1 = next(r for r in hd.read('residuals.csv') if r['id']=='W1')

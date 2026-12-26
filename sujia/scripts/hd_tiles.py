@@ -22,10 +22,10 @@ def projective(out, src):
         equations.extend(([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]))
     return tuple(np.linalg.solve(equations,src.flatten()))
 
-def sheet_mesh(out,src):
+def sheet_mesh(out,src,grid):
     """Inverse map from a 32-pixel tile mesh to full scan coordinates.
 
-    Only 015061 has a within-sheet correction. Undo the registration
+    Undo the registration
     before applying the scan homography, resampling the image just once.
     """
     axis = np.arange(0,SIZE+1,32)
@@ -33,7 +33,7 @@ def sheet_mesh(out,src):
     screen = np.stack([u,v],axis=-1)
     basis = np.array([(out[1]-out[0])/width,(out[3]-out[0])/height])
     x,y = np.moveaxis((screen-out[0]) @ np.linalg.inv(basis),-1,0)
-    x,y = hd.unwarp(x,y)
+    x,y = hd.unwarp(x,y,grid,joint.fields)
     a,b,c,d,e,f,g,h = projective(corners,src)
     denom = 1+g*x+h*y
     points = np.stack([(a*x+b*y+c)/denom,(d*x+e*y+f)/denom],axis=-1)
@@ -108,8 +108,8 @@ def render(dest, atlas, layer, directory_name):
                     tile=Image.new('RGBA',(SIZE,SIZE))
                 mask=Image.new('L',tile.size)
                 ImageDraw.Draw(mask).polygon(list(map(tuple,boundary-np.array([x,y])*SIZE)),fill=255)
-                if r['grid']=='015061':
-                    transform,params=Image.Transform.MESH,sheet_mesh(quad,src)
+                if r['grid']=='015061' or r['grid'] in hd.adjust.groups:
+                    transform,params=Image.Transform.MESH,sheet_mesh(quad,src,r['grid'])
                 else:
                     transform,params=Image.Transform.PERSPECTIVE,projective(quad,src)
                 crop=scan.transform(tile.size,transform,params,Image.Resampling.BICUBIC)

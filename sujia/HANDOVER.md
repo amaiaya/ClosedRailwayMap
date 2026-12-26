@@ -4,7 +4,7 @@
 
 ## 线路和证据
 
-[主线](output/sujia.kml)有 2647 点、28 个分段、8 站、9 个参照点，长 74.228052 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
+[主线](output/sujia.kml)有 2646 点、28 个分段、8 站、9 个参照点，长 74.226285 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
 
 [线路输入](research/joint/tangents.csv)按里程递增。WGS84 行的 x、y 为经纬度，H20、H21 行为各自图幅的 1200 × 940 局部坐标。西侧加绘允许负横坐标。修改后运行 `python scripts/joint.py --write` 更新 [alignment.csv](research/alignment.csv)。半径为试拟值。站名、参考里程、证据与区间分别维护在 [input.csv](stations/input.csv)、[segments.csv](research/segments.csv) 和 [landmarks.csv](research/landmarks.csv)。
 
@@ -17,6 +17,7 @@ sha256sum --quiet -c SHA256SUMS
 python scripts/joint.py
 python scripts/hd.py
 python scripts/check_shore.py
+python scripts/review.py
 python scripts/registration.py
 python scripts/build.py
 python scripts/audit.py
@@ -24,6 +25,8 @@ python scripts/osm_map.py
 ```
 
 [图幅索引](research/tenk/scans/README.md)和[联界图表](research/joint/README.md)记录来源、文件指纹和配准精度。仓库中的 24 张 WebP 均为原尺寸整张扫描件。网页按矩形内图框生成 z10–17 分块。平望镇和五景村整条向西扩展，吴江县城保留纸面残损。共用格网不代表两套独立测量。图层透明度、检查点和站名可分别调整。
+
+[逐幅卫星复核](research/review/README.md)的原始读数和地物分组分别在 measurements.csv 和 scripts/adjust.py。改变配准时先运行 `python scripts/joint.py --write`，再按上述顺序刷新残差、线路和网页。更改分组后须复核校正区域内未用于拟合的地物。
 
 ## 本地预览
 

@@ -46,6 +46,11 @@ section{border:none;margin:0;padding-bottom:6px}
 .leaflet-tooltip.errorLabel{color:#66326c;font-weight:bold}
 #collapse{display:none}
 #local{margin-top:10px}
+#review table{width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;margin:7px 0;border-collapse:collapse}
+#review td,#review th{border-bottom:1px solid #d5dcd5;padding:4px 1px}
+#review tr>*:first-child{text-align:left}
+#reviewPoint{width:100%;margin-top:8px}
+#reviewTitle{color:#12675d;font-weight:400}
 #local label{display:flex;align-items:center;gap:6px;font-size:14px;color:#00677d;cursor:pointer}
 #baseRow{margin:6px 0;gap:6px;font-size:14px}
 #baseRow button{flex:1;white-space:nowrap;padding:3px 5px;min-height:32px}
@@ -86,6 +91,15 @@ section{border:none;margin:0;padding-bottom:6px}
 <div class="row shortcuts"><select id="stations" aria-label="按车站定位"></select><button id="all" class="shortcut">全线</button></div>
 <div class="legend" id="legend"><span style="--c:#1274b6">较有依据</span><span style="--c:#de8318">走廊推定</span><span style="--c:#ba435b">待核</span></div>
 </section>
+<details id="review" hidden><summary>逐幅核对　<span id="reviewTitle"></span></summary>
+<p class="sub" id="reviewInfo"></p>
+<div id="reviewBody" hidden>
+<table aria-label="相对卫星影像的方向误差，单位米">
+<thead><tr><th>方向</th><th>处数</th><th>旧图</th><th>OSM</th></tr></thead>
+<tbody id="reviewMetrics"></tbody></table>
+<p class="sub">表内为相对卫星影像的均方根误差（米）。只统计未参与局部拟合的水系检查点，不能代表轨道精度。</p>
+<select id="reviewPoint" aria-label="定位水系检查点"></select>
+</div></details>
 <details id="extras"><summary>其他历史地图　<span id="extraName"></span></summary>
 <div class="tabs"><button data-map="city">嘉兴县治 1936</button><button data-map="ams">美军图 1∶25 万</button><button data-map="h16">江苏 1∶5 万</button><button data-map="h7">浙江 1∶5 万</button><button data-map="mix">苏浙叠图</button></div>
 </details>
@@ -255,11 +269,45 @@ function start(data){
  }
  let active, flipped=false, extent, selected;
  const fit=bounds=>map.fitBounds(bounds,{padding:[23,32],animate:false});
+ function showReview(){
+  const items=rasters[active]?.sheets;
+  el('review').hidden=!items;
+  const sheet=items?.find(t=>L.latLngBounds(t.corners).contains(map.getCenter()));
+  const r=data.review[sheet?.id];
+  el('reviewTitle').textContent=r?r.sheet+' '+r.name:'';
+  el('reviewBody').hidden=!r;
+  if(!r){
+   el('reviewInfo').textContent='请按图幅定位，或把地图中心移入万分之一图。';
+   return;
+  }
+  el('reviewInfo').textContent=r.action+' · '+(r.confidence==='中'?'可信度中等':'可信度较低')+'。'+r.reason;
+  const table=el('reviewMetrics');
+  table.replaceChildren();
+  for(const [key,label] of [['east','东西'],['north','南北']]){
+   const row=table.insertRow();
+   for(const value of [label,r[key+'_n'],r['map_'+key+'_rms_m'],r['osm_'+key+'_rms_m']]){
+    row.insertCell().textContent=value;
+   }
+  }
+  const menu=el('reviewPoint');
+  menu.replaceChildren(new Option('定位检查点 · 查看旧图偏差',''));
+  const signed=(v,plus,minus)=>v===''?'':(v<0?minus:plus)+Math.abs(v)+'米';
+  r.points.forEach((p,i)=>menu.add(new Option(p.name+'　'+signed(p.east,'东','西')+' '+signed(p.north,'北','南'),i)));
+  menu.onchange=()=>{
+   const p=r.points[menu.value];
+   if(!p)return;
+   map.setView([p.lat,p.lon],Math.max(16,map.getZoom()),{animate:false});
+   L.popup().setLatLng([p.lat,p.lon]).setContent('<b>'+p.name+'</b><br>旧图相对影像　'+
+     signed(p.east,'偏东','偏西')+' '+signed(p.north,'偏北','偏南')).openOn(map);
+  };
+ }
  function update(){
+  showReview();
   el('level').value='z'+map.getZoom();
   el('outside').hidden=!extent||extent.some(b=>b.intersects(map.getBounds()));
  }
  function switchMap(id){
+  if(active!==id)map.closePopup();
   active=id;
   historical.clearLayers();
   const top=id==='mix'?(flipped?'h7':'h16'):id;
@@ -320,8 +368,12 @@ function start(data){
  selectBase(base);
  const initial=link==='tenk'?'ten':link==='satellite'?'modern':link;
  switchMap(document.querySelector('[data-map="'+CSS.escape(initial)+'"]')?initial:'joint');
+ if(background==='satellite'&&rasters[active]?.sheets){
+  el('opacity').value=45;
+  el('opacity').oninput();
+  el('review').open=key!=='qiaobei';
+ }
  if(key==='qiaobei'&&!el('local').hidden){
-  if(base===imagery&&active!=='modern'){el('opacity').value=45;el('opacity').oninput()}
   el('water').checked=true;
   showWater();
   el('qiaobei').click();

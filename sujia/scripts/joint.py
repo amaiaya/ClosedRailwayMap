@@ -35,8 +35,10 @@ def solve(omit=None):
     return np.linalg.lstsq(pts[:,1:2], residual, rcond=None)[0][0]
 
 drift = solve()
+fields = hd.corrections(drift)
 def ll(p, shift=drift):
-    x,y = hd.warp(p) @ hd.matrix[:2] + hd.matrix[2] + min(0,p[1])*shift
+    q = hd.warp(p,fields=fields)
+    x,y = q @ hd.matrix[:2] + hd.matrix[2] + min(0,q[1])*shift
     return np.array(hd.to_ll(x,y))
 
 def gap(row,shift=drift):

@@ -1,5 +1,5 @@
 """Build the multi-file web app outside the tracked source tree."""
-import argparse, shutil
+import argparse, shutil, hashlib, os
 from pathlib import Path
 import json,xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
@@ -60,17 +60,42 @@ def layer(name,pair,quality):
     im.save(dest/src,'WEBP',quality=quality,method=5)
     return dict(bounds=bounds,src=src)
 
+# Optional offline handover. Only reuse known rendered layers with their exact bounds.
+def cached_layer(key):
+    directory=os.environ.get('SUJIA_LAYERS')
+    if not directory:
+        return None
+    path=Path(directory)/(key+'.webp')
+    if not path.is_file():
+        return None
+    digest,bounds={
+        'ten':('c8078ad790e9a3fb4e6892a77e11c285a721fdb1fb00940c7a1445aa0ac86319',
+               [[30.87375606685628,120.63365936279297],[30.94036603542274,120.73202133178711]]),
+        'h16':('69e2cd51daf593abcebb5328da8dbb3bab43077f309f752ed59afd4526e4db1b',
+               [[30.841446993572035,120.58516502380371],[31.005642204161642,120.82892417907715]])
+    }[key]
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+        raise ValueError(f'Unexpected layer version. Recheck bounds for {path}')
+    if path.resolve()!=(dest/path.name).resolve():
+        shutil.copyfile(path,dest/path.name)
+    return dict(bounds=bounds,src=path.name)
+
 model['rasters']={
     'base':layer('base',base_map('osm_base.png',-21600,40200,32),84),
     'context':layer('context',base_map('jiaxing_context.webp',-13000,-4000,20),86),
     'detail':layer('detail',base_map('jiaxing_base.png',1600,-10700,10),85),
     'ams':layer('ams',ams(),80),
-    'h16':layer('h16',jiangsu(),85),
+    'h16':cached_layer('h16') or layer('h16',jiangsu(),85),
     'town':layer('town',town.patch(),88),
     'h7':layer('h7',h7(*render_fit(revised)),82),
     'prior':layer('prior',h7(),82),
     'city':layer('city',county(*render_fit(city)),90),
 }
+ten_cache=None if os.getenv('SUJIA_10K') else cached_layer('ten')
+if ten_cache or os.getenv('SUJIA_10K'):
+    import tenk
+    tenk.add_web_data(model)
+    model['rasters']['ten']=ten_cache or layer('ten',tenk.raster(Path(os.environ['SUJIA_10K'])),95)
 (dest/'map.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 for name in ('leaflet.css','leaflet.js','LICENSE'):
     shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)

@@ -4,15 +4,23 @@
 
 ## 苏嘉铁路　吴县（苏州）— 嘉兴
 
-1936 年通车，沿线八站。文献全长 74.440 公里，复原主线长 74.205 公里。坐标为 WGS84，含推定区间。
+1936 年通车，沿线八站。文献全长 74.440 公里，复原主线长 73.908 公里。坐标为 WGS84，含推定区间。
 
 **[主线 KML](sujia/output/sujia.kml)**　·　[GPX](sujia/output/sujia.gpx)　·　[线路与史料](sujia/README.md)　·　[工作交接](sujia/HANDOVER.md)
 
-### 盛泽至王江泾
+### 盛泽至王江泾 · 1∶1 万图修订
+
+[配准、取点与缺图清单](sujia/research/tenk/README.md) · [判读分段 KML](sujia/output/shengze_10k.kml)
+
+北斗桥至王江泾南约 11.47 公里按四幅图重读。现线在盛泽站西北与上版相差最多约 313 米，跨运河处向南调整约 189 米。9 个图面检查点的均方根偏差约 41 米。王江泾南端仍为推定。
+
+![按内图廓拼接的四幅图与主线变化](sujia/research/tenk/sheets.svg)
+
+### 五万分一图对照
 
 [旧图与主线的分歧](sujia/research/shengze/README.md) · [两条线对照 KML](sujia/output/shengze_h7.kml) · [全线静态地图](sujia/maps/sujia_osm.png)
 
-[![盛泽站候选点距旧图铁路约 1210 米，过运河后两线逐渐靠拢](sujia/research/shengze/comparison.jpg)](sujia/research/shengze/README.md)
+[![盛泽站候选点距旧图铁路约 1242 米，过运河后两线逐渐靠拢](sujia/research/shengze/comparison.jpg)](sujia/research/shengze/README.md)
 
 ### 交互地图
 

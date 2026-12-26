@@ -29,6 +29,12 @@ from pyproj import Transformer
 from geometry import CRS
 from historical import ams,h7,county
 from jiangsu import jiangsu
+import town
+model['sections']=town.diagnostic()
+model['townTrace']=[]
+for r in observations('trace.csv')[3:]:
+    z=reproject(complex(int(r['x']),int(r['y'])))
+    model['townTrace'].append(geo(z+town.shift(z)).round(7).tolist())
 
 def base_map(name,x0,y0,step):
     """Rectify a local TM raster onto a Web Mercator grid."""
@@ -60,6 +66,7 @@ model['rasters']={
     'detail':layer('detail',base_map('jiaxing_base.png',1600,-10700,10),85),
     'ams':layer('ams',ams(),80),
     'h16':layer('h16',jiangsu(),85),
+    'town':layer('town',town.patch(),88),
     'h7':layer('h7',h7(*render_fit(revised)),82),
     'prior':layer('prior',h7(),82),
     'city':layer('city',county(*render_fit(city)),90),

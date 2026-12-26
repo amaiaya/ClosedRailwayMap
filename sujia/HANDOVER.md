@@ -1,5 +1,7 @@
 # 苏嘉铁路旧线复原工作交接
 
+[嘉兴老城局部校正与七处河道偏差](research/jiaxing/town.md) · 在「苏浙叠图」或「浙江旧图」中点「嘉兴老城」，再切换「老城微调」。局部变形仅供对照，保留原整幅配准和主线。 在 sujia 下运行 `python scripts/town.py` 复算。逐点留一检验没有改善，请勿用河道偏差替代铁路定位精度。
+
 **接手时先看** [OSM 全线图](maps/sujia_osm.png) · [盛泽旧图测距](research/shengze/README.md) · [25 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
 
 交接日期为 2026-12-26。上版为 [be50bc7](https://github.com/amaiaya/ClosedRailwayMap/commit/be50bc7f9a68b6e4c7efa9b5d0a4159224137da3)。本次迁移保留了初版、OSM 版、嘉兴修订版三个项目快照。独立仓库中的项目目录为 sujia/。下文命令均在该目录执行。

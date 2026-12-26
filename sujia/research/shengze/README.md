@@ -1,6 +1,6 @@
 # 盛泽至王江泾的线位分歧
 
-> 本文保留此前版本的判断与数字。现行主线已按 [H19 万分之一图](../tenk/README.md) 重画盛泽至王江泾段，重新生成的图表、CSV、KML 反映修订后数据。
+> 本文保留此前版本的判断与数字。现行主线已按 [H20 高清图](../tenk/hd/README.md) 重画盛泽至嘉兴段，重新生成的图表、CSV、KML 反映修订后数据。
 
 [对照 KML](../../output/shengze_h7.kml) · [八处测距](gaps.csv) · [现代水系检查](terrain.csv) · [王江泾以南](south.csv) · [测算脚本](../../scripts/shengze.py)
 

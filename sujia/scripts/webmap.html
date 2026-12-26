@@ -39,17 +39,25 @@ input{accent-color:#056960;cursor:pointer}input[type=range]{min-width:0;width:10
 @media(max-width:760px){.tabs button{min-height:32px;padding:4px 0}.tabs{margin-bottom:3px}.range{gap:7px}#opacityRow label,#jiangsuRow label{min-width:78px}}
 #townTools{margin-top:6px;gap:5px}#townTools button{flex:1;padding:5px 1px;font-size:13px;white-space:nowrap}
 #townNote{font-size:12px;color:#506561;margin-top:5px}
+#tenNav,#tenTools{margin-top:6px;gap:5px}
+#ten,#tenTools button{flex:1}
+#tenTools button{font-size:14px;padding:5px 1px}
+#sheetTools{position:relative;margin-top:6px}
+#sheetTools::after{content:'⌄';position:absolute;right:12px;top:5px;pointer-events:none}
+#sheetSelect{width:100%;padding-right:30px}
+@media(max-width:760px){#tenTools button,#sheetSelect{font-size:13px;padding-block:3px}#tenTools,#sheetTools{margin-top:4px}}
 </style>
 </head>
 <body>
 <header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 31L12 23M30 31L24 23M9 28H27"/><rect x="6" y="3" width="24" height="21" rx="5"/><path d="M7 14H29M18 3V14M10 19H14M22 19H26"/></svg><h1>苏嘉铁路</h1><small>1936 年旧线复原　 /　ClosedRailwayMap</small></div><a id="save" href="sujia.kml" download="sujia.kml">下载 KML</a></header>
 <main><aside aria-label="地图工具">
-<div class="route"><strong>吴县（苏州） → 嘉兴</strong><p>全线 8 站　·　推定 73.908 km　·　WGS84</p></div>
+<div class="route"><strong>吴县（苏州） → 嘉兴</strong><p>全线 8 站　·　推定 <span id="km"></span> km　·　WGS84</p></div>
 <section>
 <h2>历史地图</h2>
 <div class="tabs" aria-label="选择地图"><button id="modern">现代地图</button><button id="ams">全线旧图</button><button id="city" title="1936 年嘉兴县治图">县城 1936</button><button id="h7">浙江旧图</button><button id="h16">江苏旧图</button><button id="mix">苏浙叠图</button></div>
-<div class="row" id="tenNav" hidden><button id="ten">盛泽至王江泾 · 1∶1 万</button><button id="prevTen" aria-pressed="false" hidden>上版线</button></div>
-<div class="row" id="tenTools" hidden><button id="tenStation">盛泽站</button><button id="tenBridge">运河桥</button><button id="tenSouth">王江泾</button></div>
+<div class="row" id="tenNav" hidden><button id="ten">盛泽至嘉兴 · 1∶1 万</button><button id="prevTen" aria-pressed="false" hidden>上版线</button></div>
+<div id="sheetTools" hidden><select id="sheetSelect" aria-label="按图幅定位"><option value="">按图幅定位 · 8 幅</option></select></div>
+<div class="row" id="tenTools" hidden><button id="tenStation">盛泽站</button><button id="tenBridge">运河桥</button><button id="tenSouth">王江泾</button><button id="tenEnd">嘉兴站</button></div>
 <div class="row range" id="opacityRow"><label id="opacityLabel" for="opacity">旧图不透明度</label><input id="opacity" type="range" min="0" max="100" step="1" value="58"><output for="opacity" id="value">58%</output></div>
 <div class="row range" id="jiangsuRow" hidden><label for="jsOpacity">江苏图</label><input id="jsOpacity" type="range" min="0" max="100" value="50" aria-label="江苏图不透明度"><output id="jsValue" for="jsOpacity">50%</output></div>
 <div class="row range"><label for="routeOpacity">主线不透明度</label><input id="routeOpacity" type="range" min="0" max="100" step="1" value="100"><output for="routeOpacity" id="routeValue">100%</output></div>
@@ -87,6 +95,7 @@ fetch('map.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
 function start(data){
 const el=id=>document.getElementById(id);
 
+el('km').textContent=data.features.find(f=>f.properties.id==='S7').properties.model_km;
 function warn(t){el('warning').textContent=t;el('warning').hidden=false}
 if(!window.L)warn('无法加载地图，请刷新网页。');
 else {
@@ -150,6 +159,7 @@ function routeOpacity(){
 }
 el('routeOpacity').oninput=routeOpacity;
 function fullView(){
+ el('sheetSelect').value='';
  map.closePopup();el('stations').value='';
  map.invalidateSize({animate:false});
  map.fitBounds(sheets[sheet==='mix'?'h16':sheet].getBounds(),{paddingTopLeft:[18,20],paddingBottomRight:[18,36],animate:false});
@@ -180,17 +190,45 @@ function opacity(){
  }else if(sheet==='h7')zj.style.opacity=String(value/100);
  else sheets[sheet].setOpacity(value/100);
 }
-const oldTen=L.polyline((data.tenPrevious||[]).map(([x,y])=>[y,x]),{color:'#93297e',weight:4,dashArray:'9 7',smoothFactor:0}).bindTooltip('上版主线 · 915f283');
+const oldTen=L.polyline((data.tenPrevious||[]).map(([x,y])=>[y,x]),{color:'#93297e',weight:4,dashArray:'9 7',smoothFactor:0}).bindTooltip('上版主线 · 981d3a5');
 if(data.rasters.ten){
- sheets.ten=raster('ten','history','浙江省陆地测量局 · 1∶1 万 · 中研院 GIS');
- notes.ten='1936 年测图 · 9 个检查点的均方根偏差约 41 米。王江泾南段淡线暂定。紫色虚线为上版线位。';
+ const atlas=data.rasters.ten;
+ const bounds=L.latLngBounds(atlas.sheets.flatMap(item=>item.corners));
+ const files=new Set(atlas.tiles.map(t=>t.join('-')));
+ const tiles=L.TileLayer.extend({
+  getBounds(){return bounds},
+  _isValidTile(coords){
+   return files.has([coords.z,coords.x,coords.y].join('-')) && L.TileLayer.prototype._isValidTile.call(this,coords)
+  }
+ });
+ sheets.ten=new tiles('hd/{z}-{x}-{y}.webp',{
+  tileSize:atlas.size,minNativeZoom:atlas.low,maxNativeZoom:atlas.high,maxZoom:19,
+  pane:'history',noWrap:true,bounds,keepBuffer:0,attribution:'浙江省陆地测量局 · 万分之一清绘图 · 中研院 GIS'
+ }).on('tileerror',()=>warn('清绘图分块加载失败，请刷新网页。'));
+ notes.ten='8 幅清绘图 · 王江泾以南缺下睦港，空白处沿用五万分一图推定。13 个检查点均方根偏差约 50 米。紫虚线为上版。';
+ const select=el('sheetSelect');
+ for(const s of [...atlas.sheets].sort((a,b)=>a.corners[0][0] < b.corners[0][0] ? 1 : -1)){
+  select.add(new Option(s.id+'　'+s.name+(s.id==='030'?'（配准参考）':''),s.id))
+ }
+ select.onchange=()=>{
+  const item=atlas.sheets.find(s=>s.id===select.value);
+  if(!item)return fullView();
+  map.closePopup();el('stations').value='';
+  map.fitBounds(item.corners,{padding:[12,18],animate:false});
+ };
  el('tenNav').hidden=false;
  el('ten').onclick=()=>{off('sztrace');off('jh');off('alt');selectSheet('ten',true)};
  el('prevTen').onclick=()=>{if(map.hasLayer(oldTen))oldTen.remove();else oldTen.addTo(map);el('prevTen').setAttribute('aria-pressed',String(map.hasLayer(oldTen)))};
- for(const [id,y,x] of [['tenStation',30.911086,120.658449],['tenBridge',30.897035,120.707554],['tenSouth',30.88545,120.713132]])el(id).onclick=()=>map.setView([y,x],15.6,{animate:false});
+ for(const [id,key] of [['tenStation','S5'],['tenSouth','S6'],['tenEnd','S7'],['tenBridge',null]]){
+  const feature=data.features.find(f=>key?f.properties.id===key:f.properties.label==='群铁村东跨运河候选');
+  el(id).onclick=()=>{
+   select.value='';el('stations').value='';map.closePopup();
+   map.setView(feature.geometry.coordinates.slice().reverse(),16.4,{animate:false});
+  };
+ }
 }
 function selectSheet(id,locate=false){
- el('tenTools').hidden=el('prevTen').hidden=id!=='ten';
+ el('sheetTools').hidden=el('tenTools').hidden=el('prevTen').hidden=id!=='ten';
  if(id!=='ten'&&map.hasLayer(oldTen))el('prevTen').onclick();
  const mix=id==='mix',jiangsu=id==='h16'||mix;
  const keep=map.hasLayer(alignment)&&['prior','h7'].includes(id)&&['prior','h7'].includes(sheet);
@@ -364,7 +402,12 @@ el('sections').onclick=()=>{
  if(measuring)focusTown()
 };
 function locate(){
- if(location.hash==='#tenk'&&data.rasters.ten){el('ten').onclick();return}
+ const ten=location.hash.match(/^#tenk(?:-(\d{3}))?$/);
+ if(ten&&data.rasters.ten){
+  el('ten').onclick();
+  if(ten[1]){el('sheetSelect').value=ten[1];el('sheetSelect').onchange()}
+  return
+ }
  if(location.hash==='#oldtown'){selectSheet('mix');el('town').onclick();return}
 
  if(location.hash==='#shengze')el('sz').onclick();

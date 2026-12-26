@@ -1,6 +1,6 @@
 """Measure mapped discrepancies. Neither line is used to fit the map."""
 from xml.etree import ElementTree as ET
-import csv,json
+import csv,json,os
 from shapely.geometry import Polygon
 from PIL import Image,ImageDraw,ImageFont
 from geometry import ROOT,build,project,unproject,np
@@ -86,7 +86,7 @@ def plot():
     im.paste(Image.blend(crop,Image.new('RGB',crop.size,'#fffdf6'),.19),(0,145))
     d=ImageDraw.Draw(im)
     def text(x,y,s,size=23,c='#182d37',bg=False):
-        f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',size,index=2)
+        f=ImageFont.truetype(os.path.join(os.getenv('NOTO_CJK_DIR','/usr/share/fonts/opentype/noto'),'NotoSansCJK-Bold.ttc'),size,index=2)
         if bg:
             l,t,r,b=d.textbbox((x,y),s,font=f,anchor='mm')
             d.rounded_rectangle((l-10,t-8,r+10,b+8),radius=7,fill='#fffdf6',outline=c,width=2)

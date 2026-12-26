@@ -27,6 +27,6 @@ for key,u,v,r,desc in draft:
     lon,lat=ll(f(u+1j*v))
     output.append([key,f'{lon:.8f}',f'{lat:.8f}',str(r),desc])
 output+=base[next(i for i,r in enumerate(base) if r[0]=='J02'):]
-with (ROOT/'research/alignment.csv').open(encoding='utf8') as src:
+with (folder/'hd/baseline.csv').open(encoding='utf8') as src:
     assert list(csv.reader(src))==output
-print('H19 tangent points match alignment.csv')
+print('H19 tangent points match the archived alignment')

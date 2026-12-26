@@ -55,4 +55,4 @@ H18,地图114网 · 1937年一万分一浙江地形图清绘图（137幅）,http
 H18a,盛澤鎮 · 局部样图,https://www.ditu114.com/zb_users/upload/2025/08/202508171755388085235120.jpg,,c6dcbc09729e32106caca117048ff87cb161f995d65b7526167ff792d5656dbf,可见至東港及北图边。
 H18b,嘉興縣治 · 064 预览,https://www.ditu114.com/zb_users/upload/2025/08/202508171755388014186118.jpg,,e938942e530805484d79f3c0fb44904610701de5a51e7034f15e6e741d006150,网页缩图，未用于配准。
 H19,浙江省陆地测量局万分之一图四幅 029 030 036 037,../research/tenk/README.md,,,据项目提供图像判读。逐幅指纹及取点见 tenk 专题。原图不随仓库分发。
-H20,浙江万分之一地形图清绘图沿线选幅,../research/tenk/scans/README.md,,,从项目提供的 137 幅图中选取 7 幅沿线图和 1 幅配准参考图。原尺寸 WebP 及逐幅指纹见 scans/manifest.csv。尚未用于修订主线。
+H20,浙江万分之一地形图清绘图沿线选幅,../research/tenk/scans/README.md,,,从项目提供的 137 幅图中选取 7 幅沿线图和 1 幅配准参考图。原尺寸 WebP 及逐幅指纹见 scans/manifest.csv。用于盛泽至嘉兴段复核和网站叠图。

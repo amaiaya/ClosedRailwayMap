@@ -4,25 +4,21 @@
 
 ## 苏嘉铁路　吴县（苏州）— 嘉兴
 
-1936 年通车，沿线八站。文献全长 74.440 公里，复原主线长 73.908 公里。坐标为 WGS84，含推定区间。
+1936 年通车，沿线八站。文献全长 74.440 公里，复原主线长 73.965 公里。坐标为 WGS84，含推定区间。
 
 **[主线 KML](sujia/output/sujia.kml)**　·　[GPX](sujia/output/sujia.gpx)　·　[线路与史料](sujia/README.md)　·　[工作交接](sujia/HANDOVER.md)
 
-### 盛泽至王江泾 · 1∶1 万图修订
+### 盛泽至嘉兴 · 1∶1 万图修订
 
-**[沿线清绘图 · 7 幅线路图与 1 幅配准参考图](sujia/research/tenk/scans/README.md)**　按图号和铁路方向查找盛泽站、王江泾镇、双桥镇至嘉兴的原尺寸图幅。
+**[八幅清绘图](sujia/research/tenk/scans/README.md)** · [高清图配准与线位复核](sujia/research/tenk/hd/README.md) · [141 个读图点与前后偏差](sujia/research/tenk/hd/samples.csv)
 
-[配准、取点与缺图清单](sujia/research/tenk/README.md) · [判读分段 KML](sujia/output/shengze_10k.kml)
-
-北斗桥至王江泾南约 11.47 公里按四幅图重读。现线在盛泽站西北与上版相差最多约 313 米，跨运河处向南调整约 189 米。9 个图面检查点的均方根偏差约 41 米。王江泾南端仍为推定。
-
-![按内图廓拼接的四幅图与主线变化](sujia/research/tenk/sheets.svg)
+网页选「盛泽至嘉兴 · 1∶1 万」，可按图幅定位，点「上版线」对照。变化最大的一段在双桥镇至马库滙镇，上版主线距图上取点最远约 208 米。王江泾以南缺《下睦港》，保留五万分一图推定接线。13 个地物检查点的均方根偏差约 50 米。
 
 ### 五万分一图对照
 
 [旧图与主线的分歧](sujia/research/shengze/README.md) · [两条线对照 KML](sujia/output/shengze_h7.kml) · [全线静态地图](sujia/maps/sujia_osm.png)
 
-[![盛泽站候选点距旧图铁路约 1242 米，过运河后两线逐渐靠拢](sujia/research/shengze/comparison.jpg)](sujia/research/shengze/README.md)
+[![盛泽站候选点距旧图铁路约 1225 米，过运河后两线逐渐靠拢](sujia/research/shengze/comparison.jpg)](sujia/research/shengze/README.md)
 
 ### 交互地图
 
@@ -32,6 +28,7 @@
 
 | 视图 | 适合查看 |
 |---|---|
+| 盛泽至嘉兴 | 万分之一清绘图八幅，支持按图幅定位、切换上版线、查看检查点。 |
 | 现代地图 | 用 OpenStreetMap 对照今天的道路与水系。在线详图按需开启。 |
 | 全线旧图 | 1959 年印刷的两幅美军 1∶25 万地形图，沿北纬 31° 拼接。图中红色道路与已拆铁路要分开辨认。 |
 | 江苏旧图 | 中央研究院江苏五万分一图，平望镇整幅。按盛泽、王江泾一带的 6 处水系地物对齐浙江图。 |

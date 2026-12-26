@@ -14,7 +14,7 @@ layers=json.loads((ROOT/'output/sujia.geojson').read_text('utf8'))['features']
 lines=[(p['properties'],[xy(*pt) for pt in p['geometry']['coordinates']]) for p in layers if p['geometry']['type']=='LineString']
 stations=[(p['properties'],xy(*p['geometry']['coordinates'])) for p in layers if p['properties'].get('id')]
 base=Image.open(ROOT/'maps/osm_base.png').convert('RGB')
-assert base.size==(W,H) and len(stations)==8 and len(lines)==25
+assert base.size==(W,H) and len(stations)==8 and len(lines)==27
 im=Image.new('RGB',(W*Q,(H+top+86)*Q),paper)
 im.paste(base.resize((W*Q,H*Q),Image.Resampling.BICUBIC),(0,top*Q))
 d=ImageDraw.Draw(im)

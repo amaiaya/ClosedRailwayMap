@@ -4,21 +4,19 @@
 
 1936 年通车时的正线走向推定，2026-12-26 版。由北向南串联八站，使用 WGS84 经纬度。复原范围包含两端站场接轨段，不含站内各股道、支线和临时便线。
 
-**想在世界迷雾里补轨迹，下载 [sujia.kml](output/sujia.kml)**。在 GitHub 文件页选 Download raw file。文件只有一条连续线，长 73.908 km。别把详版和备选线一起导入，以免重复或多画一条支路。已离线解析并检查坐标，未在手机应用内实测。
+**想在世界迷雾里补轨迹，下载 [sujia.kml](output/sujia.kml)**。在 GitHub 文件页选 Download raw file。文件只有一条连续线，长 73.965 km。别把详版和备选线一起导入，以免重复或多画一条支路。已离线解析并检查坐标，未在手机应用内实测。
 
 ## 历史地图叠加
 
-**[1∶1 万图修订与接图目录](research/tenk/README.md)** · [判读 KML](output/shengze_10k.kml)。盛泽站西北反弯、站场和运河桥位已修订。9 个地物检查点的均方根偏差 40.7 m，王江泾南仍有约 1.6 km 淡线。载入四张扫描图后可选「盛泽至王江泾 · 1∶1 万」，点「上版线」对照。旧图与主线不透明度独立调节。
+**[高清图配准和修订记录](research/tenk/hd/README.md)** · [8 幅图册索引](research/tenk/scans/README.md)。网页选择「盛泽至嘉兴 · 1∶1 万」，可在下拉框定位整幅图，或用按钮直达盛泽站、运河桥、王江泾、嘉兴站。用「上版线」比较 981d3a5，独立调节旧图和主线不透明度。13 个地物检查点均方根偏差约 50 m。
 
-![万分之一图接边及修订对照](research/tenk/sheets.svg)
-
-点「盛泽对照」查看[盛泽至王江泾的分歧](research/shengze/README.md)。红线为现有主线，青线为浙江五万分一图上的铁路判读线。模型盛泽站距后者约 1.24 公里，跨运河后差距缩小。[另存的对照 KML](output/shengze_h7.kml)仅用于比对。
+点「盛泽对照」查看[盛泽至王江泾的分歧](research/shengze/README.md)。红线为现有主线，青线为浙江五万分一图上的铁路判读线。模型盛泽站距后者约 1.23 公里，跨运河后差距缩小。[另存的对照 KML](output/shengze_h7.kml)仅用于比对。
 
 选择「全线旧图」查看 1959 年印刷的美军地形图，或选择「浙江旧图」查看王江泾到嘉兴的浙江五万分一图。浙江旧图已按图幅边界南北拼接。「江苏旧图」提供平望镇整幅，「苏浙叠图」可分别设置江苏、浙江、复原主线不透明度，交换图层顺序，定位运河桥位。[两幅图的配准与分歧](research/atlas/README.md)。可在新旧配准之间切换，点「配准偏差」查看五处检查点，点米数放大，点「查看整图」返回。「县城 1936」提供 1∶1 万《嘉兴县治》和三处单独的检查点。网页按需加载旧图。详见[处理方法](HANDOVER.md#历史地图叠加)。
 
 ## 王江泾至嘉兴
 
-浙江五万分一地形图显示，铁路出王江泾后沿运河东岸南行，随后向东南折出。修订线相对上版最大向西移约 600 米。现版王江泾至嘉兴为 14.312 公里，比文献短 507 米。[重新配准并查核日本地图](research/jiaxing/registration.md)后，五处检查点与五万分一旧图相差约 39–233 米，实际轨道中心误差未知。
+王江泾镇南段为淡线，缺少《下睦港》图幅的区间沿用五万分一图与运河间距推定。进入双桥镇后以清绘图的铁路和桥号为主，向东南折出，经塘汇镇入嘉兴站。现版站距 14.390 公里，比文献短 429 米。进站弯道及站场里程基点待核。
 
 [旧图、遗迹与配准记录](research/jiaxing/README.md) · [四线对照 KML](output/jiaxing_comparison.kml)。网页选择「嘉兴对照」，紫红虚线为上版，绿点线为旧图直接配准结果。
 
@@ -38,7 +36,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [sujia_detail.kml](output/sujia_detail.kml) | 查看 25 段的依据、8 个站和 9 个参照点 |
+| [sujia_detail.kml](output/sujia_detail.kml) | 查看 27 段的依据、8 个站和 9 个参照点 |
 | [shengze_comparison.kml](output/shengze_comparison.kml) | 单独比对盛泽南北两个方案 |
 | [sujia.gpx](output/sujia.gpx) | 同一主线的 GPX 轨迹，无模拟时间 |
 | [sujia.geojson](output/sujia.geojson) | 在 GIS 内检查分段和点位 |
@@ -53,13 +51,13 @@
 
 ## 哪些地方可信
 
-线路依据旧站记述、遗迹、路基改路记录、地形和里程共同推定。尚未取得可以逐段配准的竣工线路平面图。**全长比文献短 532 米，不能据此推算横向误差。** 盛泽站及两侧、运河东岸到东方路的衔接、嘉兴站东北接轨弯道尤其需要复核。
+线路依据旧站记述、遗迹、路基改路记录、地形和里程共同推定。尚未取得可以逐段配准的竣工线路平面图。**全长比文献短 475 米，不能据此推算横向误差。** 盛泽站及两侧、运河东岸到东方路的衔接、嘉兴站东北接轨弯道尤其需要复核。
 
 | 图上等级 | 含义 | 约长 |
 |---|---|---:|
-| B 蓝 | 旧图符号较清楚或有旧路基改路记载 | 11.45 km |
-| C 橙 | 可判断大致经过的地带，精确线位待考 | 54.84 km |
-| D 红 | 存在不同解释或缺少足以确定曲线的资料 | 7.62 km |
+| B 蓝 | 旧图符号较清楚或有旧路基改路记载 | 18.70 km |
+| C 橙 | 可判断大致经过的地带，精确线位待考 | 47.68 km |
+| D 红 | 存在不同解释或缺少足以确定曲线的资料 | 7.58 km |
 
 没有一段达到可按实测原轨道定位的 A 级。站点等级另评，站址较可靠也可能不清楚如何进站。采样间隔不超过 40 米，仅用于平滑显示。
 
@@ -74,19 +72,21 @@
 | 吴江 | 21.529 | 21.842 | +335 |
 | 八坼 | 32.798 | 32.882 | −229 |
 | 平望 | 44.159 | 44.216 | −26 |
-| 盛泽 | 53.261 | 53.116 | −202 |
-| 王江泾 | 59.621 | 59.596 | +119 |
-| 嘉兴 | 74.440 | 73.908 | −507 |
+| 盛泽 | 53.261 | 53.090 | −228 |
+| 王江泾 | 59.621 | 59.575 | +125 |
+| 嘉兴 | 74.440 | 73.965 | −429 |
 
 ## 如何复核和修订
 
 1. 先看[工作交接与分析过程](HANDOVER.md)，再阅读[复原记录](research/README.md)、[史料说明](references/README.md)及[影像判读说明](imagery/README.md)。[来源总表](references/index.csv)列出链接、原件路径和可得的哈希。没有取得原件或没有随库附送的资料已标明用途。
 2. 从[站点表](stations/stations.csv)或[分段表](research/lengths.csv)找到有疑问的地方。用[地标](research/landmarks.csv)和[历次试线](research/trials/results.csv)对比。分段表的 end 为末端控制点 ID，起点为上段终点，首段从 S0 起。
-3. 在本目录用 Python 3.12 执行下列命令。静态 OSM 图使用 Noto Sans CJK，字体目录和重建底图的方法见[交接文档](HANDOVER.md)。复算当前成果不需要下载地图。若要改线，先改 [alignment.csv](research/alignment.csv)，需要时同步修订 [segments.csv](research/segments.csv) 和 [input.csv](stations/input.csv)。
+3. 在本目录用 Python 3.12 执行下列命令。静态 OSM 图使用 Noto Sans CJK，字体目录和重建底图的方法见[交接文档](HANDOVER.md)。复算当前成果不需要下载地图。若要改线，高清图段先改 [tangents.csv](research/tenk/hd/tangents.csv) 并用 `python scripts/hd_alignment.py --write` 重建 [alignment.csv](research/alignment.csv)，需要时同步修订 [segments.csv](research/segments.csv) 和 [input.csv](stations/input.csv)。
 
 ```bash
 python -m pip install -r scripts/requirements.txt
+python scripts/hd_alignment.py
 python scripts/build.py
+python scripts/hd.py
 python scripts/audit.py
 python scripts/jiaxing.py
 python scripts/jiaxing_map.py

@@ -49,7 +49,7 @@ def diagnostics():
         print(mode,'check / leave one out (m)',*[rms(np.array(errors)[mask]) for mask in (~use,use)])
     with (folder/'samples.csv').open('w',encoding='utf8',newline='') as file:
         out=csv.writer(file,lineterminator='\n')
-        before,after=shape(route),shape(build()[0])
+        before,after=shape(route),shape(build(folder/'hd/baseline.csv')[0])
         out.writerow(['x','y','mark','lon','lat','chain_m','gap_to_old_m','gap_to_current_m'])
         for z,r,p in zip(a,q,track):
             out.writerow([z.real,z.imag,r['mark'],*p.round(7),round(line.project(pt(p))),round(before.distance(pt(p)),1),round(after.distance(pt(p)),1)])

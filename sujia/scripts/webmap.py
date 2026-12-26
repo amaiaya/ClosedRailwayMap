@@ -8,7 +8,7 @@ parser.add_argument('--out', type=Path, default=root.parent/'dist')
 dest=parser.parse_args().out.resolve()
 dest.mkdir(parents=True,exist_ok=True)
 data=json.loads((root/'output/sujia.geojson').read_text('utf8'))['features']
-assert len(data)==42 and len([r for r in data if 'id' in r['properties']])==8
+assert len(data)==44 and len([r for r in data if 'id' in r['properties']])==8
 doc=ET.parse(root/'output/shengze_comparison.kml')
 def read(tag):
     element=doc.findall('.//{*}'+tag+'/{*}coordinates')[1]
@@ -69,8 +69,6 @@ def cached_layer(key):
     if not path.is_file():
         return None
     digest,bounds={
-        'ten':('c8078ad790e9a3fb4e6892a77e11c285a721fdb1fb00940c7a1445aa0ac86319',
-               [[30.87375606685628,120.63365936279297],[30.94036603542274,120.73202133178711]]),
         'h16':('69e2cd51daf593abcebb5328da8dbb3bab43077f309f752ed59afd4526e4db1b',
                [[30.841446993572035,120.58516502380371],[31.005642204161642,120.82892417907715]])
     }[key]
@@ -91,11 +89,8 @@ model['rasters']={
     'prior':layer('prior',h7(),82),
     'city':layer('city',county(*render_fit(city)),90),
 }
-ten_cache=None if os.getenv('SUJIA_10K') else cached_layer('ten')
-if ten_cache or os.getenv('SUJIA_10K'):
-    import tenk
-    tenk.add_web_data(model)
-    model['rasters']['ten']=ten_cache or layer('ten',tenk.raster(Path(os.environ['SUJIA_10K'])),95)
+import hd_tiles
+hd_tiles.export(dest,model)
 (dest/'map.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 for name in ('leaflet.css','leaflet.js','LICENSE'):
     shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)

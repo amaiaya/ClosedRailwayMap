@@ -75,7 +75,7 @@ if __name__=='__main__':
     def add(parent,key,txt):ET.SubElement(parent,key).text=txt
     add(doc,'name','王江泾至嘉兴 · 线位考证（仅供比对）')
     add(doc,'description','H7 中央研究院 CCTS 浙江五万分一图层。今河道 © OpenStreetMap contributors / ODbL。线位均属推定。')
-    for n,ll,color,w in [('上一版 7d5b7fc',old,'ff5852c5','4'),('H7 整体配准 · 未修正',raw,'ff9d5496','2'),('按河道间距推算 · 局部',adjusted,'ff407aba','2'),('修订主线',new,'ff756200','5')]:
+    for n,ll,color,w in [('上一版 be50bc7',old,'ff5852c5','4'),('H7 整体配准 · 未修正',raw,'ff9d5496','2'),('按河道间距推算 · 局部',adjusted,'ff407aba','2'),('修订主线',new,'ff756200','5')]:
         p=ET.SubElement(doc,'Placemark');add(p,'name',n)
         style=ET.SubElement(ET.SubElement(p,'Style'),'LineStyle')
         add(style,'color',color);add(style,'width',w)

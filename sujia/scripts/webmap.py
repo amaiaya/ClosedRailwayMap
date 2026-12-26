@@ -15,29 +15,43 @@ import base64,io
 from PIL import Image
 from pyproj import Transformer
 from geometry import CRS
-# Rectify the local TM raster onto a Web Mercator grid for Leaflet.
-im=Image.open(root/'maps/osm_base.png')
-w,h=im.size
-tm=Transformer.from_crs(3857,CRS,always_xy=True)
-to_ll=Transformer.from_crs(3857,4326,always_xy=True)
-left,bottom,right,top=Transformer.from_crs(CRS,3857,always_xy=True).transform_bounds(-21600,40200-32*h,-21600+32*w,40200)
-model['bounds']=[to_ll.transform(left,bottom)[::-1],to_ll.transform(right,top)[::-1]]
-def uv(i,j):
-    x,y=tm.transform(left+i/w*(right-left),top-j/h*(top-bottom))
-    return ((x+21600)/32,(40200-y)/32)
-mesh=[]
-for x in range(0,w,64):
-    for y in range(0,h,64):
-        u,v=min(w,x+64),min(h,y+64)
-        mesh.append(((x,y,u,v),uv(x,y)+uv(x,v)+uv(u,v)+uv(u,y)))
-raster=im.transform((w,h),Image.Transform.MESH,mesh,Image.Resampling.BICUBIC,fillcolor='#e6ebe7')
-buf=io.BytesIO()
-raster.save(buf,'JPEG',quality=89,optimize=True)
+from historical import ams,h7
+
+def base_map(name,x0,y0,step):
+    """Rectify a local TM raster onto a Web Mercator grid."""
+    im=Image.open(root/'maps'/name)
+    w,h=im.size
+    tm=Transformer.from_crs(3857,CRS,always_xy=True)
+    to_ll=Transformer.from_crs(3857,4326,always_xy=True)
+    l,b,r,t=Transformer.from_crs(CRS,3857,always_xy=True).transform_bounds(x0,y0-step*h,x0+step*w,y0)
+    bounds=[to_ll.transform(l,b)[::-1],to_ll.transform(r,t)[::-1]]
+    def uv(i,j):
+        x,y=tm.transform(l+i/w*(r-l),t-j/h*(t-b))
+        return ((x-x0)/step,(y0-y)/step)
+    mesh=[]
+    for x in range(0,w,64):
+        for y in range(0,h,64):
+            u,v=min(w,x+64),min(h,y+64)
+            mesh.append(((x,y,u,v),uv(x,y)+uv(x,v)+uv(u,v)+uv(u,y)))
+    return im.transform((w,h),Image.Transform.MESH,mesh,Image.Resampling.BICUBIC,fillcolor='#e6ebe7'),bounds
+
+def layer(pair,quality):
+    im,bounds=pair
+    buf=io.BytesIO()
+    im.save(buf,'WEBP',quality=quality,method=5)
+    return dict(bounds=bounds,src='data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode())
+model['rasters']={
+    'base':layer(base_map('osm_base.png',-21600,40200,32),84),
+    'detail':layer(base_map('jiaxing_base.png',1600,-10700,10),85),
+    'ams':layer(ams(),80),
+    'h7':layer(h7(),89),
+}
+model['kml']=base64.b64encode((root/'output/sujia.kml').read_bytes()).decode()
 vendor=root/'scripts/leaflet'
 css=(vendor/'leaflet.css').read_text('utf8')
 js=(vendor/'leaflet.js').read_text('utf8').split('//# sourceMappingURL')[0]
 license_text=(vendor/'LICENSE').read_text('utf8')
 target=(root/'scripts/webmap.html').read_text('utf8')
-for key,value in {'CSS':css,'LIB':'/*'+license_text+'*/\n'+js,'INSERT_MODEL':json.dumps(model,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),'RASTER':base64.b64encode(buf.getvalue()).decode()}.items():
+for key,value in {'CSS':css,'LIB':'/*'+license_text+'*/\n'+js,'INSERT_MODEL':json.dumps(model,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}.items():
     target=target.replace('/*'+key+'*/',value)
 (root/'maps/sujia_osm.html').write_text(target,encoding='utf8')

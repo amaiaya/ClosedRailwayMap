@@ -2,7 +2,7 @@
 
 **接手时先看** [OSM 全线图](maps/sujia_osm.png) · [交互地图](maps/sujia_osm.html) · [25 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
 
-交接日期为 2026-12-26。上版为 [7d5b7fc](https://github.com/amaiaya/Map/commit/7d5b7fc78f11e7986987123d1d2e5e75c2858f54)。本次在原项目 historical_railways/sujia/ 内修订王江泾至嘉兴北的线位。下文命令均在该目录执行。
+交接日期为 2026-12-26。上版为 [be50bc7](https://github.com/amaiaya/ClosedRailwayMap/commit/be50bc7f9a68b6e4c7efa9b5d0a4159224137da3)。本次迁移保留了初版、OSM 版、嘉兴修订版三个项目快照。独立仓库中的项目目录为 sujia/。下文命令均在该目录执行。
 
 ## 1. 当前能交付到什么程度
 
@@ -57,8 +57,16 @@
 
 - [静态全线图](maps/sujia_osm.png)按 32 米/像素绘制。底图由江苏、浙江 OSM 数据裁剪、简化，现代水系、道路与铁路保留作参照。线色表示证据等级，站牌数字为文献公里。为方便阅读，地名标注做了避让。不能根据图片像素反推精确坐标。
 - 将 [交互图](maps/sujia_osm.html) 下载到本地，用浏览器打开。默认内置底图、Leaflet、25 段线位、17 个点和北案，无需服务器。按「盛泽两案」查看差异，再开启「参照地物」核对中和桥和炮楼。选择车站可看坐标，点线可看依据。按「嘉兴对照」可见上版、旧图直接配准线及秋泾桥网页标点。按「全线」返回并隐藏对照。
-- 内置底图是有限范围的概览，放大后会模糊。需要街道级对照时，可联网开启「在线 OSM 详图」，这会向 OSM 请求当前视窗的瓦片。在线地图随时间更新，和归档底图可能有差异。
+- 内置底图是有限范围的概览，放大后会模糊。需要街道级对照时，可联网开启「在线 OSM」，这会向 OSM 请求当前视窗的瓦片。在线地图随时间更新，和归档底图可能有差异。
 - 在 GIS 中用 [sujia.geojson](output/sujia.geojson) 按 geometry 类型分开加载线与点，再叠加待验证地物。比较距离用米制投影，坐标轴始终按经度、纬度。局部投影参数见 [geometry.py](scripts/geometry.py)。
+
+### 历史地图叠加
+
+[historical.py](scripts/historical.py) 从两张 AMS 原图读取东经 120°30′、120°45′ 与北纬 31°、31°15′ 或 30°45′ 的交点。对各幅经纬网做双线性插值，再按 Web Mercator 像素逆采样，沿北纬 31° 拼接。两图下边注均标 4-59，指印刷日期。局部纸张变形、旧测量基准和外插均会造成偏差，未用 AMS 公路线校准轨道。
+
+[浙江沿线节选](research/jiaxing/corridor.webp) 沿 H7 人工判读线两侧各保留约 144 个源像素。透明部分不表示当年没有铁路。使用 [jiaxing.py](scripts/jiaxing.py) 中由控制点求出的相似变换，逆变换采样到 Web Mercator，不按复原路线拉伸旧图。配准偏差见[检核表](research/jiaxing/residuals.csv)。常规重建使用仓内节选。若另有原始分块，可用 python scripts/historical.py --tiles 分块目录 复查哈希并生成节选。
+
+[scripts/webmap.py](scripts/webmap.py) 将两套旧图、本地 OSM 底图、主线 KML 和 Leaflet 嵌入 HTML。浏览器的旧图层位于现代底图上方、矢量线下方。不透明度只改变旧图。测试 0%、中间值和 100%，核对两种比较模式、离线回退及 KML 下载。网页预览为浏览器截图，重新排版后应更新。
 
 ## 4. 重跑与修改
 

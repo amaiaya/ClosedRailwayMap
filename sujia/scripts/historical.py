@@ -1,7 +1,7 @@
-"""Historical raster layers for Leaflet. Run with --tiles to refresh the H7 corridor."""
+"""Historical raster layers for Leaflet. Run with --tiles to refresh the H7 sheet pair."""
 import argparse,math,csv,hashlib
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image
 from jiaxing import ROOT,J,a,b,geo,read
 import numpy as np
 
@@ -38,42 +38,63 @@ def ams():
             mesh.append(((0,j,w,k),uv(0,j)+uv(0,k)+uv(w,k)+uv(w,j)))
         im.paste(source.transform((w,end-start),Image.Transform.MESH,mesh,Image.Resampling.BICUBIC),(0,start))
     return im,[[inv(merc(31)-south*scale),west],[inv(merc(31)+north*scale),east]]
-def make_strip(folder):
-    # Only the narrow research extract is stored. Unavailable pixels stay transparent.
-    sheet=Image.new('RGBA',(1010,2762))
-    for row in read('sources.csv'):
-        if not row['file'].startswith('Zh14_'):continue
-        _,x,y=Path(row['file']).stem.split('_')
-        pos=((int(x)-13679)*256-510,(int(y)-6706)*256-310)
-        if pos[0]+256<=0 or pos[1]+256<=0 or pos[1]>=2400:continue
-        path=folder/row['file']
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256'],path
-        sheet.paste(Image.open(path).convert('RGBA'),pos)
-    mask=Image.new('L',sheet.size)
-    d=ImageDraw.Draw(mask)
-    pts=[(int(r['x']),int(r['y'])) for r in read('trace.csv') if 436<=int(r['y'])<=2305]
-    d.line(pts,fill=255,width=288,joint='curve')
-    for x,y in pts:d.ellipse((x-144,y-144,x+144,y+144),fill=255)
-    alpha=np.minimum(np.array(mask.filter(ImageFilter.GaussianBlur(6))),np.array(sheet.getchannel('A')))
-    sheet.putalpha(Image.fromarray(alpha))
-    sheet.save(J/'corridor.webp',quality=91,method=6)
+# Raw CCTS mosaic frame: 120°30′–120°45′, 30°40′–31°00′.
+# The map's raw grid is NOT the final geographic extent after registration.
+def tile_frame():
+    for z,x0,x1,y0,y1 in [(13,6838,6843,3353,3362),(14,13679,13684,6706,6717)]:
+        for x in range(x0,x1+1):
+            for y in range(y0,y1+1):
+                yield z,x,y,f'Zh{z}_{x}_{y}.png'
+def frame(z=14):
+    n=256*2**z
+    return (round(n*(180+120.5)/360),round(n*(1-merc(31)/math.pi)/2),
+            round(n*(180+120.75)/360),round(n*(1-merc(30+2/3)/math.pi)/2))
+def make_sheets(folder):
+    records={r['file']:r for r in read('sheets.csv')}
+    left,top,right,bottom=frame()
+    def assemble(z,x,y,w,h):
+        tile=Image.new('RGB',(w*256,h*256))
+        for i in range(x,x+w):
+            for j in range(y,y+h):
+                name=f'Zh{z}_{i}_{j}.png'
+                path=folder/name
+                assert hashlib.sha256(path.read_bytes()).hexdigest()==records[name]['sha256'],name
+                with Image.open(path) as part:
+                    assert part.size==(256,256)
+                    tile.paste(part.convert('RGB'),((i-x)*256,(j-y)*256))
+        return tile
+    base=assemble(13,6838,3353,6,10)
+    src=base.transform((right-left,bottom-top),Image.Transform.AFFINE,
+        (.5,0,left/2-6838*256,0,.5,top/2-3353*256),Image.Resampling.BICUBIC)
+    src.paste(assemble(14,13679,6706,6,12),(13679*256-left,6706*256-top))
+    src.save(J/'sheets.webp',quality=86,method=5)
+
 def h7():
-    # Forward map u+iv = a*(x+iy)+b. PIL needs the inverse, including the crop origin.
-    im=Image.open(J/'corridor.webp').convert('RGBA')
-    l,t,r,bottom=-60,-135,960,2010
+    # Coordinates of the old control-point origin relative to the complete raw sheet pair.
+    x0,y0,x1,y1=frame()
+    offset=complex(13679*256+510-x0,6706*256+310-y0)
+    im=Image.open(J/'sheets.webp').convert('RGB')
+    w,h=im.size
+    assert (w,h)==(x1-x0,y1-y0)
+    corners=[a*(complex(x,y)-offset)+b for x in (0,w) for y in (0,h)]
+    l,t=[math.floor(min(f(z) for z in corners)) for f in (lambda z:z.real,lambda z:z.imag)]
+    r,bottom=[math.ceil(max(f(z) for z in corners)) for f in (lambda z:z.real,lambda z:z.imag)]
     c=1/a
-    origin=(complex(l,t)-b)*c
+    origin=(complex(l,t)-b)*c+offset
     mat=(c.real,-c.imag,origin.real,c.imag,c.real,origin.imag)
-    view=im.transform((r-l,bottom-t),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
-    for row in read('trace.csv')[3:]:
-        z=a*complex(int(row['x']),int(row['y']))+b
-        assert view.getpixel((round(z.real-l),round(z.imag-t)))[3]>250
+    view=im.convert('RGBA').transform((r-l,bottom-t),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
+    for row in read('trace.csv')+read('controls.csv'):
+        xy=complex(int(row['x']),int(row['y']))
+        z=a*xy+b
+        assert abs((z-complex(l,t))*c+origin-offset-xy)<1e-7
+        assert view.getpixel((round(z.real-l),round(z.imag-t)))[3]==255
     return view,[geo(complex(l,bottom))[::-1].tolist(),geo(complex(r,t))[::-1].tolist()]
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('--tiles',type=Path,help='Folder holding the original Zh14 PNGs listed in sources.csv')
+    p.add_argument('--tiles',type=Path,help='Directory of CCTS PNGs catalogued in sheets.csv')
     args=p.parse_args()
-    if args.tiles:make_strip(args.tiles)
+    if args.tiles:make_sheets(args.tiles)
     for proc in [ams,h7]:
         raster,bounds=proc()
         print(proc.__name__,raster.size,bounds)

@@ -18,7 +18,7 @@ def extract(folder):
     wkb=osm.geom.WKBFactory()
     checked=set()
     out={k:[] for k in ['park','land','water','river','canal','road','artery','express','rail']}
-    for province in (('jiangsu','zhejiang') if SCALE==32 else ('zhejiang',)):
+    for province in (('jiangsu','zhejiang') if SCALE in (32,20) else ('zhejiang',)):
         src=folder/(province+'.pbf')
         with open(ROOT/'references/index.csv') as f:
             ref=next(r for r in csv.DictReader(f) if r['id']=='O1-'+province)
@@ -49,7 +49,7 @@ def extract(folder):
                     nodes=obj.nodes
                     if not len(nodes):continue
                     l=nodes[0].location
-                    if not l.valid() or not 120.35<l.lon<121.02 or not 30.64<l.lat<31.46:continue
+                    if not l.valid() or not 120.35<l.lon<121.02 or not 30.56<l.lat<31.46:continue
                 geom=from_wkb(wkb.create_multipolygon(obj) if area else wkb.create_linestring(obj))
                 if not clip.intersects(geom):continue
             except RuntimeError:continue

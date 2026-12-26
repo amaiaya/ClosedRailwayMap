@@ -64,9 +64,9 @@
 
 [historical.py](scripts/historical.py) 从两张 AMS 原图读取东经 120°30′、120°45′ 与北纬 31°、31°15′ 或 30°45′ 的交点。对各幅经纬网做双线性插值，再按 Web Mercator 像素逆采样，沿北纬 31° 拼接。两图下边注均标 4-59，指印刷日期。局部纸张变形、旧测量基准和外插均会造成偏差，未用 AMS 公路线校准轨道。
 
-[浙江沿线节选](research/jiaxing/corridor.webp) 沿 H7 人工判读线两侧各保留约 144 个源像素。透明部分不表示当年没有铁路。使用 [jiaxing.py](scripts/jiaxing.py) 中由控制点求出的相似变换，逆变换采样到 Web Mercator，不按复原路线拉伸旧图。配准偏差见[检核表](research/jiaxing/residuals.csv)。常规重建使用仓内节选。若另有原始分块，可用 python scripts/historical.py --tiles 分块目录 复查哈希并生成节选。
+[嘉兴南北两幅](research/jiaxing/sheets.webp) 用图幅格网拼接。[原始分块清单](research/jiaxing/sheets.csv)包含 132 个分块，中央研究院 CCTS 图像保留原版权，用于非商业历史研究。旧版 corridor.webp 仅用于复核上版裁切。新版按 [jiaxing.py](scripts/jiaxing.py) 的原控制点原点换算两幅全景的像素偏移，再按相似变换逆采样到 Web Mercator。具体范围、误差和选型见[嘉兴专题](research/jiaxing/README.md)。有原始分块时，执行 python scripts/historical.py --tiles 分块目录 可校验并重新生成全景。日常构建无需重取瓦片。用 python scripts/jiaxing_background.py 地图目录 可由两省 PBF 重建两幅全景下面的现代底图。
 
-[scripts/webmap.py](scripts/webmap.py) 将两套旧图、本地 OSM 底图、主线 KML 和 Leaflet 嵌入 HTML。浏览器的旧图层位于现代底图上方、矢量线下方。不透明度只改变旧图。测试 0%、中间值和 100%，核对两种比较模式、离线回退及 KML 下载。网页预览为浏览器截图，重新排版后应更新。
+[scripts/webmap.py](scripts/webmap.py) 将两套旧图、本地 OSM 底图、主线 KML 和 Leaflet 嵌入 HTML。浏览器的旧图层位于现代底图上方、矢量线下方。两条滑块分别改变旧图和主线所在的图层，主线的描边同步淡出。测试 0%、中间值和 100%，核对两种比较模式、离线回退及 KML 下载。网页预览为浏览器截图，重新排版后应更新。
 
 ## 4. 重跑与修改
 

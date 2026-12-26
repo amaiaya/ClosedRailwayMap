@@ -9,8 +9,11 @@ def read(tag):
     element=doc.findall('.//{*}'+tag+'/{*}coordinates')[1]
     return [[float(v) for v in pair.split(',')[:2]] for pair in element.text.split()]
 model=dict(features=data,alt=read('LineString'),north=read('Point')[0])
-from jiaxing import old,site,raw
+from jiaxing import old,site,raw,a,b,X,U,geo,err,controls
 model.update(previous=old.tolist(),historical=raw[3:].round(7).tolist(),site=site.tolist())
+model['checks']=[
+    dict(id=r['id'],name=r['feature'],mapped=geo(a*x+b).tolist(),modern=geo(u).tolist(),metres=round(err(a*x+b,u),1))
+    for r,x,u in zip(controls,X,U) if r['role']=='check']
 import base64,io
 from PIL import Image
 from pyproj import Transformer
@@ -42,9 +45,10 @@ def layer(pair,quality):
     return dict(bounds=bounds,src='data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode())
 model['rasters']={
     'base':layer(base_map('osm_base.png',-21600,40200,32),84),
+    'context':layer(base_map('jiaxing_context.webp',-13000,-4000,20),86),
     'detail':layer(base_map('jiaxing_base.png',1600,-10700,10),85),
     'ams':layer(ams(),80),
-    'h7':layer(h7(),89),
+    'h7':layer(h7(),82),
 }
 model['kml']=base64.b64encode((root/'output/sujia.kml').read_bytes()).decode()
 vendor=root/'scripts/leaflet'

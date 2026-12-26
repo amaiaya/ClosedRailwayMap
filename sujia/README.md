@@ -6,7 +6,7 @@
 
 ## 历史地图叠加
 
-[下载交互地图 HTML](https://github.com/amaiaya/ClosedRailwayMap/raw/refs/heads/main/sujia/maps/sujia_osm.html)，用浏览器打开。选择「全线旧图」查看 1959 年印刷的美军地形图，或选择「嘉兴旧图」查看王江泾到嘉兴的浙江五万分一图。滑块可在 0% 到 100% 间调节旧图不透明度。两套图层均可离线使用。详见[处理方法](HANDOVER.md#历史地图叠加)。
+[下载交互地图 HTML](https://github.com/amaiaya/ClosedRailwayMap/raw/refs/heads/main/sujia/maps/sujia_osm.html)，用浏览器打开。选择「全线旧图」查看 1959 年印刷的美军地形图，或选择「嘉兴旧图」查看王江泾到嘉兴的浙江五万分一图。嘉兴旧图已按图幅边界南北拼接。两条滑块分别控制旧图与复原主线的不透明度。点「配准偏差」查看三处检查点，点米数放大，点「查看整图」返回。两套图层均可离线使用。详见[处理方法](HANDOVER.md#历史地图叠加)。
 
 ## 本次修订 · 王江泾至嘉兴
 

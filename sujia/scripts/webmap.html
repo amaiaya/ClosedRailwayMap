@@ -107,6 +107,7 @@ section{border:none;margin:0;padding-bottom:6px}
 <div class="switches">
 <label><input type="checkbox" id="st" checked>站名</label>
 <label><input type="checkbox" id="land">参照地物</label>
+<label><input type="checkbox" id="thin">细线核对</label>
 <label><input type="checkbox" id="errors">配准偏差</label>
 <label><input type="checkbox" id="online" checked>在线底图</label>
 </div>
@@ -203,15 +204,17 @@ function start(data){
  const track=L.featureGroup().addTo(map), stops=L.featureGroup().addTo(map);
  const landmarks=L.layerGroup(), errors=L.layerGroup(), historical=L.layerGroup().addTo(map);
  const stationList=[];
+ const outlines=[],axes=[];
  stations.add(new Option('按车站定位',''));
  function popup(title,body,source){return '<strong>'+title+'</strong>'+body+'<small>依据 '+source+'</small>'}
  for(const f of data.features){
   const p=f.properties, c=f.geometry.coordinates;
   if(f.geometry.type==='LineString'){
    const path=c.map(([x,y])=>[y,x]);
-   L.polyline(path,{pane:'rail',color:'white',weight:7,interactive:false}).addTo(track);
-   L.polyline(path,{pane:'rail',color:p.stroke,weight:4}).addTo(track)
+   outlines.push(L.polyline(path,{pane:'rail',color:'white',weight:7,interactive:false}).addTo(track));
+   const axis=L.polyline(path,{pane:'rail',color:p.stroke,weight:4,smoothFactor:0}).addTo(track)
     .bindPopup(popup(p.label,p.start_km+' – '+p.end_km+' km<br>'+p.detail,p.source));
+   axes.push(axis);
   }else if(p.id){
    const marker=L.circleMarker([c[1],c[0]],{radius:6,color:'#143b3a',weight:3,fillColor:'white',fillOpacity:1})
     .bindPopup(popup(p.name+'站','文献里程 '+p.km+' km · 模型 '+p.model_km+' km<br>'+p.description,p.source))
@@ -224,6 +227,11 @@ function start(data){
     .bindTooltip(p.label).bindPopup(popup(p.label,p.note,p.source));
   }
  }
+ el('thin').onchange=()=>{
+  const thin=el('thin').checked;
+  for(const layer of outlines)layer.setStyle({opacity:thin?0:1});
+  for(const layer of axes)layer.setStyle({weight:thin?1.5:4});
+ };
  function toggle(id,layer){
   el(id).onchange=()=>el(id).checked?layer.addTo(map):layer.remove();
  }

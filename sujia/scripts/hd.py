@@ -179,9 +179,13 @@ def audit():
     for r in obs:
         pt=ll(xy(r))
         w=Point(*project.transform(*pt))
-        rows.append([r['sheet'],r['x'],r['y'],r['mark'],*pt.round(7),
+        rows.append([r['sheet'],r['x'],r['y'],r['mark'],r['feature'],*pt.round(7),
                      round(line.project(w),1),round(line.distance(w),1)])
-    write('samples.csv','sheet x y mark lon lat nearest_chain_m distance_m',rows)
+    write('samples.csv','sheet x y mark feature lon lat nearest_chain_m distance_m',rows)
+    for flag in ('rail','corridor'):
+        d = np.array([r[-1] for r in rows if r[4]==flag])
+        print(flag,len(d),'median / RMS / 95% / max',
+              np.round([np.median(d),np.mean(d*d)**.5,np.percentile(d,95),d.max()],1))
     for key in frames:
         d=np.array([r[-1] for r in rows if r[0]==key])
         if len(d):

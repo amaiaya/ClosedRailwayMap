@@ -83,9 +83,16 @@ def audit():
     for r in read('trace.csv'):
         pt = ll(xy(r))
         w = Point(*project.transform(*pt))
-        rows.append([r['sheet'],r['x'],r['y'],r['mark'],*pt.round(7),
+        rows.append([r['sheet'],r['x'],r['y'],r['mark'],r['role'],*pt.round(7),
                      round(line.project(w),1),round(line.distance(w),1)])
-    write('samples.csv','sheet x y mark lon lat nearest_chain_m distance_m',rows)
+    write('samples.csv','sheet x y mark role lon lat nearest_chain_m distance_m',rows)
+    for flag in ('fit','check'):
+        subset = [r for r in rows if r[4]==flag]
+        d = np.array([r[-1] for r in subset])
+        print('rail',flag,len(d),'median / RMS / 95% / max',
+              np.round([np.median(d),np.mean(d*d)**.5,np.percentile(d,95),d.max()],1))
+        if flag=='check':
+            assert {r[0] for r in subset} == set(frames)-{'130'}
     for key in frames:
         d=np.array([r[-1] for r in rows if r[0]==key])
         if len(d):

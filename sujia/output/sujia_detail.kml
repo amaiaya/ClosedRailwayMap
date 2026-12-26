@@ -296,8 +296,8 @@
       <Placemark>
         <name>25 · B 双桥镇至塘汇镇北</name>
         <description>较有依据｜模型 65.905–70.552 km
-对读两套万分之一图，经八十八号桥向东南进入塘汇镇。
-依据 H21 H20（见资料表）</description>
+对读两套万分之一图，经八十八号桥向东南进入塘汇镇。晓星化纤北侧的 93 号桥候选墩位用于独立核对。
+依据 H21 H20 R23 R27（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -493,6 +493,14 @@
 依据 R01 R09</description>
         <Point>
           <coordinates>120.7096,30.8851,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>93 号桥墩（晓星化纤北侧）</name>
+        <description>官荡大桥以南、东方北路西侧。取河弯北岸的矩形轮廓为候选墩位，距复原线约 8 米。树冠遮挡，墩体身份待现场核验。
+依据 R23 R27 H21 H20 V1 V3 V2</description>
+        <Point>
+          <coordinates>120.748736,30.803618,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>

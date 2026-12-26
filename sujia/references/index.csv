@@ -39,10 +39,11 @@ T2,"美国国会图书馆 Eastern China 1:50,000",https://www.loc.gov/resource/g
 T3,USGS 解密卫星影像 1,https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1,,,检索线索，未取得可配准的当年图幅。
 R21,长虹村碉堡群史话,https://jxxznews.zjol.com.cn/xznews/system/2019/01/11/031394463.shtml,,7231107dc4d1ab9e2333ecb54c83ee8fe902a85807dc83dc9c51accc90b9748f,北虹大桥以东与莫家村旧站的方位，碉堡不能作为轨道中心。
 R22,浙江宣传 · 苏嘉铁路何以映照时代,https://zjnews.zjol.com.cn/zjxc/202304/t20230419_25648316.shtml?v=1.0,,cb84d7a6fa38f5a154949b7160988f27439ddd1507161ce0cb33762077cd1ca1,桥梁和路基遗存线索。未由此取得桥轴坐标。
-R23,岳钦韬 · 嘉兴需要一座抗日战争纪念馆,https://www.jxwwbh.cn/ArticleShow.aspx?ID=576,,97a7aaa31367effeff2c9ec660a56922d305f361dcec5beca43d06c65b068790,嘉兴日报 2015-08-14，见「保护苏嘉铁路第99号桥」。提到王江泾运河上的 76 号桥和东方桥下的 97 号桥（洋桥洞），记有 99 号桥两墩尺寸和跨距。
+R23,岳钦韬 · 嘉兴需要一座抗日战争纪念馆,https://www.jxwwbh.cn/ArticleShow.aspx?ID=576,,97a7aaa31367effeff2c9ec660a56922d305f361dcec5beca43d06c65b068790,嘉兴日报 2015-08-14，见「保护苏嘉铁路第99号桥」。提到王江泾运河上的 76 号桥、东方路官荡大桥南的 93 号桥和东方桥下的 97 号桥（洋桥洞），记有 99 号桥两墩尺寸和跨距。
 R24,嘉兴市中心城区塘汇街道国土空间总体规划（2021–2035）草案公示,https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3241/site/attach/0/38f21235fa554e248847011f5edcb2ac.pdf#page=13,,a9834e1566d00f3f21e97d7d69d94fbe7eed5703d3464452ea561c35b4440485,PDF 第 13 页将苏嘉铁路嘉兴段遗迹（97 号桥墩）列入市级文保点，未给出墩心坐标。
 R25,吴江通 · 天亮了！一位耄耋老人回忆盛泽沦陷前后的故事,https://www.sohu.com/a/251589408_556535,,,2018-09-03，文中 76 号桥遗墩照片用于形制对照，无法单凭照片确定具体墩位。
 R26,了解苏嘉铁路故事，又添一处打卡地！,https://www.sohu.com/a/711721584_121123527,,,99 号桥最靠近嘉兴站，2018 年在桥址旁建纪念雕塑。
+R27,苏嘉铁路 93 号桥墩遗存说明（提供的截图）,,,2ce6d7db3140539146579a30e73d628facccbd70712e00662839aad5e9fac86a,记载东方北路晓星化纤北侧有钢筋混凝土桥墩，2009 年公布为嘉兴市文物保护点。截图未显示原文出处和坐标，公布年份待核原始名录。
 H7,中央研究院 CCTS 浙江省五萬分一地形圖,https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Zhejiang&s=ccts,,,图层 China_50K_Zhejiang，分块指纹和像素见 research/jiaxing。未断定图幅年份。
 H8,嘉興縣 1:100000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH002923.jpg,,,1937-03-25 发行。浙江底本为民国四年，江苏为五年。东北大学外邦图，分块指纹见 research/jiaxing。
 H9,嘉興縣城 1:50000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH004000.jpg,,,1937-10 发行，底本为民国四年浙江陆军测量局图。东北大学外邦图，分块指纹见 research/jiaxing。

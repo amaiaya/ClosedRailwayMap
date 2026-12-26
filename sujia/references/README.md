@@ -29,3 +29,9 @@ H1–H3 来自 Wikimedia Commons 的民国期刊扫描，H4–H6 来自得州大
 [osm.json](../maps/osm.json) 包含 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的选取数据，依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。O1 表示江苏和浙江两份 Geofabrik 分省数据合用，源数据时刻为 2026-12-25T21:21:35Z。各省下载链接指向滚动更新版本。复算本版使用随附选取数据即可。
 
 若要重做选取，在单独工作目录放置 jiangsu.pbf 和 zhejiang.pbf，安装 Python 包 osmium，分别用 [extract_osm.py](../scripts/extract_osm.py) 加参数 jiangsu、zhejiang 生成两个 JSONL，再在同一工作目录运行 [select_osm.py](../scripts/select_osm.py)。该脚本按名称、地理窗口和指定 ID 选取要素，会写入项目 maps/osm.json。新版本中要素可能拆分或改名，先核对原始哈希及要素 ID。
+
+## OSM 全线图与交互地图
+
+[内置底图](../maps/osm_base.png)根据 O1 两省 PBF 裁剪、简化并自行配色，保留现代水系、绿地、建成区、道路和铁路。[制图脚本](../scripts/osm_background.py)与[交接文档](../HANDOVER.md)记录数据范围及复现方法。底图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。交互版仅在用户选择在线详图时调用 OpenStreetMap 标准瓦片，未随库打包在线瓦片。
+
+交互地图使用 [Leaflet 1.9.4](https://leafletjs.com/) 和 [BSD 2-Clause 许可证](../scripts/leaflet/LICENSE)。脚本目录包含来自 unpkg 的 [JavaScript](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)、[CSS](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css) 和[许可原文](https://unpkg.com/leaflet@1.9.4/LICENSE)。生成的 HTML 内嵌许可及运行所需资源。

@@ -4,6 +4,18 @@
 
 **想在世界迷雾里补轨迹，下载 [sujia.kml](output/sujia.kml)**。在 GitHub 文件页选 Download raw file。文件只有一条连续线，长 74.093 km。别把详版和备选线一起导入，以免重复或多画一条支路。已离线解析并检查坐标，未在手机应用内实测。
 
+## OSM 线路地图
+
+[交互地图（下载 HTML）](maps/sujia_osm.html) · [高清全线图](maps/sujia_osm.png) · [工作交接与分析过程](HANDOVER.md)
+
+图中彩线为推定的历史正线，浅色道路、水系与灰色铁路为现代参照。站名旁的数字是文献累计公里。底图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+
+[![苏嘉铁路在现代 OpenStreetMap 底图上的推定线位，含八站、运河及桥址参照](maps/sujia_osm.png)](maps/sujia_osm.png)
+
+在 GitHub 打开交互地图文件页，选择 **Download raw file**，用浏览器打开下载的 HTML。默认可离线缩放、定位车站、点选线段查看依据。选择「盛泽两案」对比南北走向，开启「在线 OSM 详图」可联网查看街道级细节。
+
+## 其他文件
+
 | 文件 | 用途 |
 |---|---|
 | [sujia_detail.kml](output/sujia_detail.kml) | 查看 25 段的依据、8 个站和 9 个参照点 |
@@ -12,7 +24,12 @@
 | [sujia.geojson](output/sujia.geojson) | 在 GIS 内检查分段和点位 |
 | [overview.svg](maps/overview.svg) | 全线及盛泽局部图，可放大查看 |
 
+<details>
+<summary>展开旧线示意图及盛泽局部对照</summary>
+
 ![苏嘉铁路全线走向推定及盛泽站两案](maps/overview.svg)
+
+</details>
 
 ## 哪些地方可信
 
@@ -43,15 +60,17 @@
 
 ## 如何复核和修订
 
-1. 阅读[复原记录](research/README.md)、[史料说明](references/README.md)及[影像判读说明](imagery/README.md)。[来源总表](references/index.csv)列出链接、原件路径和可得的哈希。没有取得原件或没有随库附送的资料已标明用途。
+1. 先看[工作交接与分析过程](HANDOVER.md)，再阅读[复原记录](research/README.md)、[史料说明](references/README.md)及[影像判读说明](imagery/README.md)。[来源总表](references/index.csv)列出链接、原件路径和可得的哈希。没有取得原件或没有随库附送的资料已标明用途。
 2. 从[站点表](stations/stations.csv)或[分段表](research/lengths.csv)找到有疑问的地方。用[地标](research/landmarks.csv)和[历次试线](research/trials/results.csv)对比。分段表的 end 为末端控制点 ID，起点为上段终点，首段从 S0 起。
-3. 在本目录用 Python 3.12 执行下列命令。复算当前成果不需要下载地图。若要改线，先改 [alignment.csv](research/alignment.csv)，需要时同步修订 [segments.csv](research/segments.csv) 和 [input.csv](stations/input.csv)。
+3. 在本目录用 Python 3.12 执行下列命令。静态 OSM 图使用 Noto Sans CJK，字体目录和重建底图的方法见[交接文档](HANDOVER.md)。复算当前成果不需要下载地图。若要改线，先改 [alignment.csv](research/alignment.csv)，需要时同步修订 [segments.csv](research/segments.csv) 和 [input.csv](stations/input.csv)。
 
 ```bash
 python -m pip install -r scripts/requirements.txt
 python scripts/build.py
 python scripts/audit.py
 python scripts/map.py
+python scripts/osm_map.py
+python scripts/webmap.py
 ```
 
 [验证记录](research/validation.md)列出实际检查项目。原版下载后可在本目录用 `sha256sum -c SHA256SUMS` 检查完整性。修改线位后应重新审阅里程表、图上文字和本说明，校验清单仅对应一版文件。

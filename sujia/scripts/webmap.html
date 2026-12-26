@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苏嘉铁路旧线复原 · 1936</title>
+<style>/*CSS*/</style>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#173248;background:#f6f4ee;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 18px}
+header{background:#13354a;color:white;gap:8px 20px}h1{font-size:21px;margin:0}header span{color:#daf1f4;font-size:14px}
+nav{border-bottom:1px solid #ccc}button,select{font:inherit;color:inherit;background:white;border:1px solid #b5c9d0;border-radius:5px;cursor:pointer;padding:6px 10px}
+select{appearance:none;-webkit-appearance:none;height:35px;line-height:30px;padding-block:0;text-align:center}button:hover,button:focus,select:hover{background:#e8f3fa}label{cursor:pointer;white-space:nowrap}input{accent-color:#164966}
+#map{flex:1;min-height:220px;background:#e6ebe7}
+footer{font-size:14px;gap:6px 17px}footer b:before{content:'';display:inline-block;height:5px;width:24px;background:var(--c);vertical-align:middle;margin-right:6px;border-radius:3px}
+.leaflet-tooltip.station{font-size:14px;font-weight:700;color:#13354a;border:none;padding:2px 6px;box-shadow:0 1px 4px #0012}
+.leaflet-popup-content{font:14px/1.55 system-ui,sans-serif;color:#173248;max-width:63vw}
+.leaflet-popup-content strong{font-size:17px;display:block;margin-bottom:4px}
+.leaflet-popup-content small{display:block;color:#506073;font-size:12px;margin-top:5px}
+#warning{padding:6px 15px;background:#fff0d4;color:#863800}
+@media(max-width:650px){header,nav,footer{padding:7px 10px;gap:5px 9px}h1{font-size:17px}nav,header span,footer{font-size:12px}button,select{padding:5px}select{height:30px;line-height:26px;padding-block:0}footer span{display:none}.leaflet-tooltip.station{font-size:12px}}
+</style></head>
+<body>
+<header><h1>苏嘉铁路旧线复原</h1><span>1936 年 · 吴县至嘉兴 · 线位推定</span></header>
+<nav><button id="all">全线</button><button id="sz">盛泽两案</button>
+<select id="stations" aria-label="选择车站"><option value="">定位车站 ▾</option></select>
+<label><input type="checkbox" id="line" checked>主线</label>
+<label><input type="checkbox" id="st" checked>站点</label>
+<label><input type="checkbox" id="land">参照地物</label>
+<label><input type="checkbox" id="alt">北侧备选</label>
+<label><input type="checkbox" id="online">在线 OSM 详图</label></nav>
+<div id="warning" hidden></div><div id="map" aria-label="苏嘉铁路交互地图"></div>
+<footer><b style="--c:#1274b6">B 路基有据</b><b style="--c:#de8318">C 走向推定</b><b style="--c:#ba435b">D 位置待核</b><span>点击线段或站点查看依据 · 紫色虚线为盛泽北案</span></footer>
+<script>/*LIB*/
+</script>
+<script>
+const data=/*INSERT_MODEL*/;
+const el=id=>document.getElementById(id);
+function warn(t){el('warning').textContent=t;el('warning').hidden=false}
+if(!window.L)warn('未能加载 Leaflet。请联网重试，或查看同目录的 sujia_osm.png。');
+else {
+const map=L.map('map',{zoomSnap:.1,zoomDelta:.5,maxZoom:19,minZoom:6});
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+const credit='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const backdrop=L.imageOverlay('data:image/jpeg;base64,/*RASTER*/',data.bounds,{attribution:credit}).addTo(map);
+const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:credit});
+el('online').onchange=()=>{
+ el('warning').hidden=true;
+ if(el('online').checked)base.addTo(map).bringToFront();else base.remove();
+ map.invalidateSize()
+};
+base.on('tileerror',()=>{
+ if(!el('online').checked)return;
+ el('online').checked=false;base.remove();
+ warn('在线瓦片加载失败，已切回内置 OSM 底图。');map.invalidateSize()
+});
+L.control.scale({imperial:false}).addTo(map);
+const layers={},stations=[],latlon=([x,y])=>[y,x];
+for(const id of ['line','alt','land','st']){
+ const group=layers[id]=L.featureGroup();
+ el(id).onchange=()=>el(id).checked?group.addTo(map):group.remove();
+ el(id).onchange();
+}
+function show(id){el(id).checked=true;el(id).onchange();layers.st.bringToFront()}
+function card(title,detail,source){
+ const box=document.createElement('div');
+ for(const [tag,t] of [['strong',title],['div',detail],['small',source]]){
+ const node=document.createElement(tag);node.textContent=t;box.appendChild(node)}
+ return box
+}
+L.polyline(data.features.filter(f=>f.geometry.type==='LineString').flatMap(f=>f.geometry.coordinates.map(latlon)),{color:'white',weight:9,interactive:false}).addTo(layers.line);
+for(const {geometry:g,properties:p} of data.features){
+ if(g.type==='LineString'){
+  const points=g.coordinates.map(latlon);
+  
+  L.polyline(points,{color:p.stroke,weight:5,smoothFactor:.2}).addTo(layers.line)
+  .bindPopup(card(p.label+' · '+p.grade,p.detail,'模型 '+p.start_km+'–'+p.end_km+' km ｜ '+p.source));
+ }else if(p.id){
+  const m=L.circleMarker(latlon(g.coordinates),{color:'#142f46',radius:6,weight:3,fillColor:'white',fillOpacity:1}).addTo(layers.st);
+  m.bindTooltip(p.name,{permanent:true,className:'station',direction:['S0','S2','S4','S5','S7'].includes(p.id)?'left':'right',offset:[0,0],opacity:1});
+  m.bindPopup(card(p.name+' · '+p.grade,p.description,'文献 '+p.km+' km ｜ 模型 '+p.model_km+' km ｜ '+p.source+' ｜ '+p.lon+', '+p.lat));
+  el('stations').add(new Option(p.name,stations.length));stations.push(m);
+ }else{
+  L.circleMarker(latlon(g.coordinates),{color:'#173b35',weight:2,radius:6,fillColor:'#5ee7c0',fillOpacity:1}).addTo(layers.land)
+  .bindPopup(card(p.label,p.note,p.source+' ｜ '+p.lon+', '+p.lat));
+ }
+}
+L.polyline(data.alt.map(latlon),{color:'#7034b7',weight:4,dashArray:'8 7'}).addTo(layers.alt).bindPopup('盛泽北侧备选 · 试线 06');
+L.circleMarker(latlon(data.north),{color:'#7034b7',radius:6,fillColor:'white',fillOpacity:1}).addTo(layers.alt).bindTooltip('盛泽北案',{direction:'top',permanent:true});
+function fit(group){map.closePopup();el('stations').value='';map.fitBounds(group.getBounds(),{paddingTopLeft:[map.getSize().x<540?103:48,58],paddingBottomRight:[map.getSize().x<540?50:48,43],animate:false})}
+el('all').onclick=()=>{show('line');el('alt').checked=false;el('alt').onchange();fit(layers.line)};
+el('sz').onclick=()=>{show('line');show('alt');show('st');map.closePopup();el("stations").value="";map.fitBounds(layers.alt.getBounds().extend(stations[5].getLatLng()),{paddingTopLeft:[35,55],paddingBottomRight:[92,45],animate:false})};
+el('stations').onchange=event=>{if(event.target.value==='')return;show('st');const m=stations[+event.target.value];map.setView(m.getLatLng(),el('online').checked?15:12.7,{animate:false});m.openPopup()};
+el('all').onclick();
+}
+</script>
+</body></html>

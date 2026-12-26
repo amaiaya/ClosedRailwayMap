@@ -4,7 +4,7 @@
 
 ## 线路和证据
 
-[主线](output/sujia.kml)有 2653 点、28 个分段、8 站、9 个参照点，长 74.219702 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
+[主线](output/sujia.kml)有 2647 点、28 个分段、8 站、9 个参照点，长 74.228052 公里。文献与模型见[分站表](stations/stations.csv)。勿按总里程强制拉伸。优先核查[苏州至吴江站万分之一图](research/atlas/README.md#苏州至吴江站)，尤其尹山跨运河桥轴与松陵北站场。嘉兴站接轨里程与道岔仍需工程图。
 
 [线路输入](research/joint/tangents.csv)按里程递增。WGS84 行的 x、y 为经纬度，H20、H21 行为各自图幅的 1200 × 940 局部坐标。西侧加绘允许负横坐标。修改后运行 `python scripts/joint.py --write` 更新 [alignment.csv](research/alignment.csv)。半径为试拟值。站名、参考里程、证据与区间分别维护在 [input.csv](stations/input.csv)、[segments.csv](research/segments.csv) 和 [landmarks.csv](research/landmarks.csv)。
 
@@ -16,6 +16,7 @@
 sha256sum --quiet -c SHA256SUMS
 python scripts/joint.py
 python scripts/hd.py
+python scripts/check_shore.py
 python scripts/registration.py
 python scripts/build.py
 python scripts/audit.py
@@ -31,9 +32,9 @@ python scripts/webmap.py --out ../dist
 python -m http.server 8000 --bind 127.0.0.1 --directory ../dist
 ```
 
-首次构建 H16 需可访问中央研究院 CCTS。分块缓存由 SUJIA_H16_CACHE 指定，默认在 ../dist-cache/jiangsu。也可将 SUJIA_LAYERS 指向含已校验 h16.webp 的目录。部署时用空目录构建，避免混入无关文件。在线 OSM 按视口请求，最大缩放 19 级，不批量缓存。离线可在「显示选项」关闭在线 OSM。
+首次构建 H16 需可访问中央研究院 CCTS。分块缓存由 SUJIA_H16_CACHE 指定，默认在 ../dist-cache/jiangsu。也可将 SUJIA_LAYERS 指向含已校验 h16.webp 的目录。部署时用空目录构建，避免混入无关文件。在线 OSM 按视口请求，最大缩放 19 级，不批量缓存。离线可在「显示选项与配准偏差」关闭在线底图。
 
-验证[平望站](http://127.0.0.1:8000/#joint-142)、[吴江县城](http://127.0.0.1:8000/#joint-137)及[清绘图王江泾](http://127.0.0.1:8000/#tenk-037)。切换地图保持中心与缩放。检查地物偏差、站点弹窗和 KML 下载。变更后刷新校验清单并核对 Git 差异。
+验证[平望站](http://127.0.0.1:8000/#joint-142)、[吴江县城](http://127.0.0.1:8000/#joint-137)及[清绘图王江泾](http://127.0.0.1:8000/#tenk-037)。切换地图保持中心与缩放。检查地物偏差、站点弹窗和 KML 下载。变更后刷新校验清单并核对 Git 差异。桥北荡局部检查见[水系校正](research/tenk/hd/README.md#盛泽站北侧的水系校正)，网页数据依赖 hd.py 生成的地物及水岸残差表。
 
 ```bash
 find * -type f ! -path '*/__pycache__/*' ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS

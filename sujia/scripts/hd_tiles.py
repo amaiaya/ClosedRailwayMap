@@ -22,6 +22,27 @@ def projective(out, src):
         equations.extend(([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]))
     return tuple(np.linalg.solve(equations,src.flatten()))
 
+def sheet_mesh(out,src):
+    """Inverse map from a 32-pixel tile mesh to full scan coordinates.
+
+    Only 015061 has a within-sheet correction. Undo the registration
+    before applying the scan homography, resampling the image just once.
+    """
+    axis = np.arange(0,SIZE+1,32)
+    u,v = np.meshgrid(axis,axis)
+    screen = np.stack([u,v],axis=-1)
+    basis = np.array([(out[1]-out[0])/width,(out[3]-out[0])/height])
+    x,y = np.moveaxis((screen-out[0]) @ np.linalg.inv(basis),-1,0)
+    x,y = hd.unwarp(x,y)
+    a,b,c,d,e,f,g,h = projective(corners,src)
+    denom = 1+g*x+h*y
+    points = np.stack([(a*x+b*y+c)/denom,(d*x+e*y+f)/denom],axis=-1)
+    # Pillow MESH needs NW,SW,SE,NE at the corners of each cell.
+    quads = np.concatenate([points[:-1,:-1],points[1:,:-1],
+                            points[1:,1:],points[:-1,1:]],axis=-1)
+    return [((i,j,i+32,j+32),tuple(q)) for j,row in zip(range(0,SIZE,32),quads)
+            for i,q in zip(range(0,SIZE,32),row)]
+
 def rectangle(key):
     # Keep the whole neatline, including damaged paper. Both western
     # extensions need a full-height strip for the Pingwang station tracks.
@@ -87,8 +108,11 @@ def render(dest, atlas, layer, directory_name):
                     tile=Image.new('RGBA',(SIZE,SIZE))
                 mask=Image.new('L',tile.size)
                 ImageDraw.Draw(mask).polygon(list(map(tuple,boundary-np.array([x,y])*SIZE)),fill=255)
-                crop=scan.transform(tile.size,Image.Transform.PERSPECTIVE,
-                                    projective(quad,src),Image.Resampling.BICUBIC)
+                if r['grid']=='015061':
+                    transform,params=Image.Transform.MESH,sheet_mesh(quad,src)
+                else:
+                    transform,params=Image.Transform.PERSPECTIVE,projective(quad,src)
+                crop=scan.transform(tile.size,transform,params,Image.Resampling.BICUBIC)
                 tile.paste(crop,(0,0),mask)
                 if keys[-1]==key:
                     save(HIGH,x,y,tile)

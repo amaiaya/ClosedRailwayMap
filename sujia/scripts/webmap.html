@@ -45,6 +45,11 @@ section{border:none;margin:0;padding-bottom:6px}
 #outside{color:#854604;margin-top:6px;font-size:13px}
 .leaflet-tooltip.errorLabel{color:#66326c;font-weight:bold}
 #collapse{display:none}
+#local{margin-top:10px}
+#local label{display:flex;align-items:center;gap:6px;font-size:14px;color:#00677d;cursor:pointer}
+#baseRow{margin:6px 0;gap:6px;font-size:14px}
+#baseRow button{flex:1;white-space:nowrap;padding:3px 5px;min-height:32px}
+#baseRow span{margin-right:4px}
 #extraName{font-weight:400;color:#19695f}
 @media(max-width:760px){
  details{padding:7px 0}
@@ -70,6 +75,9 @@ section{border:none;margin:0;padding-bottom:6px}
 </nav>
 <p id="note" aria-live="polite"></p>
 <div class="row" id="locator"><select id="sheetSelect" aria-label="按图幅定位"></select><button id="full">查看整图</button></div>
+<div class="row" id="baseRow" role="group" aria-label="现代底图">
+ <span>底图</span><button id="streets" aria-pressed="true">OSM 街道</button><button id="satellite" aria-pressed="false">卫星影像</button>
+</div>
 <p id="outside" hidden>当前视野在图幅外，可选图定位或查看整图。</p>
 <div class="row range" id="opacityRow"><label for="opacity">旧图不透明度</label><input type="range" id="opacity" value="80"><output for="opacity" id="opacityVal"></output></div>
 <div class="row range" id="bottomRow" hidden><label for="bottom">下层不透明度</label><input type="range" id="bottom" value="100"><output for="bottom" id="bottomVal"></output></div>
@@ -86,10 +94,15 @@ section{border:none;margin:0;padding-bottom:6px}
 <label><input type="checkbox" id="st" checked>站名</label>
 <label><input type="checkbox" id="land">参照地物</label>
 <label><input type="checkbox" id="errors">配准偏差</label>
-<label><input type="checkbox" id="online" checked>在线 OSM</label>
+<label><input type="checkbox" id="online" checked>在线底图</label>
 </div>
 <p id="precision" class="sub"></p>
-<p class="sub">现代底图最高 19 级，万分之一图最高原生 17 级。点线路或车站查看依据。</p>
+<div id="local" hidden>
+ <div class="row"><button id="qiaobei">定位桥北荡</button>
+ <label><input id="water" type="checkbox">OSM 水岸线</label></div>
+ <p class="sub" id="shore"></p>
+</div>
+<p class="sub">原生缩放上限为街道 19 级、卫星 18 级、万分之一图 17 级。点线路或车站查看依据。</p>
 </details>
 <details><summary>两套万分之一图有什么区别？</summary>
 <p class="sub">联界图从吴江县城到嘉兴。清绘图的 8 幅都有同格联界图，图面与年代有差异。例如王江泾镇，联界图列 1936 年 10 月，清绘图列 1937 年 6 月，联界图的铁路和站场更清楚。两套图可能共用测绘资料。</p>
@@ -118,19 +131,42 @@ function start(data){
  for(const [id,z] of Object.entries({lower:310,history:320,rail:390})){
   map.createPane(id).style.zIndex=z;
  }
- const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+ const [link,key,background]=location.hash.slice(1).split('-');
+ const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxNativeZoom:19,maxZoom:19,keepBuffer:1,
   attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
- }).addTo(map);
- let failed=false;
- base.on('loading',()=>{failed=false}).on('tileerror',()=>{failed=true})
-     .on('load',()=>{if(map.hasLayer(base))warn(failed?'部分 OSM 瓦片加载失败，请检查网络。':'')});
- el('online').onchange=()=>{warn('');el('online').checked?base.addTo(map):base.remove()};
+ });
+ const imagery=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+  maxNativeZoom:18,maxZoom:19,keepBuffer:1,
+  attribution:'<a href="https://www.esri.com/">Powered by Esri</a> · <a href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer">Esri, Vantor, Earthstar Geographics, and the GIS User Community</a>'
+ });
+ let base=link==='satellite'||background==='satellite'?imagery:osm;
+ for(const [layer,label] of [[osm,'OSM'],[imagery,'卫星影像']]){
+  let failed=false;
+  layer.on('loading',()=>{failed=false}).on('tileerror',()=>{failed=true})
+   .on('load',()=>{if(map.hasLayer(layer))warn(failed?label+' 部分瓦片加载失败，可切换底图。':'')});
+ }
+ function baseNote(){
+  if(!el('online').checked)return '在线底图已关闭。';
+  return base===osm?'OpenStreetMap · 按当前缩放级别加载道路与水系。':'ArcGIS World Imagery · 影像日期因地区和缩放级别而异。';
+ }
+ function selectBase(layer){
+  warn('');
+  if(layer!==base)base.remove();
+  base=layer;
+  const enabled=el('online').checked;
+  if(enabled)base.addTo(map);else base.remove();
+  el('streets').setAttribute('aria-pressed',enabled&&base===osm);
+  el('satellite').setAttribute('aria-pressed',enabled&&base===imagery);
+  if(active==='modern')el('note').textContent=baseNote();
+ }
+ el('online').onchange=()=>selectBase(base);
+ el('streets').onclick=()=>{el('online').checked=true;selectBase(osm)};
+ el('satellite').onclick=()=>{el('online').checked=true;selectBase(imagery)};
  const rasters=data.rasters;
  const notes={
   joint:'吴江县城至嘉兴 · 吴江站在图外，站北至苏州的走向仍为推定。',
   ten:'盛泽至嘉兴 · 下睦港见联界图。两套图可原位切换对读。',
-  modern:'OpenStreetMap · 按当前缩放级别加载道路与水系。',
   city:'浙江省陆地测量局 · 1936 年 3 月《嘉兴县治》',
   h16:'江苏平望镇 · 按六处水系地物与浙江图配准。',
   h7:'浙江图南北两幅 · 王江泾至嘉兴。',
@@ -178,11 +214,27 @@ function start(data){
   el(id).onchange=()=>el(id).checked?layer.addTo(map):layer.remove();
  }
  toggle('st',stops);toggle('land',landmarks);toggle('errors',errors);
+ const water=L.geoJSON(data.water,{
+  interactive:false,style:{color:'#007d9b',weight:2,opacity:.95,fill:false,smoothFactor:0},
+  attribution:osm.options.attribution
+ });
+ function showWater(){
+  if(el('water').checked&&!el('local').hidden)water.addTo(map);
+  else water.remove();
+ }
+ el('water').onchange=showWater;
  function precision(id){
   errors.clearLayers();
   const points=data.checks[id==='mix'?'h7':id]||[];
   el('errors').disabled=!points.length;
   el('precision').textContent=points.length?points.length+' 处检查点，线段连接图上地物和现代参考点。':'本图层无独立检查点。';
+  const result=data.shore[id];
+  el('local').hidden=!result?.count&&id!=='modern';
+  el('shore').textContent='蓝绿色线为桥北荡及周边的 OSM 水岸。切换卫星影像可对照水体位置。';
+  showWater();
+  if(result?.count){
+   el('shore').textContent='盛泽站北侧已做局部配准。'+result.count+' 处水岸检查截面的南北偏差均方根为 '+result.rms+' 米。西北侧老通道交点与现代参考点相距 '+data.shore.w1+' 米，对应关系待核。';
+  }
   for(const p of points){
    const a=p.mapped.slice().reverse(), b=p.modern.slice().reverse();
    const line=L.polyline([a,b],{color:'#793772',weight:3}).addTo(errors);
@@ -220,12 +272,12 @@ function start(data){
    extent.push(L.latLngBounds(rasters[lower].bounds));
   }
   if(r)historical.addLayer(raster(top,'history'));
-  else if(!map.hasLayer(base)){el('online').checked=true;base.addTo(map)}
+  else if(!map.hasLayer(base)){el('online').checked=true;selectBase(base)}
   for(const button of document.querySelectorAll('[data-map]')){
    button.setAttribute('aria-pressed',button.dataset.map===id);
   }
   el('extraName').textContent=el('extras').querySelector('[aria-pressed=true]')?.textContent||'';
-  el('note').textContent=id==='mix'?(flipped?'浙江在上 · 江苏在下':'江苏在上 · 浙江在下'):notes[id];
+  el('note').textContent=id==='mix'?(flipped?'浙江在上 · 江苏在下':'江苏在上 · 浙江在下'):id==='modern'?baseNote():notes[id];
   el('locator').hidden=el('opacityRow').hidden=!r;
   el('bottomRow').hidden=el('swap').hidden=id!=='mix';
   selector.hidden=!items.length;
@@ -246,6 +298,13 @@ function start(data){
   if(selected)map.panTo(L.latLngBounds(selected.corners).getCenter(),{animate:false});
  };
  el('full').onclick=()=>fit(selected?selected.corners:extent.reduce((a,b)=>a.extend(b),L.latLngBounds([])));
+ el('qiaobei').onclick=()=>{
+  stations.value='';
+  selected=rasters[active]?.sheets?.find(t=>t.grid==='015061');
+  selector.value=selected?.grid||'';
+  el('full').textContent='查看整幅';
+  fit(data.shore.bounds);
+ };
  el('all').onclick=()=>{stations.value='';fit(track.getBounds())};
  stations.onchange=()=>{
   const stop=stationList[stations.selectedIndex-1];
@@ -258,10 +317,15 @@ function start(data){
  };
  map.on('moveend',update);
  new ResizeObserver(()=>map.invalidateSize({pan:true,animate:false})).observe(el('map'));
- const [link,key]=location.hash.slice(1).split('-');
- const initial=link==='tenk'?'ten':link;
+ selectBase(base);
+ const initial=link==='tenk'?'ten':link==='satellite'?'modern':link;
  switchMap(document.querySelector('[data-map="'+CSS.escape(initial)+'"]')?initial:'joint');
- if(link&&extent){
+ if(key==='qiaobei'&&!el('local').hidden){
+  if(base===imagery&&active!=='modern'){el('opacity').value=45;el('opacity').oninput()}
+  el('water').checked=true;
+  showWater();
+  el('qiaobei').click();
+ }else if(link&&extent){
   selected=rasters[active]?.sheets?.find(t=>t.id===key);
   selector.value=selected?.grid||'';
   el('full').textContent=selected?'查看整幅':'查看整图';

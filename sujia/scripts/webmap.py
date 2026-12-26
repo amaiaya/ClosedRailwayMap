@@ -1,7 +1,7 @@
 """Build the multi-file web app outside the tracked source tree."""
 import argparse, shutil, hashlib, os
 from pathlib import Path
-import json
+import json,math
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--out', type=Path, default=root.parent/'dist')
@@ -46,6 +46,15 @@ model['rasters']={
 }
 import hd_tiles
 hd_tiles.export(dest,model)
+# Keep the directional shoreline measurements separate from 2-D check points.
+import hd
+model['water'] = json.loads((hd.folder/'water.geojson').read_text('utf8'))
+shore = hd.read('shore_residuals.csv')
+w1 = next(r for r in hd.read('residuals.csv') if r['id']=='W1')
+model['shore'] = dict(bounds=[[30.9088,120.644],[30.928,120.664]],w1=float(w1['gap_m']))
+for key,edition in [('joint','21'),('ten','20')]:
+    check = [float(r['north'+edition+'_m']) for r in shore if r['role']=='check']
+    model['shore'][key] = dict(count=len(check),rms=round(math.sqrt(sum(x*x for x in check)/len(check)),1))
 (dest/'map.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 for name in ('leaflet.css','leaflet.js','LICENSE'):
     shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)

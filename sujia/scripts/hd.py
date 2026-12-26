@@ -1,9 +1,9 @@
 """H20. Rectified sheet pixels → common grid → Web Mercator → WGS84."""
-import csv
+import csv,json
 import numpy as np
 from pyproj import Transformer
 from geometry import ROOT, build, project, geod
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, shape as geo_shape
 
 folder = ROOT / 'research/tenk/hd'
 width, height = 1200, 940
@@ -39,11 +39,104 @@ def fit(omit=None):
     return np.linalg.lstsq(source[pick], target[pick], rcond=None)[0]
 
 matrix = fit()
-def ll(p):
-    return np.array(to_ll(*(p @ matrix[:2] + matrix[2])))
+# Both atlases cover Xietiangang on grid 015061, whose origin is (0,0).
+# Use one shared north/south adjustment, with value and slope zero on
+# every edge. Do not warp neighbouring sheets or move the station yard.
+sections = read('shore.csv')
+
+def influence(x,y):
+    def ramp(t):
+        t = np.clip(t,0.,1.)
+        return t*t*(3-2*t)
+    return ramp(x/200)*ramp((width-x)/650)*ramp(y/220)*ramp((820-y)/250)
+
+def amplitude(m, omit_group=None):
+    # OSM observations are transverse sections, so constrain only the
+    # grid ordinate. Average editions first and give each reach equal weight.
+    inverse = np.linalg.inv(m[:2])
+    groups = {}
+    for r in sections:
+        group = r['id'][0]
+        if r['role']!='fit' or group==omit_group:
+            continue
+        x = float(r['x'])
+        y = (float(r['y20']) + float(r['y21']))/2
+        ref = np.array(to_map(float(r['lon']),float(r['lat'])))
+        v = ((ref-m[2]) @ inverse)[1]
+        a = influence(x,y)
+        groups.setdefault(group,[]).append((a*(v-y),a*a))
+    numerator,denominator = np.sum([np.mean(g,axis=0) for g in groups.values()],axis=0)
+    return numerator/denominator
+
+shift_y = amplitude(matrix)
+
+def warp(p,amount=shift_y):
+    x,y = p
+    return np.array([x,y+amount*influence(x,y)])
+
+def unwarp(x,v):
+    # Vectorized fixed-point inverse for the web tile mesh.
+    y = v
+    for _ in range(9):
+        y = v-shift_y*influence(x,y)
+    return x,y
+
+def ll(p,amount=shift_y):
+    return np.array(to_ll(*(warp(p,amount) @ matrix[:2] + matrix[2])))
 
 def error(i,m):
-    return geod.inv(*to_ll(*(source[i] @ m)), *to_ll(*target[i]))[2]
+    amount = shift_y if m is matrix else amplitude(m)
+    pos = warp(source[i,:2],amount) @ m[:2] + m[2]
+    return geod.inv(*to_ll(*pos), *to_ll(*target[i]))[2]
+
+def north_error(r,edition,amount):
+    lon,lat = ll((float(r['x']),float(r['y'+edition])),amount)
+    ref = float(r['lat'])
+    return np.sign(lat-ref)*geod.inv(lon,lat,lon,ref)[2]
+
+def check_water():
+    """Reconstruct the recorded modern sections from the archived OSM ways."""
+    features = json.loads((folder/'water.geojson').read_text('utf8'))['features']
+    inverse = np.linalg.inv(matrix[:2])
+    outlines = {}
+    for f in features:
+        poly, = geo_shape(f['geometry']).geoms
+        east,north = to_map(*poly.exterior.xy)
+        outlines[str(f['properties']['osm_way'])] = LineString(
+            (np.column_stack([east,north])-matrix[2]) @ inverse)
+    for r in sections:
+        x = float(r['x'])
+        hits = outlines[r['osm_way']].intersection(LineString([(x,0),(x,height)]))
+        ys = sorted(p.y for p in hits.geoms)
+        if r['feature']=='河心':
+            assert len(ys)==2
+        y = {'北岸':ys[0],'南岸':ys[-1],'河心':np.mean(ys)}[r['feature']]
+        # The recorded modern coordinates are fixed when calibrating the model.
+        assert geod.inv(*ll((x,y),0),float(r['lon']),float(r['lat']))[2] < .01
+
+def audit_sections():
+    check_water()
+    # A transverse section does not constitute a planimetric control point.
+    assert 0 < shift_y < 40
+    u,v = np.meshgrid(np.arange(0,width+1,5),np.arange(0,height+1,5))
+    mapped = v+shift_y*influence(u,v)
+    assert np.all(np.diff(mapped,axis=0)>0)
+    assert np.max(abs(unwarp(u,mapped)[1]-v)) < 1e-5
+    assert np.array_equal(mapped[[0,-1]],v[[0,-1]])
+    assert np.array_equal(mapped[:,[0,-1]],v[:,[0,-1]])
+    values=[]
+    for r in sections:
+        row = [r['id'],r['role']]
+        for edition in ('20','21'):
+            row.append(round(north_error(r,edition,shift_y),1))
+        for edition in ('20','21'):
+            row.append(round(north_error(r,edition,amplitude(matrix,r['id'][0])),1)
+                       if r['role']=='fit' else '')
+        values.append(row)
+    write('shore_residuals.csv','id role north20_m north21_m withheld20_m withheld21_m',values)
+    for role in ('fit','check'):
+        a=np.array([row[2:4] for row in values if row[1]==role])
+        print('shore', role, len(a), 'north RMS',np.sqrt(np.mean(a*a,axis=0)).round(1))
 
 def shape(a):
     return LineString(np.array(project.transform(*a.T)).T)
@@ -54,6 +147,7 @@ def checks():
             for i,r in enumerate(ties) if r['role']=='check']
 
 def audit():
+    audit_sections()
     for role in ('fit','check','probe'):
         ids=[i for i,r in enumerate(ties) if r['role']==role]
         for loo in ([False,True] if role=='fit' else [False]):

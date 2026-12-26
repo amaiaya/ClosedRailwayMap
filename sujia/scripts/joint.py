@@ -36,7 +36,7 @@ def solve(omit=None):
 
 drift = solve()
 def ll(p, shift=drift):
-    x,y = p @ hd.matrix[:2] + hd.matrix[2] + min(0,p[1])*shift
+    x,y = hd.warp(p) @ hd.matrix[:2] + hd.matrix[2] + min(0,p[1])*shift
     return np.array(hd.to_ll(x,y))
 
 def gap(row,shift=drift):

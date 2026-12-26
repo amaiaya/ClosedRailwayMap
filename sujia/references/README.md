@@ -39,3 +39,7 @@ H1–H3 来自 Wikimedia Commons 的民国期刊扫描，H4–H6 来自得州大
 ## 王江泾至嘉兴补充
 
 H7、H7a 为中央研究院图层与同名系列目录，H8、H9 为日本东北大学外邦图。[嘉兴专题](../research/jiaxing/README.md)列出局部截图、分块 URL 及哈希、读图与误差。[H10](1936-rail-2-3-p55-65.pdf)为 Wikimedia Commons 民国期刊同卷下一期的相关页。R17 增补网页标点，R21、R22 补充旧站方位及遗存信息。现代影像仅用于对读，不随库分发。H7 图层版权归中央研究院，未经许可不得用于商业用途。
+
+## 在线卫星底图
+
+选择「卫星影像」按当前视口加载 [ArcGIS World Imagery](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)。Powered by Esri · Esri, Vantor, Earthstar Geographics, and the GIS User Community。项目不分发影像瓦片。[桥北荡核对记录](../research/tenk/hd/README.md#卫星影像核对)给出影像时间、位置、像素读数及误差。蓝绿色现代水岸数据来自 O1-jiangsu，© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。

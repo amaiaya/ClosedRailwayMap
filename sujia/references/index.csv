@@ -35,6 +35,8 @@ V1,高德地图,https://www.amap.com/,,,现代地物识别。见 imagery/README.
 V2,Esri World Imagery,https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer,,,现代地物识别。见 imagery/README.md。
 V3,Google Maps 图像和地图,https://www.google.com/maps/,,,现代地物识别。见 imagery/README.md。
 V4,Esri World Imagery Wayback,https://livingatlas.arcgis.com/wayback/,,,历史版本号与范围见 imagery/wayback.csv。版本发布日期不代表航摄日期。
+V5,百度地图全景,https://map.baidu.com/,,,拍摄帧、方向、日期及遮挡情况见 imagery/survey.md。
+V6,KartaView,https://kartaview.org/,,,按半径检索地面照片。查询区域和结果见 imagery/survey.md。
 T1,CHMap,https://chmap.mpiwg-berlin.mpg.de/,,,检索线索，未取得可配准的当年图幅。
 T2,"美国国会图书馆 Eastern China 1:50,000",https://www.loc.gov/resource/g7820m.gct00114/?st=gallery,,,检索线索，未取得可配准的当年图幅。
 T3,USGS 解密卫星影像 1,https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1,,,检索线索，未取得可配准的当年图幅。

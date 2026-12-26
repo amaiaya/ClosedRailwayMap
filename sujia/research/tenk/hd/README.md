@@ -1,5 +1,7 @@
 # H20 · 盛泽至嘉兴高清清绘图复核
 
+> 此页保留前期材料。现行线位、叠图与复算入口见 [H21 江浙联界图](../../joint/README.md)。五景村和下睦港已在联界图中补齐。
+
 [八幅扫描件](../scans/README.md) · [现行主线](../../../output/sujia.kml) · [修订前输入](baseline.csv) · [逐点差值](samples.csv)
 
 2026-12-26。先用水系等地物定位图幅，再循铁路符号、站场及进站通道改线。图幅之外保留原有依据。主线从 73.907600 km 改为 73.965057 km。王江泾至嘉兴从 14.312 km 改为 14.390 km，仍比文献站距短 429 m。没有按里程差调线。
@@ -32,6 +34,6 @@
 
 ## 复算
 
-在 sujia 下运行 `python scripts/hd_alignment.py` 对照现行输入。修改切线或控制点后用 `python scripts/hd_alignment.py --write` 重建 alignment.csv。执行 `python scripts/build.py`、`python scripts/hd.py`、`python scripts/audit.py` 核对线路，再按[交接说明](../../../HANDOVER.md)刷新图件和网页。旧版 tenk_check.py 只校验 981d3a5 保存的 H19 输入。
+在 sujia 下运行 `python scripts/hd_alignment.py` 对照归档的 [c1427ee 输入](../../joint/baseline.csv)，运行 `python scripts/hd.py` 复算本页表格。现行线路改用 `python scripts/joint.py` 验证，见[交接说明](../../../HANDOVER.md)。
 
 [网站分块脚本](../../../scripts/hd_tiles.py)从八张已校验的 WebP 反采样内图至 Web Mercator，按 1280 像素分块，最高原生层级 17（约 1.02 m/像素），向下生成概览层。无图范围保持透明。检查细字可打开未重新采样的[扫描件](../scans/README.md)。

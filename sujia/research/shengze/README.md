@@ -1,6 +1,6 @@
 # 盛泽至王江泾的线位分歧
 
-> 本文保留此前版本的判断与数字。现行主线已按 [H20 高清图](../tenk/hd/README.md) 重画盛泽至嘉兴段，重新生成的图表、CSV、KML 反映修订后数据。
+> 此页保留前期材料。现行线位、叠图与复算入口见 [H21 江浙联界图](../joint/README.md)。五景村和下睦港已在联界图中补齐。
 
 [对照 KML](../../output/shengze_h7.kml) · [八处测距](gaps.csv) · [现代水系检查](terrain.csv) · [王江泾以南](south.csv) · [测算脚本](../../scripts/shengze.py)
 

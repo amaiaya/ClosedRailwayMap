@@ -1,5 +1,4 @@
 """Rebuild the H20 alignment from digitized tangent intersections."""
-import argparse
 import csv
 from hd import ROOT, ll, xy, read
 
@@ -19,15 +18,8 @@ def alignment():
     return data
 
 if __name__=='__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='replace research/alignment.csv')
-    file = ROOT/'research/alignment.csv'
+    file = ROOT/"research/joint/baseline.csv"
     rows = alignment()
-    if parser.parse_args().write:
-        with file.open('w',encoding='utf8',newline='') as dest:
-            w = csv.DictWriter(dest,list(rows[0]),lineterminator='\n')
-            w.writeheader()
-            w.writerows(rows)
     with file.open(encoding='utf8') as src:
         assert list(csv.DictReader(src)) == rows
-    print('H20 tangent points match alignment.csv')
+    print('H20 tangent points match archived H20 baseline')

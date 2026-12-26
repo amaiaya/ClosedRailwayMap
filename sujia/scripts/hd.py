@@ -63,7 +63,7 @@ def audit():
           [[r['id'],r['role'],*ll(xy(r)).round(7),round(error(i,matrix),1),
             round(error(i,fit(i)),1) if control[i] else ''] for i,r in enumerate(ties)])
     obs=read('trace.csv')
-    a,ix,k=build()
+    a,ix,k=build(ROOT/"research/joint/baseline.csv")
     old=shape(build(folder/'baseline.csv')[0])
     line=shape(a)
     rows=[]

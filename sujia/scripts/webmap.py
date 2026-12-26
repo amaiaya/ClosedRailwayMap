@@ -8,7 +8,7 @@ parser.add_argument('--out', type=Path, default=root.parent/'dist')
 dest=parser.parse_args().out.resolve()
 dest.mkdir(parents=True,exist_ok=True)
 data=json.loads((root/'output/sujia.geojson').read_text('utf8'))['features']
-assert len(data)==44 and len([r for r in data if 'id' in r['properties']])==8
+assert len(data)==45 and len([r for r in data if 'id' in r['properties']])==8
 doc=ET.parse(root/'output/shengze_comparison.kml')
 def read(tag):
     element=doc.findall('.//{*}'+tag+'/{*}coordinates')[1]

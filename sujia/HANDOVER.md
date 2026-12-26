@@ -2,11 +2,11 @@
 
 ## 换设备从这里开始 · 2026-12-26
 
-在 **amaiaya/ClosedRailwayMap 的 main** 上续做，项目目录为 sujia。当前版本见[高清图配准说明](research/tenk/hd/README.md)、[主线 KML](output/sujia.kml) 和[验证记录](research/validation.md)。早期专题保留当时的结论。
+在 **amaiaya/ClosedRailwayMap 的 main** 上续做，项目目录为 sujia。当前版本见[江浙联界图配准记录](research/joint/README.md)、[主线 KML](output/sujia.kml) 和[验证记录](research/validation.md)。早期专题保留当时的结论。
 
 ### 从干净副本验证
 
-以下命令适用于 Bash、Git Bash 或 WSL。只取一层历史即可开始。已克隆的副本先检查本地修改，在 main 上快进更新即可，无需重复克隆。
+本次 H21 已保存在本地。远程副本需含本次提交才能复现。以下命令适用于 Bash、Git Bash 或 WSL。只取一层历史即可开始。已克隆的副本先检查本地修改，在 main 上快进更新即可，无需重复克隆。
 
 ```bash
 git clone --depth 1 https://github.com/amaiaya/ClosedRailwayMap.git
@@ -17,23 +17,24 @@ source ../../sujia-venv/bin/activate || source ../../sujia-venv/Scripts/activate
 python -m pip install -r scripts/requirements.txt
 python scripts/tenk_check.py
 python scripts/hd_alignment.py
+python scripts/joint.py
 python scripts/hd.py
 python scripts/audit.py
 git status --short
 ```
 
-Windows 上若 Git 自动改为 CRLF，先用 `git -c core.autocrlf=false clone --depth 1 https://github.com/amaiaya/ClosedRailwayMap.git` 克隆以便逐字节校验。预期简版 2660 点，73.965057 km，盛泽 53.090 km，王江泾 59.575 km。hd_alignment.py 校验当前输入，tenk_check.py 与 hd/baseline.csv 比对前版。
+Windows 上若 Git 自动改为 CRLF，先用 `git -c core.autocrlf=false clone --depth 1 https://github.com/amaiaya/ClosedRailwayMap.git` 克隆。预期简版 2653 点，74.219702 km，盛泽 53.353 km，王江泾 59.801 km。joint.py 校验 H21，hd_alignment.py 和 hd.py 校验 c1427ee，tenk_check.py 校验 981d3a5。
 
 ### 高清图接收与待查资料
 
 1. 已从 137 幅浙江清绘图中选出 [8 幅原尺寸 WebP](research/tenk/scans/README.md)，含 029、030、036、037 的高清版。见[原件与入库文件清单](research/tenk/scans/manifest.csv)。H20 已重取图框，按水系等地物配准。勿把网盘访问凭据写入仓库。
-2. 优先补《下睦港》017062，衔接八十一至八十七号桥。向北补《五景村》014061、平望及西邻图，再续查至吴江、苏州。详见[图册对照](research/tenk/catalog.csv)。保留独立检查点，勿以铁路本身配准。
-3. H20 自 B65 至 S7 改线，缺图处 J02、J03 保留上版输入。跨运河推定交点为 120.707479°E、30.897366°N。优先核查两岸桥台、王江泾站和嘉兴站接轨点。
+2. 146 幅联界图已选入 [16 幅](research/joint/README.md)，含五景村和下睦港。核对[原件与压缩件指纹](research/joint/scans/manifest.csv)。平望、五景村两幅西侧的铁路画在图框外，重做切片须保留。
+3. 下一步优先查吴江县城北图边以北，尤其吴江站和尹山过河处。江浙联界图从吴江站以南约 530 米起覆盖。王江泾现代运河交点为 120.707516°E、30.897202°N，仍需实测两岸桥台。
 
 ### 接续网页与控制仓库大小
 
-- 私有站点「苏嘉铁路 · 历史地图对照」与 GitHub 分开发布。网址末尾加 `#tenk` 看整组，`#tenk-050` 看马库滙镇。支持切换上版线、查看 13 处检查点和调节两种不透明度。
-- 8 张清绘图直接从仓库生成网页分块，旧 ten.webp 不再使用。离线重建江苏图层可用原站点的 h16.webp 放到 dist-cache/layers/ 或使用已校验瓦片。
+- 私有站点「苏嘉铁路 · 历史地图对照」与 GitHub 分开发布。用 `#joint` 看联界图，`#joint-142` 定位平望镇，`#joint-132` 定位下睦港。清绘图保留 `#tenk` 和 `#tenk-050` 等原地址。上版线对应 c1427ee。
+- 16 张联界图、8 张清绘图从仓库直接生成网页分块。离线重建江苏旧图可用原站点的 h16.webp 放到 dist-cache/layers/ 或使用已校验瓦片。
 - 原图、压缩包、下载瓦片放仓库外或根目录 dist-cache/。提交取点、变换、资料索引、必要图件、脚本和轨迹。站点构建结果在 dist/，不入库。核对提交前后体积可用下方命令，第一项按当前提交的文件字节求和，第二项含本机 Git 对象，浅克隆不代表远程全历史。
 
 ```bash
@@ -43,28 +44,28 @@ git count-objects -vH
 python -m http.server 8000 --bind 127.0.0.1 --directory ../dist
 ```
 
-本地访问 [万分之一叠图](http://127.0.0.1:8000/#tenk)。对照「上版线」、运河桥、盛泽站、王江泾和嘉兴站四个定位按钮，核对下载 KML 与 output/sujia.kml 相同。
+本地访问 [联界图](http://127.0.0.1:8000/#joint)及[清绘图](http://127.0.0.1:8000/#tenk)。核对两套图定位、上版线和下载 KML。
 
 ## 历次复核入口
 
 [嘉兴老城局部校正与七处河道偏差](research/jiaxing/town.md) · 在「苏浙叠图」或「浙江旧图」中点「嘉兴老城」，再切换「老城微调」。局部变形仅供对照，保留原整幅配准和主线。 在 sujia 下运行 `python scripts/town.py` 复算。逐点留一检验没有改善，请勿用河道偏差替代铁路定位精度。
 
-**接手时先看** [OSM 全线图](maps/sujia_osm.png) · [盛泽旧图测距](research/shengze/README.md) · [27 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
+**接手时先看** [OSM 全线图](maps/sujia_osm.png) · [盛泽旧图测距](research/shengze/README.md) · [28 段选线依据](research/lengths.csv) · [来源总表](references/index.csv) · [逐段研究笔记](research/README.md)
 
-交接日期为 2026-12-26。H20 基线为 [981d3a5](research/tenk/hd/baseline.csv)。嘉兴专题的早期对照为 [be50bc7](https://github.com/amaiaya/ClosedRailwayMap/commit/be50bc7f9a68b6e4c7efa9b5d0a4159224137da3)。本次迁移保留了初版、OSM 版、嘉兴修订版三个项目快照。独立仓库中的项目目录为 sujia/。下文命令均在该目录执行。
+交接日期为 2026-12-26。H21 基线为 [c1427ee](research/joint/baseline.csv)，H20 基线为 [981d3a5](research/tenk/hd/baseline.csv)。下文命令均在 sujia 目录执行。
 
 ## 1. 当前能交付到什么程度
 
 目标是复原 1936 年苏嘉铁路通车时，从吴县站到嘉兴站的一条连续正线，供历史地图叠加及个人轨迹补绘。两端取站场内的估计里程基点。没有尝试还原道岔群、每条到发线或后续规划线。
 
-**优先复核王江泾南端。** [H20 修订记录](research/tenk/hd/README.md)保存 12 处拟合地物、13 处检查点、3 处存疑点和 141 个线位读数。盛泽站与 H7 线迹相距约 1225 米。王江泾至嘉兴的模型站距仍短 429 米。
+**重点复核吴江站及尹山跨河段。** [H21 修订记录](research/joint/README.md)保存 243 个读图点和北段水系检查。王江泾至嘉兴的模型站距仍短 401 米。
 
 | 检查项 | 基准 | 解释 |
 |---|---|---|
-| 主线 | 2,660 点，73.965057 km | 按 WGS84 椭球累加，水平距离。轨迹采样密度不能表示定位精度。 |
+| 主线 | 2,653 点，74.219702 km | 按 WGS84 椭球累加，水平距离。轨迹采样密度不能表示定位精度。 |
 | 文献 | 8 站，累计 74.440 km | R01、R12 可能同源。初步选线已经参考过这些里程，不能再把它们当成独立验证。 |
-| 可信度 | B 约 18.70 km，C 约 47.68 km，D 约 7.58 km | 只表达手头证据强弱，未估计统计置信区间。站点等级与区间等级分开。 |
-| 文件 | 简版单线，详版 27 段、8 站、9 个参照点 | 两种盛泽方案单独比较，切勿拼成环线。未实测世界迷雾导入。 |
+| 可信度 | B 约 54.80 km，C 约 18.87 km，D 约 0.56 km | 只表达手头证据强弱，未估计统计置信区间。站点等级与区间等级分开。 |
+| 文件 | 简版单线，详版 28 段、8 站、9 个参照点 | 两种盛泽方案单独比较，切勿拼成环线。未实测世界迷雾导入。 |
 
 ## 2. 证据如何转为线路
 
@@ -79,17 +80,17 @@ python -m http.server 8000 --bind 127.0.0.1 --directory ../dist
 1. 把每条文字记录拆成地物、东南西北、距离、记述年代。例如“云龙大桥西堍南北两侧”限定一段岸线，不能直接产生两座铁路桥的中心坐标。
 2. 从 OSM 的 O1 数据、[现代影像视窗](imagery/views.csv)和地名表找仍能辨认的地物。高德图层判读要做坐标转换，详见[影像说明](imagery/README.md)。没有把重建公园展示轨道、站碑发现地、今天的公交车站自动当作旧站。
 3. 把可复查的地物放在 [landmarks.csv](research/landmarks.csv)，把站址描述和历史里程放在 [input.csv](stations/input.csv)。地物与铁路的距离尚不明确时，让线路从附近经过，保留偏移。尹山南和群铁村东两个过河点为模型与现代航道的计算交点，不能拿它们反证线位。
-4. 用 59 个端点和切线交点构造 [alignment.csv](research/alignment.csv)，在 [segments.csv](research/segments.csv) 中按控制点 ID 记录分段依据。每段起于上段末点，首段从 S0 起。R 表示地方资料等文字来源，H 表示旧刊及历史地图，V 表示现代地图影像，O1 表示两省 OSM 数据。每段原始注释与来源随详版 KML 一起输出。
+4. 用 62 个端点和切线交点构造 [alignment.csv](research/alignment.csv)，在 [segments.csv](research/segments.csv) 中按控制点 ID 记录分段依据。每段起于上段末点，首段从 S0 起。R 表示地方资料等文字来源，H 表示旧刊及历史地图，V 表示现代地图影像，O1 表示两省 OSM 数据。每段原始注释与来源随详版 KML 一起输出。
 5. [geometry.py](scripts/geometry.py) 在局部横轴墨卡托平面上构造直线与相切圆弧。半径是试拟值，切线长度合计超过相邻间距的 99% 时缩小半径。弯道 ID 对应弧中点，切线交点可能在线外。查最终站点请用 [stations.csv](stations/stations.csv)，不要直接把控制点表当作轨迹。
 
 ### 四段重点决策
 
 | 控制点范围 | 采用的解释 | 保留问题与可推翻它的证据 |
 |---|---|---|
-| S0–S2 吴县至吴江 | R02 支持官渎里南折和东环路路基。R03 限定工农路供电设施北侧。以尹山南换岸运算连接两段。 | 吴江前一区间长 335 米、后一区间短 229 米。先查送变电设施是否迁址，再找运河旧桥，不能只凭两段的差值移动站点。 |
-| S2–S4 吴江至平望 | R04、R05 约束云龙大桥西堍。取八坼大桥西侧，进平西新村一带。 | 旧桥和现代桥头是否同址待核。平望北侧现代水面与线位重合约 165 米。优先找旧河道与路基相交的实景。 |
-| S4–S6 平望至王江泾 | 以北斗桥、盛泽旧镇北侧、史家浜炮楼、北虹路为顺序。将 75 号桥炮楼和运河交点分开处理。 | 北斗桥有 64、65 两种编号说法，B65 仅是 ID。盛泽站保留两案。炮楼与桥轴关系待测。 |
-| S6–S7 王江泾至嘉兴 | 缺图段沿用 H7。南段按 021、050、001、064 过双桥镇、塘汇镇及车站河，接入嘉兴站。 | 文献站距 14.819 km，模型 14.390 km。旧站岔道和曲线要素待核。 |
+| S0–S2 吴县至吴江 | 北段未见万分之一铁路图。依 R02、R03 保留原交点。 | 吴江前一区间长 331 米，后一区间短 168 米。查工农路供电设施沿革、尹山桥轴。 |
+| S2–S4 吴江至平望 | 站南约 530 米后按 t137 至 t142，经八坼站至平望站。 | 县城图南缘有破损。云龙大桥参照点距线路约 43 米，需实测桥墩。 |
+| S4–S6 平望至王江泾 | 由西侧加绘区过莺脰湖、北斗桥、盛泽站，循 t131 进王江泾站。 | 北斗桥编号、七五号桥炮楼至轨轴距离待核。 |
+| S6–S7 王江泾至嘉兴 | t132 补下睦港，南段对读联界图和清绘图。 | 文献站距 14.819 km，模型 14.418 km。接轨道岔和里程基点待核。 |
 
 ### 盛泽南北案的前期取舍（下表为 H19 前的历史数据）
 
@@ -102,7 +103,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory ../dist
 
 两案绝对里程差仅相差 9 米，无法靠这个数字选出站址。找到带旧站的地籍图、老汽车站位置或桥梁台账后再比较。交互图中的紫色虚线取自 [06.csv](research/trials/06.csv) 导出的比较 KML，未写进简版轨迹。
 
-H20 取谢天港图「盛澤站」注记旁的双线轴（53.090 km），站房未定位。上表保留早期方案比较。
+盛泽站沿用谢天港图「盛澤站」注记旁双线中轴。H21 模型里程为 53.353 km。上表保留早期方案比较。
 
 ## 3. 如何用地图复查
 
@@ -113,11 +114,11 @@ H20 取谢天港图「盛澤站」注记旁的双线轴（53.090 km），站房�
 
 ### 历史地图叠加
 
-**[H20 八幅图叠加](research/tenk/hd/README.md)** · 网页选「盛泽至嘉兴 · 1∶1 万」，「上版线」显示 981d3a5，查看缺图段及接边。H19 的判读 KML 和下图保留为历史对照。
+**[H21 联界图与清绘图](research/joint/README.md)** · 网页选择「江浙联界」或「浙江清绘」，查看上版线及水系检查点。H19 的判读 KML 和下图保留为历史对照。
 
 ![万分之一图接边及修订对照](research/tenk/sheets.svg)
 
-最新变换见[嘉兴复核与日本地图查核](research/jiaxing/registration.md)。先执行 python scripts/registration.py 重算 13 组对照，再执行 python scripts/webmap.py。H7 默认用 revised.csv 的 10 个控制点，网页可原位切回原表 9 点。新增 1936 年 3 月县城图，以 city.csv 独立配准。进站弯道五个试读点支持现有走向，未据此移动主线。已查阅 JACAR C11111085600 上下半图。请先读[两套五万分一图的过河分歧与一万分一馆藏目录](research/atlas/README.md)。优先查 016061 盛泽镇和 016062 王江泾镇，核对 1936 年版和 1937 年清绘图。
+最新变换见[嘉兴复核与日本地图查核](research/jiaxing/registration.md)。先执行 python scripts/registration.py 重算 13 组对照，再执行 python scripts/webmap.py。H7 默认用 revised.csv 的 10 个控制点，网页可原位切回原表 9 点。新增 1936 年 3 月县城图，以 city.csv 独立配准。进站弯道五个试读点支持现有走向，未据此移动主线。已查阅 JACAR C11111085600 上下半图。请先读[两套五万分一图的过河分歧与一万分一馆藏目录](research/atlas/README.md)。016061 盛泽镇和 016062 王江泾镇均可在联界图与浙江清绘图之间切换对读。
 
 [historical.py](scripts/historical.py) 从两张 AMS 原图读取东经 120°30′、120°45′ 与北纬 31°、31°15′ 或 30°45′ 的交点。对各幅经纬网做双线性插值，再按 Web Mercator 像素逆采样，沿北纬 31° 拼接。两图下边注均标 4-59，指印刷日期。局部纸张变形、旧测量基准和外插均会造成偏差，未用 AMS 公路线校准轨道。
 
@@ -144,13 +145,14 @@ python scripts/shengze.py
 python scripts/tenk.py
 python scripts/tenk_check.py
 python scripts/hd_alignment.py
+python scripts/joint.py
 python scripts/hd.py
 python scripts/webmap.py
 ```
 
 | 任务 | 修改入口和依赖 | 生成结果 |
 |---|---|---|
-| 调整主线 | 高清图段改 research/tenk/hd/tangents.csv，缺图及北段底本见 hd/baseline.csv。用 hd_alignment.py --write 生成 alignment.csv，同时审阅 segments.csv 和 stations/input.csv | build.py 重写 output、分段长度及站点结果 |
+| 调整主线 | 改 research/joint/tangents.csv，空图号行继承 joint/baseline.csv 的同名交点。用 joint.py --write 生成 alignment.csv，审阅 segments.csv 和 stations/input.csv | build.py 重写 output、分段长度及站点结果 |
 | 补充参照物 | research/landmarks.csv、references/index.csv | 同步审查 audit.py 的点数、osm_map.py 的注记索引、webmap.py 的数量检查 |
 | 新增试线 | research/trials/ 下两个数字命名的 CSV，保留 S0–S7 | audit.py 生成试线比较、过水记录和验证报告。若更换北案，需同步调整 build.py 与 map.py 中的 06.csv |
 | 更新静态图 | maps/osm_base.png 与 output/sujia.geojson | osm_map.py 输出 sujia_osm.png。换线后复查标注偏移，避免站牌遮线 |

@@ -153,7 +153,7 @@
       <Placemark>
         <name>12 · B 云龙大桥西堍</name>
         <description>较有依据｜模型 28.762–29.939 km
-沿益郎浜图铁路穿过横港。现代桥西参照点未作桥台实测。
+沿益郎浜图铁路穿过横港。云龙大桥西侧有两对铁路桥墩，北跨彻浦港，南跨白龙桥港，具体桥号与墩位待核。
 依据 H21 R04 R05（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
@@ -414,106 +414,50 @@
       </Placemark>
     </Folder>
     <Folder>
-      <name>参照地物及候选渡点</name>
+      <name>参照地物</name>
       <Placemark>
-        <name>尹山南跨运河候选</name>
-        <description>计算交点。位置可沿河移动。
-依据 R01 O1</description>
-        <Point>
-          <coordinates>120.65479,31.23854,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>云龙大桥西侧桥墩区</name>
-        <description>现代桥西侧参照点。两对桥墩分在南北。不作为实测桥址。
-依据 R04 R05</description>
-        <Point>
-          <coordinates>120.6694,31.1120,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>八坼大桥西堍附近</name>
-        <description>西岸位置参照。
-依据 R01 V1</description>
-        <Point>
-          <coordinates>120.6640,31.0779,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>平望北斗桥桥体中心</name>
-        <description>取圆形广场内混凝土拱桥的桥体中心。入口铺装为模拟轨道。复原线从桥体以西约 36 米处经过。
-依据 R04 R06 R20 V3 V2</description>
+        <name>65号桥</name>
+        <description>平望北斗桥，又称钵头桥。标记取遗址公园圆形广场内的混凝土拱桥中心。桥号按《吴江日报》记为 65 号，另有报道记为 64 号。复原线在桥体以西约 36 米。
+依据 R05 R06 R13 R20 V3 V2</description>
         <Point>
           <coordinates>120.647722,30.940440,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>盛泽汽车客运站附近</name>
-        <description>今客运站。作现代方位参照。
-依据 R01 V1</description>
-        <Point>
-          <coordinates>120.6473,30.9271,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>中和桥</name>
-        <description>桥东岸以北有车站的方向证据。此桥并非铁路桥。
-依据 R05 O1</description>
-        <Point>
-          <coordinates>120.65866,30.90615,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>75 号炮楼旁短轨中点</name>
-        <description>取史家浜西炮楼西北侧约 25 米长的短轨中点。铺设年代和原位关系待核。复原线在东北约 22 米处。
+        <name>75号桥</name>
+        <description>盛泽镇群铁村史家浜。标记取西炮楼西北侧约 25 米长的短轨中点，距复原线约 22 米。短轨的铺设年代及原位关系待核，不能据此确定桥墩位置。
 依据 R13 R14 V3 V2</description>
         <Point>
           <coordinates>120.695264,30.901666,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>群铁村东跨运河候选</name>
-        <description>线路模型与现代运河中心线交点，非实测桥墩。
-依据 O1 H21</description>
-        <Point>
-          <coordinates>120.707516,30.897203,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>76 号桥墩（王江泾长虹）</name>
-        <description>取京杭大运河东岸近水处的矩形墩体。清绘图标有七六號橋。复原线距此约 5 米，墩心为影像估读。可以与西北侧的运河中心线交点对照。
+        <name>76号桥</name>
+        <description>王江泾镇长虹，京杭大运河东岸。清绘图标有“七六號橋”。标记取近岸矩形墩体的影像中心，距复原线约 5 米，具体墩位待现场核验。
 依据 H20 H21 R09 R23 R25 V3 V2</description>
         <Point>
           <coordinates>120.707879,30.897001,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>北虹大桥</name>
-        <description>原站在桥东约三百米一带。
-依据 R01 R09</description>
-        <Point>
-          <coordinates>120.7096,30.8851,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>93 号桥墩（晓星化纤北侧）</name>
-        <description>官荡大桥以南、东方北路西侧。取河弯北岸的矩形轮廓为候选墩位，距复原线约 8 米。树冠遮挡，墩体身份待现场核验。
+        <name>93号桥</name>
+        <description>晓星化纤北侧，官荡大桥以南、东方北路西侧。标记取河弯北岸的矩形轮廓，距复原线约 8 米。树冠遮挡，候选墩位待现场核验。
 依据 R23 R27 H21 H20 V1 V3 V2</description>
         <Point>
           <coordinates>120.748736,30.803618,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>97 号桥墩（东方桥下）</name>
-        <description>旧称洋桥洞。东方路跨长纤塘处的桥面遮住旧墩，标记取现代桥面跨水段中部。复原线距此约 18 米，旧墩中心待核。
+        <name>97号桥</name>
+        <description>旧称洋桥洞，位于嘉兴东方路跨长纤塘的东方桥下。桥面遮住旧墩，标记取现代桥面跨水段中部，距复原线约 18 米。旧墩中心待核。
 依据 R23 R24 H21 H20 V1 V2 V3</description>
         <Point>
           <coordinates>120.759527,30.779845,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>99 号桥遗址（东方路）</name>
-        <description>取城东路口以南、东方路东侧两处疑似墩体的中点。树冠遮挡，原墩位置待现场核验。复原线距此约 11 米。2018 年纪念雕塑建在遗址旁。
+        <name>99号桥</name>
+        <description>嘉兴东方路东侧，城东路口以南。标记取两处疑似墩体的中点，距复原线约 11 米。树冠遮挡，墩位待现场核验。2018 年纪念雕塑建在遗址旁。
 依据 R23 R26 R17 H21 H20 V3 V2</description>
         <Point>
           <coordinates>120.762241,30.773277,0</coordinates>

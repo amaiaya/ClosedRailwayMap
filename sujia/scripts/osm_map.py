@@ -43,19 +43,15 @@ for x,y,label in [(450,236,'苏州市区'),(481,366,'吴中区'),(778,716,'同�
     txt(x,y,label,26,'#5d6a70','Bold',halo=3)
 for width in [20,11]:
     for p,pts in lines:drawline(pts,'white' if width==20 else p['stroke'],width)
-# At this scale the canal intersection and the east-bank pier share a symbol.
-sites={p['properties']['key']:xy(*p['geometry']['coordinates']) for p in layers if 'key' in p['properties']}
-for key,label,dist,delta in [
-    ('yinshan','尹山南 · 跨运河推定点',72,-28),
-    ('yunlong','云龙大桥西堍',78,-22),
-    ('beidou','平望北斗桥桥体',103,-45),
-    ('rail75','75 号炮楼旁短轨',-88,102),
-    ('pier76','76 号桥墩 · 运河东岸',84,-62),
-    ('pier93','93 号桥址 · 晓星化纤北侧',-80,-65),
-    ('pier97','97 号桥址 · 东方桥下',78,-84),
-    ('pier99','99 号桥址 · 东方路',85,-48),
-]:
-    x,y=sites[key];side=1 if dist>0 else -1
+# Only label placement varies between the overview and the interactive map.
+offsets={'beidou':(103,-45),'rail75':(-88,102),'pier76':(84,-62),
+         'pier93':(-80,-65),'pier97':(78,-84),'pier99':(85,-48)}
+for feature in layers:
+    p=feature['properties']
+    if 'key' not in p:continue
+    dist,delta=offsets[p['key']]
+    label=p['label']
+    x,y=xy(*feature['geometry']['coordinates']);side=1 if dist>0 else -1
     ex=x+dist;ey=y+delta
     drawline([(x,y),(ex,ey),(ex+side*18,ey)],paper,6)
     drawline([(x,y),(ex,ey),(ex+side*18,ey)],ink,2)

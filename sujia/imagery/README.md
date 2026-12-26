@@ -42,7 +42,7 @@
 | [76 号桥东岸墩体](https://www.google.com/maps/@30.897001,120.707879,20z/data=!3m1!1e3) | piers (302, 187) | canale 约 (460, 366) | 120.707879, 30.897001 | 约 5 米 |
 | [97 号桥所在的东方桥跨水段](https://www.google.com/maps/@30.779845,120.759527,19z/data=!3m1!1e3) | dfcloses (463, 405) | dfe 约 (359, 459) | 120.759527, 30.779845 | 约 18 米 |
 
-**76 号桥**　[清绘图 037](../research/tenk/scans/037王江泾镇.webp)在运河上标出“七六號橋”，[联界图 131](../research/joint/scans/t131王江泾镇.webp)可见铁路从西北跨河后转向王江泾站。[秀洲新闻网](https://jxxznews.zjol.com.cn/xznews/system/2015/07/10/019521550.shtml)记述运河上留有桥墩。[吴江通照片](https://www.sohu.com/a/251589408_556535)可对照墩身形制。按长虹一侧的线索，在两套影像中辨认东岸近水处带阴影的矩形构筑物，取其中心。单墩身份与墩心仍待现场核验。另保留西北侧约 41 米处的[主线与运河中心线交点](../research/crossings.csv)，便于比较。
+**76 号桥**　[清绘图 037](../research/tenk/scans/037王江泾镇.webp)在运河上标出“七六號橋”，[联界图 131](../research/joint/scans/t131王江泾镇.webp)可见铁路从西北跨河后转向王江泾站。[秀洲新闻网](https://jxxznews.zjol.com.cn/xznews/system/2015/07/10/019521550.shtml)记述运河上留有桥墩。[吴江通照片](https://www.sohu.com/a/251589408_556535)可对照墩身形制。按长虹一侧的线索，在两套影像中辨认东岸近水处带阴影的矩形构筑物，取其中心。单墩身份与墩心仍待现场核验。
 
 **97 号桥**　[岳钦韬在《嘉兴日报》的记述](https://www.jxwwbh.cn/ArticleShow.aspx?ID=576)明确提到东方桥下的洋桥洞。[塘汇街道规划公示草案第 13 页](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3241/site/attach/0/38f21235fa554e248847011f5edcb2ac.pdf#page=13)将 97 号桥墩列入市级文保点。高德 dflabela 显示东方桥桥名，[联界图 120](../research/joint/scans/t120塘滙镇.webp)与[清绘图 001](../research/tenk/scans/001塘汇镇.webp)均可见铁路在秋泾桥东北侧跨河。卫星图上桥面覆盖旧桥址，取现代桥面中线与跨水段中部的交点。表内距离仅供定位，不能据此推算旧墩偏移或改动轨迹。
 

@@ -83,7 +83,7 @@ for j,r in enumerate(legs,1):
     first=last
 assert first==len(ll)-1
 write('research/lengths.csv',legs)
-for title,rows in [('八站 · 站址均为估计',st),('参照地物及候选渡点',sites)]:
+for title,rows in [('八站 · 站址均为估计',st),('参照地物',sites)]:
     f=folder(d,title)
     for r in rows:
         if 'id' in r:

@@ -69,7 +69,7 @@ def make_sheets(folder):
     src.paste(assemble(14,13679,6706,6,12),(13679*256-left,6706*256-top))
     src.save(J/'sheets.webp',quality=86,method=5)
 
-def h7():
+def h7(a=a,b=b):
     # Coordinates of the old control-point origin relative to the complete raw sheet pair.
     x0,y0,x1,y1=frame()
     offset=complex(13679*256+510-x0,6706*256+310-y0)
@@ -89,6 +89,18 @@ def h7():
         assert abs((z-complex(l,t))*c+origin-offset-xy)<1e-7
         assert view.getpixel((round(z.real-l),round(z.imag-t)))[3]==255
     return view,[geo(complex(l,bottom))[::-1].tolist(),geo(complex(r,t))[::-1].tolist()]
+
+def county(k,h):
+    # Keep the full scan (including title / marginalia), with transparent corners only.
+    im=Image.open(J/'Jiaxing1936.jpg').convert('RGBA')
+    corners=[(k*complex(i,j)+h)*2 for i in (0,im.width) for j in (0,im.height)]
+    left,top=[math.floor(min(f(z) for z in corners)) for f in (lambda p:p.real,lambda p:p.imag)]
+    right,bottom=[math.ceil(max(f(z) for z in corners)) for f in (lambda p:p.real,lambda p:p.imag)]
+    c=1/(2*k)
+    origin=(complex(left,top)-2*h)*c
+    mat=(c.real,-c.imag,origin.real,c.imag,c.real,origin.imag)
+    view=im.transform((right-left,bottom-top),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
+    return view,[geo(complex(left,bottom)/2)[::-1].tolist(),geo(complex(right,top)/2)[::-1].tolist()]
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

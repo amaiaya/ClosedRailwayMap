@@ -9,16 +9,18 @@ def read(tag):
     element=doc.findall('.//{*}'+tag+'/{*}coordinates')[1]
     return [[float(v) for v in pair.split(',')[:2]] for pair in element.text.split()]
 model=dict(features=data,alt=read('LineString'),north=read('Point')[0])
-from jiaxing import old,site,raw,a,b,X,U,geo,err,controls
-model.update(previous=old.tolist(),historical=raw[3:].round(7).tolist(),site=site.tolist())
-model['checks']=[
-    dict(id=r['id'],name=r['feature'],mapped=geo(a*x+b).tolist(),modern=geo(u).tolist(),metres=round(err(a*x+b,u),1))
-    for r,x,u in zip(controls,X,U) if r['role']=='check']
+from jiaxing import old,site,raw,geo,read as observations
+from registration import city,revised,old as first,model as transform,checks,render_fit
+reproject=transform(revised)
+trace=[geo(reproject(complex(int(r['x']),int(r['y'])))).round(7).tolist() for r in observations('trace.csv')]
+model.update(previous=old.tolist(),historical=trace[3:],original=raw[3:].round(7).tolist(),site=site.tolist())
+model['checks']={name:checks(pts,transform(fit)) for name,pts,fit in
+                 [('h7',revised,revised),('prior',revised,first),('city',city,city)]}
 import base64,io
 from PIL import Image
 from pyproj import Transformer
 from geometry import CRS
-from historical import ams,h7
+from historical import ams,h7,county
 
 def base_map(name,x0,y0,step):
     """Rectify a local TM raster onto a Web Mercator grid."""
@@ -48,7 +50,9 @@ model['rasters']={
     'context':layer(base_map('jiaxing_context.webp',-13000,-4000,20),86),
     'detail':layer(base_map('jiaxing_base.png',1600,-10700,10),85),
     'ams':layer(ams(),80),
-    'h7':layer(h7(),82),
+    'h7':layer(h7(*render_fit(revised)),79),
+    'prior':layer(h7(),73),
+    'city':layer(county(*render_fit(city)),90),
 }
 model['kml']=base64.b64encode((root/'output/sujia.kml').read_bytes()).decode()
 vendor=root/'scripts/leaflet'

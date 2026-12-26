@@ -1,0 +1,14 @@
+source,mode,fit_loo_m,primary_rms_m,all_checks_rms_m,canal_ew_rms_m
+original,similarity,169.2,127.6,163.7,125.3
+original,axis,193.2,111.5,139.5,146.2
+original,affine,177.4,176.0,216.5,118.0
+original,split-similarity,194.2,196.0,182.7,204.8
+original,split-axis,189.3,141.1,132.3,150.3
+revised,similarity,100.8,102.2,154.6,130.0
+revised,axis,124.2,92.6,134.5,148.6
+revised,affine,110.2,116.7,169.3,132.1
+revised,split-similarity,128.2,152.7,183.3,163.9
+revised,split-axis,114.5,131.9,174.8,140.9
+city,similarity,34.8,47.6,47.6,
+city,axis,34.3,50.5,50.5,
+city,affine,33.4,44.1,44.1,

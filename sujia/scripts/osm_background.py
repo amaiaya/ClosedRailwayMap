@@ -9,15 +9,16 @@ from PIL import Image,ImageDraw
 # 32 m per output pixel. North up, same transverse Mercator as the alignment.
 W,H,LEFT,TOP=1350,2170,-21600,40200
 Q=2
+SCALE=32
 def xy(x,y):
-    return ((x-LEFT)/32,(TOP-y)/32)
+    return ((x-LEFT)/SCALE,(TOP-y)/SCALE)
 def extract(folder):
-    window=box(LEFT,TOP-H*32,LEFT+W*32,TOP)
+    window=box(LEFT,TOP-H*SCALE,LEFT+W*SCALE,TOP)
     clip=transform(window,unproject.transform,interleaved=False).envelope.buffer(.002)
     wkb=osm.geom.WKBFactory()
     checked=set()
     out={k:[] for k in ['park','land','water','river','canal','road','artery','express','rail']}
-    for province in ('jiangsu','zhejiang'):
+    for province in (('jiangsu','zhejiang') if SCALE==32 else ('zhejiang',)):
         src=folder/(province+'.pbf')
         with open(ROOT/'references/index.csv') as f:
             ref=next(r for r in csv.DictReader(f) if r['id']=='O1-'+province)
@@ -54,7 +55,7 @@ def extract(folder):
             except RuntimeError:continue
             g=transform(geom,project.transform,interleaved=False)
             if area and (g.area<2300 or not g.is_valid):continue
-            g=g.intersection(window).simplify(12)
+            g=g.intersection(window).simplify(12 if SCALE==32 else 3)
             if g.is_empty:continue
             checked.add((area,obj.id))
             def collect(a):
@@ -65,7 +66,7 @@ def extract(folder):
                     for part in a.geoms:collect(part)
             collect(g)
     return out
-def render(out):
+def render(out,target=ROOT/'maps/osm_base.png'):
     im=Image.new('RGB',(W*Q,H*Q),'#faf8f1')
     def path(coords):return [(round(x*Q),round(y*Q)) for x,y in coords]
     for key,color in [('land','#e9e8e3'),('park','#d8e8ce'),('water','#a8d5e4')]:
@@ -77,7 +78,7 @@ def render(out):
     pen=ImageDraw.Draw(im)
     for key,col,width in [('river','#a8d5e4',1.5),('canal','#6eb4ce',4),('road','#dbd8cf',1),('artery','#d0cbc0',2.5),('artery','#fffefa',1.5),('express','#e4bfa0',3),('express','#fff0cd',1.5),('rail','#a8aab2',2)]:
         for line in out[key]:pen.line(path(line),fill=col,width=round(width*Q),joint='curve')
-    im.resize((W,H),Image.Resampling.LANCZOS).save(ROOT/'maps/osm_base.png',optimize=True)
+    im.resize((W,H),Image.Resampling.LANCZOS).save(target,optimize=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('folder',type=Path,help='Directory containing jiangsu.pbf and zhejiang.pbf')

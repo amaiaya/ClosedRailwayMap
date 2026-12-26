@@ -35,3 +35,7 @@ H1–H3 来自 Wikimedia Commons 的民国期刊扫描，H4–H6 来自得州大
 [内置底图](../maps/osm_base.png)根据 O1 两省 PBF 裁剪、简化并自行配色，保留现代水系、绿地、建成区、道路和铁路。[制图脚本](../scripts/osm_background.py)与[交接文档](../HANDOVER.md)记录数据范围及复现方法。底图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。交互版仅在用户选择在线详图时调用 OpenStreetMap 标准瓦片，未随库打包在线瓦片。
 
 交互地图使用 [Leaflet 1.9.4](https://leafletjs.com/) 和 [BSD 2-Clause 许可证](../scripts/leaflet/LICENSE)。脚本目录包含来自 unpkg 的 [JavaScript](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)、[CSS](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css) 和[许可原文](https://unpkg.com/leaflet@1.9.4/LICENSE)。生成的 HTML 内嵌许可及运行所需资源。
+
+## 王江泾至嘉兴补充
+
+H7、H7a 为中央研究院图层与同名系列目录，H8、H9 为日本东北大学外邦图。[嘉兴专题](../research/jiaxing/README.md)列出局部截图、分块 URL 及哈希、读图与误差。[H10](1936-rail-2-3-p55-65.pdf)为 Wikimedia Commons 民国期刊同卷下一期的相关页。R17 增补网页标点，R21、R22 补充旧站方位及遗存信息。现代影像仅用于对读，不随库分发。H7 图层版权归中央研究院，未经许可不得用于商业用途。

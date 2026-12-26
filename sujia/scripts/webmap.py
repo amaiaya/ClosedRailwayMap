@@ -9,6 +9,8 @@ def read(tag):
     element=doc.findall('.//{*}'+tag+'/{*}coordinates')[1]
     return [[float(v) for v in pair.split(',')[:2]] for pair in element.text.split()]
 model=dict(features=data,alt=read('LineString'),north=read('Point')[0])
+from jiaxing import old,site,raw
+model.update(previous=old.tolist(),historical=raw[3:].round(7).tolist(),site=site.tolist())
 import base64,io
 from PIL import Image
 from pyproj import Transformer

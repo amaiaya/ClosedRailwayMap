@@ -21,15 +21,16 @@ footer{font-size:14px;gap:6px 17px}footer b:before{content:'';display:inline-blo
 </style></head>
 <body>
 <header><h1>苏嘉铁路旧线复原</h1><span>1936 年 · 吴县至嘉兴 · 线位推定</span></header>
-<nav><button id="all">全线</button><button id="sz">盛泽两案</button>
+<nav><button id="all">全线</button><button id="sz">盛泽两案</button><button id="jx">嘉兴对照</button>
 <select id="stations" aria-label="选择车站"><option value="">定位车站 ▾</option></select>
 <label><input type="checkbox" id="line" checked>主线</label>
 <label><input type="checkbox" id="st" checked>站点</label>
 <label><input type="checkbox" id="land">参照地物</label>
 <label><input type="checkbox" id="alt">北侧备选</label>
+<label><input type="checkbox" id="jh">嘉兴旧线对照</label>
 <label><input type="checkbox" id="online">在线 OSM 详图</label></nav>
 <div id="warning" hidden></div><div id="map" aria-label="苏嘉铁路交互地图"></div>
-<footer><b style="--c:#1274b6">B 路基有据</b><b style="--c:#de8318">C 走向推定</b><b style="--c:#ba435b">D 位置待核</b><span>点击线段或站点查看依据 · 紫色虚线为盛泽北案</span></footer>
+<footer><b style="--c:#1274b6">B 路基有据</b><b style="--c:#de8318">C 走向推定</b><b style="--c:#ba435b">D 位置待核</b><span>嘉兴对照中紫红虚线为上版，绿点线为旧图直接配准</span></footer>
 <script>/*LIB*/
 </script>
 <script>
@@ -55,7 +56,7 @@ base.on('tileerror',()=>{
 });
 L.control.scale({imperial:false}).addTo(map);
 const layers={},stations=[],latlon=([x,y])=>[y,x];
-for(const id of ['line','alt','land','st']){
+for(const id of ['line','alt','land','st','jh']){
  const group=layers[id]=L.featureGroup();
  el(id).onchange=()=>el(id).checked?group.addTo(map):group.remove();
  el(id).onchange();
@@ -86,9 +87,14 @@ for(const {geometry:g,properties:p} of data.features){
 }
 L.polyline(data.alt.map(latlon),{color:'#7034b7',weight:4,dashArray:'8 7'}).addTo(layers.alt).bindPopup('盛泽北侧备选 · 试线 06');
 L.circleMarker(latlon(data.north),{color:'#7034b7',radius:6,fillColor:'white',fillOpacity:1}).addTo(layers.alt).bindTooltip('盛泽北案',{direction:'top',permanent:true});
+L.polyline(data.previous.map(latlon),{color:'#7c355f',weight:3,dashArray:'9 8'}).addTo(layers.jh).bindPopup('紫红虚线 · 上版线位 7d5b7fc');
+L.polyline(data.historical.map(latlon),{color:'#008478',weight:3,dashArray:'2 6'}).addTo(layers.jh).bindPopup('绿色点线 · 中央研究院 CCTS 浙江五万分一图直接配准，局部与现代河道错开。');
+L.circleMarker(latlon(data.site),{color:'#173b35',radius:6,fillColor:'white',fillOpacity:1}).addTo(layers.jh).bindPopup('秋泾桥附近 · R17 网页标点，待现场核实。');
+function off(id){el(id).checked=false;el(id).onchange()}
+el('jx').onclick=()=>{off('alt');show('line');show('jh');show('st');fit(layers.jh)};
 function fit(group){map.closePopup();el('stations').value='';map.fitBounds(group.getBounds(),{paddingTopLeft:[map.getSize().x<540?103:48,58],paddingBottomRight:[map.getSize().x<540?50:48,43],animate:false})}
-el('all').onclick=()=>{show('line');el('alt').checked=false;el('alt').onchange();fit(layers.line)};
-el('sz').onclick=()=>{show('line');show('alt');show('st');map.closePopup();el("stations").value="";map.fitBounds(layers.alt.getBounds().extend(stations[5].getLatLng()),{paddingTopLeft:[35,55],paddingBottomRight:[92,45],animate:false})};
+el('all').onclick=()=>{off('jh');show('line');el('alt').checked=false;el('alt').onchange();fit(layers.line)};
+el('sz').onclick=()=>{off('jh');show('line');show('alt');show('st');map.closePopup();el("stations").value="";map.fitBounds(layers.alt.getBounds().extend(stations[5].getLatLng()),{paddingTopLeft:[35,55],paddingBottomRight:[92,45],animate:false})};
 el('stations').onchange=event=>{if(event.target.value==='')return;show('st');const m=stations[+event.target.value];map.setView(m.getLatLng(),el('online').checked?15:12.7,{animate:false});m.openPopup()};
 el('all').onclick();
 }

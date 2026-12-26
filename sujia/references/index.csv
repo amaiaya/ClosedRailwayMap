@@ -15,7 +15,7 @@ R13,从苏嘉铁路到通苏嘉甬高铁,https://news.2500sz.com/doc/2022/11/29/
 R14,吴江区政府 · 考古前置工作实施意见,https://www.wujiang.gov.cn/zgwj/c110507/202205/13a52aa6b8ec4a7bb18cbae96b86ce14.shtml,,,75 号桥炮楼列在群铁村史家浜。
 R15,中国东方丝绸市场 2013 年第三季度报告,https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=1236761&stockid=000301,,,涉及盛泽大道西侧原汽车站的土地回购。只说明汽车站参照可能变更。
 R16,平西新村地址,https://mfang.58.com/su/xinfang/xq100382822/,,,新建伍弄，辅助 R07。
-R17,嘉兴古迹地标 · 苏嘉铁路遗址,https://map.jx.cn/wordpress/?p=6778,,,只检到秋泾桥一带笼统描述，未将其设为强制经过点。
+R17,嘉兴古迹地标 · 苏嘉铁路遗址,https://map.jx.cn/wordpress/?p=6778,,39b485cc4389286bb28052db258b6a45758353b05ed14fd454bd1597c259a498,提取页面 gpsmanual_6778 作为秋泾桥附近距离核对，未将其设为强制经过点。
 R18,苏嘉铁路遗址文化展览馆即将开馆,https://news.2500sz.com/doc/2023/08/20/1027018.shtml,,,检索摘录。65 号遗址与沪苏湖线相邻。
 R19,吴江龙字桥,https://www.sohu.com/a/764902867_121124385,,,白龙桥村、五方港和切浦桥异名线索。位置仍从 R05。
 R20,吴江平望北斗桥遗址公园现场,https://www.sohu.com/a/736313132_121448078,,,平盛路旁公园，陈列轨道为模拟展示。
@@ -37,3 +37,10 @@ V3,Google Maps 图像和地图,https://www.google.com/maps/,,,现代地物识别
 T1,CHMap,https://chmap.mpiwg-berlin.mpg.de/,,,检索线索，未取得可配准的当年图幅。
 T2,"美国国会图书馆 Eastern China 1:50,000",https://www.loc.gov/resource/g7820m.gct00114/?st=gallery,,,检索线索，未取得可配准的当年图幅。
 T3,USGS 解密卫星影像 1,https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1,,,检索线索，未取得可配准的当年图幅。
+R21,长虹村碉堡群史话,https://jxxznews.zjol.com.cn/xznews/system/2019/01/11/031394463.shtml,,7231107dc4d1ab9e2333ecb54c83ee8fe902a85807dc83dc9c51accc90b9748f,北虹大桥以东与莫家村旧站的方位，碉堡不能作为轨道中心。
+R22,浙江宣传 · 苏嘉铁路何以映照时代,https://zjnews.zjol.com.cn/zjxc/202304/t20230419_25648316.shtml?v=1.0,,cb84d7a6fa38f5a154949b7160988f27439ddd1507161ce0cb33762077cd1ca1,桥梁和路基遗存线索。未由此取得桥轴坐标。
+H7,中央研究院 CCTS 浙江省五萬分一地形圖,https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Zhejiang&s=ccts,,,图层 China_50K_Zhejiang，分块指纹和像素见 research/jiaxing。未断定图幅年份。
+H8,嘉興縣 1:100000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH002923.jpg,,,1937-03-25 发行。浙江底本为民国四年，江苏为五年。东北大学外邦图，分块指纹见 research/jiaxing。
+H9,嘉興縣城 1:50000,https://nakaya-geolab.com/GaihozuTiles/?imageid=TH004000.jpg,,,1937-10 发行，底本为民国四年浙江陆军测量局图。东北大学外邦图，分块指纹见 research/jiaxing。
+H10,鐵路雜誌 1936 年第 2 卷第 3 期,https://upload.wikimedia.org/wikipedia/commons/9/9c/NLC404-01J002279-58368_鐵路雜誌_1936年2卷3期.pdf,references/1936-rail-2-3-p55-65.pdf,f44b9a8b5e459d0e01cce039aa3147d05204cf746ec49265078b7dcc87ef4cfe,哈希对应整期，库内仅摘 PDF 第55–65页，沿线经济调查续文，未用作控制点。
+H7a,浙江省五萬分一地形圖 · 接合索引,https://catalog.digitalarchives.tw/item/00/85/b0/1e.html,,,同名系列著录年代为1930年代。不能推及单幅或线路实测日期。

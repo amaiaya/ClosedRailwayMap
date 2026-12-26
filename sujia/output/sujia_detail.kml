@@ -208,8 +208,8 @@
       <Placemark>
         <name>17 · B 东下沙荡至北斗桥</name>
         <description>较有依据｜模型 45.784–49.507 km
-沿五景村图铁路经湖西南侧和东下沙荡转南。公园陈列未作桥轴实测。
-依据 H21 R04 R06 R13（见资料表）</description>
+沿五景村图铁路经湖西南侧和东下沙荡转南。图上复原线在北斗桥桥体中心以西约 36 米。
+依据 H21 R04 R06 R13 V3 V2（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -252,8 +252,8 @@
       <Placemark>
         <name>21 · B 盛泽至群铁村</name>
         <description>较有依据｜模型 53.362–56.858 km
-经盛泽镇图东北角接王江泾镇图，循铁路带至七五号桥。炮楼另作参照。
-依据 H21 H20 R14（见资料表）</description>
+经盛泽镇图东北角接王江泾镇图，循铁路带至七五号桥。炮楼旁短轨作位置参照，是否原位待核。
+依据 H21 H20 R14 V3 V2（见资料表）</description>
         <styleUrl>#B</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
@@ -440,11 +440,11 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>北斗桥遗址公园</name>
-        <description>影像可见圆形展示区。模型从附近经过。桥号有64和65两种记载。
-依据 R06 R13 V2</description>
+        <name>平望北斗桥桥体中心</name>
+        <description>取圆形广场内混凝土拱桥的桥体中心。入口铺装为模拟轨道。复原线从桥体以西约 36 米处经过。
+依据 R04 R06 R20 V3 V2</description>
         <Point>
-          <coordinates>120.6477,30.94045,0</coordinates>
+          <coordinates>120.647722,30.940440,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
@@ -464,11 +464,11 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>75号桥炮楼附近</name>
-        <description>取岸边地标。线路从其北侧经过。炮楼和桥轴有间距。
-依据 R14 V1 V2</description>
+        <name>75 号炮楼旁短轨中点</name>
+        <description>取史家浜西炮楼西北侧约 25 米长的短轨中点。铺设年代和原位关系待核。复原线在东北约 22 米处。
+依据 R13 R14 V3 V2</description>
         <Point>
-          <coordinates>120.6953,30.9016,0</coordinates>
+          <coordinates>120.695264,30.901666,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>

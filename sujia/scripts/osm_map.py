@@ -45,7 +45,7 @@ for width in [20,11]:
     for p,pts in lines:drawline(pts,'white' if width==20 else p['stroke'],width)
 # Anchor to the nine-point reference layer; only two of those sites are canal intersections.
 sites=[(p['properties'],xy(*p['geometry']['coordinates'])) for p in layers if p['geometry']['type']=='Point' and not p['properties'].get('id')]
-for i,label,dist,delta in [(0,'尹山南 · 跨运河推定点',72,-28),(1,'云龙大桥西堍',78,-22),(3,'北斗桥遗址公园',103,-45),(6,'75 号桥炮楼附近',-88,102),(7,'群铁村东 · 跨运河推定点',84,-62)]:
+for i,label,dist,delta in [(0,'尹山南 · 跨运河推定点',72,-28),(1,'云龙大桥西堍',78,-22),(3,'平望北斗桥桥体',103,-45),(6,'75 号炮楼旁短轨',-88,102),(7,'群铁村东 · 跨运河推定点',84,-62)]:
     x,y=sites[i][1];side=1 if dist>0 else -1
     ex=x+dist;ey=y+delta
     drawline([(x,y),(ex,ey),(ex+side*18,ey)],paper,6)

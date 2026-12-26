@@ -32,6 +32,8 @@ python scripts/osm_map.py
 
 ## 本地预览
 
+网页默认显示参照地物，定位菜单与链接共用 landmarks.csv 的 key 列。可打开[北斗桥桥体](http://127.0.0.1:8000/#satellite-beidou)和[75 号炮楼旁短轨](http://127.0.0.1:8000/#satellite-rail75)，切换到江浙联界图比较线位。变更模型后复算[两个参照点](imagery/README.md#北斗桥与史家浜短轨)到主线的距离，并同步更新说明。
+
 ```bash
 python scripts/webmap.py --out ../dist
 python -m http.server 8000 --bind 127.0.0.1 --directory ../dist

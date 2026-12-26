@@ -88,7 +88,7 @@ section{border:none;margin:0;padding-bottom:6px}
 <div class="row range" id="bottomRow" hidden><label for="bottom">下层不透明度</label><input type="range" id="bottom" value="100"><output for="bottom" id="bottomVal"></output></div>
 <button id="swap" hidden>交换上下层</button>
 <div class="row range"><label for="line">主线不透明度</label><input type="range" id="line" value="90"><output for="line" id="lineVal"></output></div>
-<div class="row shortcuts"><select id="stations" aria-label="按车站定位"></select><button id="all" class="shortcut">全线</button></div>
+<div class="row shortcuts"><select id="stations" aria-label="按车站或参照地物定位"></select><button id="all" class="shortcut">全线</button></div>
 <div class="legend" id="legend"><span style="--c:#1274b6">较有依据</span><span style="--c:#de8318">走廊推定</span><span style="--c:#ba435b">待核</span></div>
 </section>
 <details id="review" hidden><summary>逐幅核对　<span id="reviewTitle"></span></summary>
@@ -106,7 +106,7 @@ section{border:none;margin:0;padding-bottom:6px}
 <details id="controls"><summary>显示选项与配准偏差</summary>
 <div class="switches">
 <label><input type="checkbox" id="st" checked>站名</label>
-<label><input type="checkbox" id="land">参照地物</label>
+<label><input type="checkbox" id="land" checked>参照地物</label>
 <label><input type="checkbox" id="thin">细线核对</label>
 <label><input type="checkbox" id="errors">配准偏差</label>
 <label><input type="checkbox" id="online" checked>在线底图</label>
@@ -117,7 +117,7 @@ section{border:none;margin:0;padding-bottom:6px}
  <label><input id="water" type="checkbox">OSM 水岸线</label></div>
  <p class="sub" id="shore"></p>
 </div>
-<p class="sub">原生缩放上限为街道 19 级、卫星 18 级、万分之一图 17 级。点线路或车站查看依据。</p>
+<p class="sub">原生缩放上限为街道 19 级、卫星 18 级、万分之一图 17 级。紫色圆点为参照地物，点击可看坐标与依据。</p>
 </details>
 <details><summary>两套万分之一图有什么区别？</summary>
 <p class="sub">联界图从吴江县城到嘉兴。清绘图的 8 幅都有同格联界图，图面与年代有差异。例如王江泾镇，联界图列 1936 年 10 月，清绘图列 1937 年 6 月，联界图的铁路和站场更清楚。两套图可能共用测绘资料。</p>
@@ -203,9 +203,11 @@ function start(data){
  const stations=el('stations'), selector=el('sheetSelect');
  const track=L.featureGroup().addTo(map), stops=L.featureGroup().addTo(map);
  const landmarks=L.layerGroup(), errors=L.layerGroup(), historical=L.layerGroup().addTo(map);
- const stationList=[];
+ const locations=new Map();
+ const siteGroup=document.createElement('optgroup');
+ siteGroup.label='参照地物';
  const outlines=[],axes=[];
- stations.add(new Option('按车站定位',''));
+ stations.add(new Option('按车站或地物定位',''));
  function popup(title,body,source){return '<strong>'+title+'</strong>'+body+'<small>依据 '+source+'</small>'}
  for(const f of data.features){
   const p=f.properties, c=f.geometry.coordinates;
@@ -220,13 +222,17 @@ function start(data){
     .bindPopup(popup(p.name+'站','文献里程 '+p.km+' km · 模型 '+p.model_km+' km<br>'+p.description,p.source))
     .bindTooltip(p.name,{permanent:true,direction:['S0','S2','S4','S5','S7'].includes(p.id)?'left':'right',offset:[0,0],className:'station'}).addTo(stops);
    stations.add(new Option(p.name+'　'+p.km+' km',p.id));
-   stationList.push(marker);
+   locations.set(p.id,marker);
    el('km').textContent=p.model_km;
   }else{
-   L.circleMarker([c[1],c[0]],{radius:5,color:'#803b71',fillOpacity:.8}).addTo(landmarks)
-    .bindTooltip(p.label).bindPopup(popup(p.label,p.note,p.source));
+   const coords='WGS84 · '+c[0].toFixed(6)+'°E, '+c[1].toFixed(6)+'°N';
+   const marker=L.circleMarker([c[1],c[0]],{radius:6,color:'#803b71',fillOpacity:.35}).addTo(landmarks)
+    .bindTooltip(p.label).bindPopup(popup(p.label,p.note+'<br>'+coords,p.source));
+   siteGroup.append(new Option(p.label,p.key));
+   locations.set(p.key,marker);
   }
  }
+ stations.append(siteGroup);
  el('thin').onchange=()=>{
   const thin=el('thin').checked;
   for(const layer of outlines)layer.setStyle({opacity:thin?0:1});
@@ -234,6 +240,7 @@ function start(data){
  };
  function toggle(id,layer){
   el(id).onchange=()=>el(id).checked?layer.addTo(map):layer.remove();
+  el(id).onchange();
  }
  toggle('st',stops);toggle('land',landmarks);toggle('errors',errors);
  const water=L.geoJSON(data.water,{
@@ -363,12 +370,14 @@ function start(data){
  };
  el('all').onclick=()=>{stations.value='';fit(track.getBounds())};
  stations.onchange=()=>{
-  const stop=stationList[stations.selectedIndex-1];
+  const stop=locations.get(stations.value);
   if(stop){
+   const site=landmarks.hasLayer(stop);
+   if(site&&!el('land').checked)el('land').click();
    selected=rasters[active]?.sheets?.find(t=>L.latLngBounds(t.corners).contains(stop.getLatLng()));
    selector.value=selected?.grid||'';
    el('full').textContent=selected?'查看整幅':'查看整图';
-   map.setView(stop.getLatLng(),Math.max(map.getZoom(),15),{animate:false});
+   map.setView(stop.getLatLng(),Math.max(map.getZoom()||0,site?18:15),{animate:false});
   }
  };
  map.on('moveend',update);
@@ -379,9 +388,12 @@ function start(data){
  if(background==='satellite'&&rasters[active]?.sheets){
   el('opacity').value=45;
   el('opacity').oninput();
-  el('review').open=key!=='qiaobei';
+  el('review').open=key!=='qiaobei'&&!locations.has(key);
  }
- if(key==='qiaobei'&&!el('local').hidden){
+ if(locations.has(key)){
+  stations.value=key;
+  stations.onchange();
+ }else if(key==='qiaobei'&&!el('local').hidden){
   el('water').checked=true;
   showWater();
   el('qiaobei').click();

@@ -1,0 +1,59 @@
+# 苏嘉铁路旧线复原 · 吴县（苏州）至嘉兴
+
+1936 年通车时的正线走向推定，2026-12-26 版。由北向南串联八站，使用 WGS84 经纬度。复原范围包含两端站场接轨段，不含站内各股道、支线和临时便线。
+
+**想在世界迷雾里补轨迹，下载 [sujia.kml](output/sujia.kml)**。在 GitHub 文件页选 Download raw file。文件只有一条连续线，长 74.093 km。别把详版和备选线一起导入，以免重复或多画一条支路。已离线解析并检查坐标，未在手机应用内实测。
+
+| 文件 | 用途 |
+|---|---|
+| [sujia_detail.kml](output/sujia_detail.kml) | 查看 25 段的依据、8 个站和 9 个参照点 |
+| [shengze_comparison.kml](output/shengze_comparison.kml) | 单独比对盛泽南北两个方案 |
+| [sujia.gpx](output/sujia.gpx) | 同一主线的 GPX 轨迹，无模拟时间 |
+| [sujia.geojson](output/sujia.geojson) | 在 GIS 内检查分段和点位 |
+| [overview.svg](maps/overview.svg) | 全线及盛泽局部图，可放大查看 |
+
+![苏嘉铁路全线走向推定及盛泽站两案](maps/overview.svg)
+
+## 哪些地方可信
+
+线路依据旧站记述、遗迹、路基改路记录、地形和里程共同推定。尚未取得可以逐段配准的竣工线路平面图。**全长比文献短 347 米，不能据此推算横向误差。** 盛泽站及两侧、王江泾至嘉兴北尤其需要复核。
+
+| 图上等级 | 含义 | 约长 |
+|---|---|---:|
+| B 蓝 | 有旧路基改路的记载，以现今道路估计走向 | 7.50 km |
+| C 橙 | 可判断大致经过的地带，精确线位待考 | 39.60 km |
+| D 红 | 存在不同解释或缺少足以确定曲线的资料 | 26.99 km |
+
+没有一段达到可按实测原轨道定位的 A 级。站点等级另评，站址较可靠也可能不清楚如何进站。采样间隔不超过 40 米，仅用于平滑显示。
+
+## 分站里程核对
+
+单位为公里，最后一列为本区间模型长度减文献站距，按米取整。文献值见 [R01、R12](references/index.csv)，二者可能同源。站距参与了选线，表中差值只能用于检查内部一致性。
+
+| 站 | 文献累计 | 模型累计 | 上一站至本站差值（米） |
+|---|---:|---:|---:|
+| 吴县（苏州） | 0.000 | 0.000 | — |
+| 相门 | 5.022 | 4.999 | −23 |
+| 吴江 | 21.529 | 21.842 | +335 |
+| 八坼 | 32.798 | 32.882 | −229 |
+| 平望 | 44.159 | 44.216 | −26 |
+| 盛泽 | 53.261 | 53.356 | +38 |
+| 王江泾 | 59.621 | 59.916 | +200 |
+| 嘉兴 | 74.440 | 74.093 | −642 |
+
+## 如何复核和修订
+
+1. 阅读[复原记录](research/README.md)、[史料说明](references/README.md)及[影像判读说明](imagery/README.md)。[来源总表](references/index.csv)列出链接、原件路径和可得的哈希。没有取得原件或没有随库附送的资料已标明用途。
+2. 从[站点表](stations/stations.csv)或[分段表](research/lengths.csv)找到有疑问的地方。用[地标](research/landmarks.csv)和[历次试线](research/trials/results.csv)对比。分段表的 end 为末端控制点 ID，起点为上段终点，首段从 S0 起。
+3. 在本目录用 Python 3.12 执行下列命令。复算当前成果不需要下载地图。若要改线，先改 [alignment.csv](research/alignment.csv)，需要时同步修订 [segments.csv](research/segments.csv) 和 [input.csv](stations/input.csv)。
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python scripts/build.py
+python scripts/audit.py
+python scripts/map.py
+```
+
+[验证记录](research/validation.md)列出实际检查项目。原版下载后可在本目录用 `sha256sum -c SHA256SUMS` 检查完整性。修改线位后应重新审阅里程表、图上文字和本说明，校验清单仅对应一版文件。
+
+水系、道路及部分位置参照 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，详见[数据来源及许可](references/README.md)。历史图像与文献的来源各自列示。

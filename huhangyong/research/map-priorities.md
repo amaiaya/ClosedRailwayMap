@@ -2,6 +2,19 @@
 
 2026 年 12 月 27 日核查，目标是复原民国通车时期的铁路。下列里程按[网站现有折线](sections.csv)统计，历史营业里程另查[沪杭段](guide.csv)和[甬曹段](yongcao.csv)。本次查图未改线、改站或提高确信度。目录只能证明有该幅图，取图前仍须核对图廓和铁路符号。
 
+## 已取得的图集
+
+2026 年 12 月 27 日复核 OpenList 的 `baidu/地图`。以下四套均有解压后的单图，合计 652 张 JPEG。D 盘 `Map/沪杭甬铁路/百度网盘查图索引` 保存网盘路径、字节数、30 张抽查原图的 SHA-256 和四张图头索引。原始扫描件继续保存在网盘。
+
+| 目录 | 已查内容 |
+|---|---|
+| 1936年鄞县地图集(21幅) | 08 鄞县城厢图，已核实比例尺与江北铁路。 |
+| 30年代浙江省一万分一地形图原图（136幅） | 136 张图及一份 XLS。已抽查下文所列 12 幅。 |
+| 1938年《一万分一浙江海盐区近傍图缩稿图》123幅 | 同名子目录，123 张含接图表、成图单。已核 20、38、39、65。 |
+| 民国浙江2.5万地形图数据库(373幅) | 两个目录实有 196 和 176 张。两个 ZIP 中央目录的文件名、未压缩大小与解压目录逐件吻合。00460 至 00833 中未列 00688、00810，无法据跳号断定缺哪一张。 |
+
+二万五千分之一图按编号查看了 372 个图头。00569 绍兴县城西部、00580 临平镇、00581 乔司镇、00583 萧山县城、00593 杭县城、00594 长河镇均已抽查。00593 和 00594 可对查闸口、江岸地形，未见可直接据以确认铁路上桥的连续图符。
+
 ## 曹娥江东岸至宁波
 
 [逐幅目录、扫描件和申请方式](east/maps.md)列出每一版的馆藏号。[已用图的检查记录](east/README.md)显示，百官站至湾头西北约 69.83 公里主要依靠 1∶50,000 图，独立检查点偏差 68 至 371 米。宁波站附近另有 1945 年 1∶12,500 图。按能解决的问题安排取图。
@@ -9,11 +22,11 @@
 | 顺序 | 资料 | 图面核实程度与用途 |
 |---|---|---|
 | 1 | [慈谿縣城廂圖](https://catalog.digitalarchives.tw/item/00/02/ce/95.html)，1∶10,000 | 网盘 30013、30016 均已读到慈谿車站。用城河、城门外旧街口和山脚独立定位，检查南门外曲线。 |
-| 2 | [鄞縣城廂圖](https://map.rchss.sinica.edu.tw/detail/a19395c7e7bfa3b3ca40c59bf125e7e0/)，1936，1∶5,000 | [可购版本第 08 幅](https://www.ditu114.com/ditu/1014.html)预览有江北铁路，先对版。若北图界不到湾头，另取 1937 年鄞縣城西、城東，检查现有 842 米接缝。 |
+| 2 | [鄞縣城廂圖](https://map.rchss.sinica.edu.tw/detail/a19395c7e7bfa3b3ca40c59bf125e7e0/)，1936，1∶5,000 | [已购第 08 幅](https://www.ditu114.com/ditu/1014.html)图下标明五千分一，图中可见江北站区股道和向东北转出的弯道。另查 1937 年鄞縣城西、城東，检查现有 842 米接缝。 |
 | 3 | 1936 年[洪塘鎮](https://map.rchss.sinica.edu.tw/detail/9204bdd710026eed8f954af30c019eaf/)及 1937 年镇海附近图，1∶10,000 | 仅核目录。优先核洪塘是否标站、庄桥方向邻图。 |
 | 4 | [百官鎮](https://map.rchss.sinica.edu.tw/detail/cc3e15a7ec119ab8751e95153ebee091/)、[五夫鎮](https://map.rchss.sinica.edu.tw/detail/74d45e1ac8cd61a16981495ecca16962/)、[馬渚鎮](https://map.rchss.sinica.edu.tw/detail/d358a5ccd7bff17dae248b5c5fd35120/)、[餘姚縣城](https://map.rchss.sinica.edu.tw/detail/09fadb0bde1433c8d0b695973a5b6b7f/)，1934 至 1937，1∶25,000 | 仅核目录。先核百官至江边终点、马渚站和蜀山至余姚里程差。江对岸的曹娥站单独处理。 |
 
-尚无覆盖整个区间的战前万分一图证据。驿亭、蜀山、丈亭、叶家、庄桥仍需按邻图表找站场。未见[373 幅图包](https://www.ditu114.com/ditu/1060.html)的逐幅清单，不能断定含上表图幅。
+尚无覆盖整个区间的战前万分一图证据。驿亭、蜀山、丈亭、叶家、庄桥仍需按邻图表找站场。[标称 373 幅的图包](https://www.ditu114.com/ditu/1060.html)中，已查图头未发现百官、五夫、马渚或余姚同名图。相邻图幅的实际覆盖仍需据图界判断。
 
 ## 嘉兴至杭州
 
@@ -31,25 +44,27 @@
 
 ### 另有一套 136 幅万分一原图
 
-从普明寺图南缘到临平东，现有两段推定线共 55.573 公里。按现有走廊反查[分幅格网](../maps.py)，仅用于找图。六位数前三位为行，后三位为列。边界处要同时看邻幅。以下 T 号来自[浙江省一万分一地形图原图 136 幅](https://www.ditu114.com/ditu/1396.html)，中研院著录为 B-3082-0011-40 系列。尚未核读这批原图。
+从普明寺图南缘到临平东，现有两段推定线共 55.573 公里。按现有走廊反查[分幅格网](../maps.py)，仅用于找图。六位数前三位为行，后三位为列。边界处要同时看邻幅。以下 T 号来自[浙江省一万分一地形图原图 136 幅](https://www.ditu114.com/ditu/1396.html)，中研院著录为 B-3082-0011-40 系列。本批原图已经上网盘。在 T005、T004、T014、T013、T012、T011、T034、T033、T059 上均读到黑白相间的铁路符号，尚未配准。T006、T029、T035 只作邻图检查。
 
 | 位置 | 建议取图与缺口 |
 |---|---|
 | 普明寺以南、王店、硖石 | 查 022063、023063、023062、024062、025062、026062、027062、027061。王店约在 024062，硖石约在 027062。未找到这批原图中相应的连续覆盖。T066、T067 海宁城西、城东在 031058、031059，不能据图名当作硖石站。 |
-| 硖石以西至斜桥 | [T005 伊桥镇 028061](https://map.rchss.sinica.edu.tw/detail/213d8c50789c08394fc97c816de01bee/)、[T004 庆云镇 028060](https://map.rchss.sinica.edu.tw/detail/48af92bc283845c2291a47ab3de1204a/)。斜桥站估在 028059。T006 白石桥未标格号，待查邻接表。 |
+| 硖石以西至斜桥 | [T005 伊桥镇 028061](https://map.rchss.sinica.edu.tw/detail/213d8c50789c08394fc97c816de01bee/)、[T004 庆云镇 028060](https://map.rchss.sinica.edu.tw/detail/48af92bc283845c2291a47ab3de1204a/)。斜桥站估在 028059。T006 白石桥的西邻为伊桥镇，不在斜桥缺幅处。 |
 | 斜桥以西、周王庙、长安 | [T014 郭店镇北 029059](https://map.rchss.sinica.edu.tw/detail/da6e7af7c8232404dedd2ff8ada270e5/)、[T013 周王庙镇 029058](https://map.rchss.sinica.edu.tw/detail/700355dee65170f6ee8d9b95fbbec885/)、[T012 长安镇 029057](https://map.rchss.sinica.edu.tw/detail/6291bd3ac629332ba33662b9fdbe1f68/)、[T011 胜寺前 029056](https://map.rchss.sinica.edu.tw/detail/83910cd62596060112c68bb9827b0e76/)。 |
 | 长安至许村、临平 | [T034 杨家渡 030056](https://map.rchss.sinica.edu.tw/detail/03ea7f867ed8ae33f050585c0cdb0fcc/)、[T033 许村镇 030055](https://map.rchss.sinica.edu.tw/detail/df87c454a569bbbe8e743b3b220524e7/)，接 H20 076。长安接近四幅交角，加查[T035 万家渡 030057](https://map.rchss.sinica.edu.tw/detail/3d34ba6f872f964b1427ab81523fdfd2/)。 |
-| 临平南至星桥 | H20 076 和 080 之间暂接 462 米。查东南邻幅[T059 张家埭 031054](https://map.rchss.sinica.edu.tw/detail/7b425240b45042cbd2b4e25224839516/)，同时检查西北邻幅 T029 小林镇 030053。 |
+| 临平南至星桥 | H20 076 和 080 之间暂接 462 米。东南邻幅[T059 张家埭 031054](https://map.rchss.sinica.edu.tw/detail/7b425240b45042cbd2b4e25224839516/)西北角可见铁路从北图边穿至西图边，优先检查与 076、080 的接缝。 |
 
 [乍浦要塞区 223 幅](https://www.ditu114.com/ditu/1345.html)接图表西缘未显示王店、硖石沿线完整覆盖，暂缓购买。可先用[中研院浙江五万分一图](https://gis.sinica.edu.tw/showwmts/index.php?l=China_50K_Zhejiang&s=ccts)检查走向。已在[王店](https://gis.sinica.edu.tw/ccts/file-exists.php?img=China_50K_Zhejiang-png-14-13682-6723)及[硖石](https://gis.sinica.edu.tw/ccts/file-exists.php?img=China_50K_Zhejiang-png-14-13681-6728)附近读到铁路。原图块位置明显偏移，须按当地河渠另配准，不能套用甬曹段的偏移量。在线拼图未标明每幅年代。
 
 ## 杭州城站、闸口与大桥接线
 
+1929、1932 年两份城站局部已存于 D 盘 `Map/沪杭甬铁路/中研院杭州历史地图`。每份为 50 块拼接的 1280 × 2560 PNG，带 PGW、PRJ 和图块来源清单。沿用中研院图层的 EPSG:3857 坐标，尚未用本地控制点校正。图块矩形覆盖推定段，图廓外及原图留白处没有图面证据。
+
 | 用途 | 已查结果 |
 |---|---|
-| 城站前后约 4.116 公里 | [中研院杭州历史图](https://gis.sinica.edu.tw/hangzhou/)的[1929 年测量原图](https://gis.sinica.edu.tw/showwmts/index.php?s=hangzhou&l=hangzhou_10K_1929)和[1932 年近傍图](https://gis.sinica.edu.tw/showwmts/index.php?s=hangzhou&l=Hangzhou_10K_1932)均可见城站铁路，先用这两版。查图用第 16 级，列 54644 至 54646，行 26984 至 26987。另有[1935 年单色版第 19 幅杭州城南部](https://www.ditu114.com/ditu/1008.html)，预览图角可读 036051，正好在 035051 与 037051 之间。与[1933 年同题图](https://map.rchss.sinica.edu.tw/detail/4d215f7b4e8f8b84289106905a1c58f3/)分开登记。 |
+| 城站前后约 4.116 公里 | [中研院杭州历史图](https://gis.sinica.edu.tw/hangzhou/)的[1929 年测量原图](https://gis.sinica.edu.tw/showwmts/index.php?s=hangzhou&l=hangzhou_10K_1929)和[1932 年近傍图](https://gis.sinica.edu.tw/showwmts/index.php?s=hangzhou&l=Hangzhou_10K_1932)均可见城站铁路，先用这两版。取第 16 级，列 54643 至 54647，行 26983 至 26992。另有[1935 年单色版第 19 幅杭州城南部](https://www.ditu114.com/ditu/1008.html)，预览图角可读 036051，正好在 035051 与 037051 之间。与[1933 年同题图](https://map.rchss.sinica.edu.tw/detail/4d215f7b4e8f8b84289106905a1c58f3/)分开登记。 |
 | 南星桥至闸口 | [江干](https://map.rchss.sinica.edu.tw/detail/036a33222573ed0a1f1caa4c26830a14/)与[闸口](https://map.rchss.sinica.edu.tw/detail/ec9882427cd2540d6ec469627257720d/)测于 1929、1928 年。另核了网盘 132 [徐村](https://map.rchss.sinica.edu.tw/detail/90318ea45c373e1b7d46ae351ea499ba/)，大部为江面。三者均早于通桥，可核旧线与地形。 |
 | 北岸接线及桥头 | [1934 年计划图](qiantang/README.md)有两套方案。检查了 1938 年西湖地图、1947 年市郊图与全市图，未能从中连续辨出分岔至上桥的铁路。1947 年万分一市郊图在目标处缺图，四万分一全市图不能凭桥头道路定轨。优先按山脊、鞍部和桥轴检查，1964 年航照和 1968 年卫星图只核后期形态。 |
-| 南岸江边、静江 | [1938 年缩稿图集](https://www.ditu114.com/ditu/1522.html)先查第 20 项[萧山拼图式](https://map.rchss.sinica.edu.tw/detail/bf4d83d89ea47d24e7209479cf87a148/)，再看第 38 项[江边](https://map.rchss.sinica.edu.tw/detail/eed9cfae7544fbc676179700a14b9dea/)、第 39 项[北興西](https://map.rchss.sinica.edu.tw/detail/661c1de9ee71818412dbbd546a1cc8f9/)、第 65 项[浦沿镇](https://map.rchss.sinica.edu.tw/detail/5bcc6162e2b3c863331319c6505421f1/)。仅核目录。须确认图界、实测日期，并区分江边老线和转往静江的接线。 |
+| 南岸江边、静江 | [1938 年缩稿图集](https://www.ditu114.com/ditu/1522.html)先查第 20 项[萧山拼图式](https://map.rchss.sinica.edu.tw/detail/bf4d83d89ea47d24e7209479cf87a148/)，再看第 38 项[江边](https://map.rchss.sinica.edu.tw/detail/eed9cfae7544fbc676179700a14b9dea/)、第 39 项[北興西](https://map.rchss.sinica.edu.tw/detail/661c1de9ee71818412dbbd546a1cc8f9/)、第 65 项[浦沿镇](https://map.rchss.sinica.edu.tw/detail/5bcc6162e2b3c863331319c6505421f1/)。已核读四张原图。38 号右下部江边镇旁可见站场和向东南引出的多股铁路。65 号画面很淡，尚未辨认出上桥接线。图集标年不代表单幅实测时间。 |
 
 [浙江省档案馆](https://www.zjda.gov.cn/art/2016/11/10/art_1402546_13099638.html)介绍的 53 张工程图中有地形图及施工图，公开介绍未列出可核实的铁路接线竣工平面图。[杭州档案工作者的调查](https://hznews.hangzhou.com.cn/wghz/content/2023-07/25/content_8585563.htm)还说明工务段早期技术图纸的开放限制。现阶段无法凭上述材料确认 1937 年北岸道岔位置。

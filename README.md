@@ -1,6 +1,6 @@
 # ClosedRailwayMap · 旧铁路地图
 
-[废弃铁路地图调研、数据抽查与建站建议](resources/abandoned-railway-maps.md)
+[项目交接手册](HANDOVER.md) · [旧铁路地图复原手册](resources/historical-map-methods.md) · [废弃铁路地图调研、数据抽查与建站建议](resources/abandoned-railway-maps.md)
 
 [交互地图（需访问权限）](https://sujia-atlas.redlarch2049.chatgpt.site)默认在现代底图上显示[全部线路](railways.json)。从目录选线路，或点击地图上的线条和车站，打开该线的详情。点击「全部线路」恢复先前的总览视野。右上角可切换街道与卫星影像。
 

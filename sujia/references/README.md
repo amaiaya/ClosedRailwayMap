@@ -1,12 +1,12 @@
 # 史料、出处和取舍
 
-[来源总表](index.csv)，含用于排除的资料和未能取得图幅的检索线索。id 对应研究记录和 KML 内的引用。url 是查阅或下载入口，included_original 是相对项目根目录的随附原件路径（12 项）。H1–H3 另有 3 份相关页摘出件。source_sha256 在取得可散列的源文件时记录，空白表示没有可供核验的原始字节。链接会更新，网页哈希可能随请求变化。
+[来源总表](index.csv)，含用于排除的资料和未能取得图幅的检索线索。id 对应研究记录和 KML 内的引用。url 是查阅或下载入口，included_original 记录原件的相对路径。大文件保存在网盘，目录结构与项目一致。H1–H3 另有 3 份相关页摘出件。source_sha256 在取得可散列的源文件时记录，空白表示没有可供核验的原始字节。链接会更新，网页哈希可能随请求变化。
 
 ## 先读这几份
 
 | 来源 | 定位 | 本项目怎样使用 |
 |---|---|---|
-| H1 [《鐵路雜誌》相关页](1936-rail-46-50.pdf) · [全刊](1936-rail.pdf) | PDF 46–50 页，〈蘇嘉鐵路的面面觀〉，重点为 PDF 47 页、印刷页 40 | 通车时的线路选择和变更，葑门改相门、平望改用单曲线。票价表有计费口径，不从取整票价反推站中心。 |
+| H1 [《鐵路雜誌》相关页](1936-rail-46-50.pdf) · [全刊](http://127.0.0.1:8000/source/sujia/references/1936-rail.pdf) | PDF 46–50 页，〈蘇嘉鐵路的面面觀〉，重点为 PDF 47 页、印刷页 40 | 通车时的线路选择和变更，葑门改相门、平望改用单曲线。票价表有计费口径，不从取整票价反推站中心。 |
 | R02、R03 | 娄葑地方志第七编第一章、苏州市地方志文章 | 东环路与旧路基关系、松陵工农路附近站址。 |
 | R05 | 吴江政协文史资料，按 PDF 页序检索 96–97、231–232、291–292、297、355 | 陈志强〈参与建设吴江大运河文化带点滴〉（231–232）可查云龙大桥两侧、平望及北斗桥。周德华〈中和桥蒙羞易名记〉（297，印刷页 277）是选择盛泽站南案的关键。 |
 | R04、R05、R19、R29 | 江陵街道的桥墩、五方港及九里石塘 | 对读[《益郎浜》桥号与影像](../imagery/README.md#彻浦港与白龙桥港)，编号来自 H21，文保记载用于确认遗存。 |
@@ -19,10 +19,10 @@ R04、R13、R17–R20 的补充与冲突见总表。检索摘录的证据权重�
 
 ## 容易看错的图
 
-- H2 [《長途》61–63 页](1936-changtu-61-63.pdf) · [全刊](1936-changtu.pdf)。第 62 页涉及公路公司，76 公里及 83 座桥不能移用作铁路技术数据。
-- H3 [《警務月刊》42 页](../maps/1947-p42.pdf) · [全刊](../maps/1947.pdf)。扫描图题为《蘇嘉旅行指南》，图示汽车交通。即使检索命中“苏嘉”，也不能据图描铁路。
-- H4–H6 [NH 51-1](../maps/NH51-1.jpg)、[图背](../maps/NH51-1-back.jpg)、[NH 51-5](../maps/NH51-5.jpg) 为 AMS 地形图。只供城镇、水系与地形背景参考。未把图上的公路红线当作被拆的铁路。
-- F3 [1937 年宣传图](../maps/1937.png) 图面方向与常用北上地图不同，北在下方。只用于看相对关系，未直接转成坐标。
+- H2 [《長途》61–63 页](1936-changtu-61-63.pdf) · [全刊](http://127.0.0.1:8000/source/sujia/references/1936-changtu.pdf)。第 62 页涉及公路公司，76 公里及 83 座桥不能移用作铁路技术数据。
+- H3 [《警務月刊》42 页](../maps/1947-p42.pdf) · [全刊](http://127.0.0.1:8000/source/sujia/maps/1947.pdf)。扫描图题为《蘇嘉旅行指南》，图示汽车交通。即使检索命中“苏嘉”，也不能据图描铁路。
+- H4–H6 [NH 51-1](http://127.0.0.1:8000/source/sujia/maps/NH51-1.jpg)、[图背](http://127.0.0.1:8000/source/sujia/maps/NH51-1-back.jpg)、[NH 51-5](http://127.0.0.1:8000/source/sujia/maps/NH51-5.jpg) 为 AMS 地形图。只供城镇、水系与地形背景参考。未把图上的公路红线当作被拆的铁路。
+- F3 [1937 年宣传图](http://127.0.0.1:8000/source/sujia/maps/1937.png) 图面方向与常用北上地图不同，北在下方。只用于看相对关系，未直接转成坐标。
 - T1–T3 记录 CHMap、美国国会图书馆及 USGS 的查找方向。这些来源未取得足以控制线位的战前测图或解密卫星影像。
 
 ## 许可与复用
@@ -35,7 +35,7 @@ H1–H3 来自 Wikimedia Commons 的民国期刊扫描，H4–H6 来自得州大
 
 ## OSM 全线图与交互地图
 
-[内置底图](../maps/osm_base.png)根据 O1 两省 PBF 裁剪、简化并自行配色，保留现代水系、绿地、建成区、道路和铁路。[制图脚本](../scripts/osm_background.py)与[交接文档](../HANDOVER.md)记录数据范围及复现方法。底图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。交互版默认调用 OpenStreetMap 标准瓦片，未随库打包在线瓦片。
+[内置底图](http://127.0.0.1:8000/source/sujia/maps/osm_base.png)根据 O1 两省 PBF 裁剪、简化并自行配色，保留现代水系、绿地、建成区、道路和铁路。[制图脚本](../scripts/osm_background.py)与[交接文档](../HANDOVER.md)记录数据范围及复现方法。底图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。交互版默认调用 OpenStreetMap 标准瓦片，未随库打包在线瓦片。
 
 交互地图使用 [Leaflet 1.9.4](https://leafletjs.com/) 和 [BSD 2-Clause 许可证](../scripts/leaflet/LICENSE)。脚本目录包含来自 unpkg 的 [JavaScript](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)、[CSS](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css) 和[许可原文](https://unpkg.com/leaflet@1.9.4/LICENSE)。构建时复制许可、样式和脚本。
 

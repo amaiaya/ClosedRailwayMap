@@ -341,8 +341,8 @@
     <Folder>
       <name>八站 · 站址均为估计</name>
       <Placemark>
-        <name>吴县（苏州） · 0.000 km</name>
-        <description>站位 C｜模型 0.000 km｜累计差 +0 m
+        <name>吴县</name>
+        <description>站位 C｜文献 0.000 km｜模型 0.000 km｜累计差 +0 m
 旧沪宁苏州站场范围取今京沪线中部。旧站房与轨道中心有偏移。
 依据 R01 R02 O1</description>
         <Point>
@@ -350,8 +350,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>相门 · 5.022 km</name>
-        <description>站位 C｜模型 4.999 km｜累计差 -23 m
+        <name>相门</name>
+        <description>站位 C｜文献 5.022 km｜模型 4.999 km｜累计差 -23 m
 东环路与原相门方向道路交会以北。用站距约束南北位置。与地铁相门站有别。
 依据 R01 R02 O1</description>
         <Point>
@@ -359,8 +359,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>吴江 · 21.529 km</name>
-        <description>站位 C｜模型 21.837 km｜累计差 +308 m
+        <name>吴江</name>
+        <description>站位 C｜文献 21.529 km｜模型 21.837 km｜累计差 +308 m
 位于吴江县城图以北。按西原圩与工农路供电设施附近的记载估计。
 依据 R01 R03 V1</description>
         <Point>
@@ -368,8 +368,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>八坼 · 32.798 km</name>
-        <description>站位 B｜模型 32.935 km｜累计差 +137 m
+        <name>八坼</name>
+        <description>站位 B｜文献 32.798 km｜模型 32.935 km｜累计差 +137 m
 八坼镇图运河西侧可见八坼站注记及股道，以站场中轴估读。
 依据 H21 R01 V1</description>
         <Point>
@@ -377,8 +377,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>平望 · 44.159 km</name>
-        <description>站位 B｜模型 44.263 km｜累计差 +104 m
+        <name>平望</name>
+        <description>站位 B｜文献 44.159 km｜模型 44.263 km｜累计差 +104 m
 平望镇图西侧加绘区可见斜向站场及平望站注记，取股道中轴估读。
 依据 H21 R05 R06 R07</description>
         <Point>
@@ -386,8 +386,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>盛泽 · 53.261 km</name>
-        <description>站位 B｜模型 53.362 km｜累计差 +101 m
+        <name>盛泽</name>
+        <description>站位 B｜文献 53.261 km｜模型 53.362 km｜累计差 +101 m
 谢天港图「盛澤站」注记旁站场双线中轴，站房位置和里程原点未定。
 依据 H21 H20 R05 R08</description>
         <Point>
@@ -395,8 +395,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>王江泾 · 59.621 km</name>
-        <description>站位 B｜模型 59.803 km｜累计差 +182 m
+        <name>王江泾</name>
+        <description>站位 B｜文献 59.621 km｜模型 59.803 km｜累计差 +182 m
 按联界图王江泾镇东侧站名和站场双线估读，与北虹路附近旧站区记载对照。
 依据 H21 R09 R10 R11</description>
         <Point>
@@ -404,8 +404,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>嘉兴 · 74.440 km</name>
-        <description>站位 C｜模型 74.231 km｜累计差 -209 m
+        <name>嘉兴</name>
+        <description>站位 C｜文献 74.440 km｜模型 74.231 km｜累计差 -209 m
 按联界图股道中轴估读，清绘图车站注记辅助定位。
 依据 R01 R12 H21 H20</description>
         <Point>

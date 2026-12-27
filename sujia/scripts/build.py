@@ -26,8 +26,9 @@ for r in st:
              delta_m=round((k[i]-h)*1000),leg_delta_m=round(((k[i]-prev)-(h-hist))*1000))
     prev,hist=k[i],h
 write('stations/stations.csv',st)
-colors={'A':'#048761','B':'#1274b6','C':'#de8318','D':'#ba435b'}
-names={'A':'实证','B':'较有依据','C':'走廊推定','D':'待核'}
+grades=json.loads((ROOT.parent/'resources/grades.json').read_text('utf8'))
+colors={k:v['color'] for k,v in grades.items()}
+names={k:v['label'] for k,v in grades.items()}
 def add(e,key,t=None,**kw):
     a=ET.SubElement(e,key,**kw)
     if t is not None:a.text=str(t)
@@ -87,8 +88,8 @@ for title,rows in [('八站 · 站址均为估计',st),('参照地物',sites)]:
     f=folder(d,title)
     for r in rows:
         if 'id' in r:
-            name=r['name']+' · '+r['km']+' km'
-            desc=f"站位 {r['grade']}｜模型 {r['model_km']} km｜累计差 {int(r['delta_m']):+d} m\n"+r['description']
+            name=r['name']
+            desc=f"站位 {r['grade']}｜文献 {r['km']} km｜模型 {r['model_km']} km｜累计差 {int(r['delta_m']):+d} m\n"+r['description']
         else:name=r['label'];desc=r['note']
         tagpoint(f,r,name,desc+'\n依据 '+r['source'])
         features.append(dict(type='Feature',properties=dict(r,title=name),geometry=dict(type='Point',coordinates=[float(r['lon']),float(r['lat'])])))

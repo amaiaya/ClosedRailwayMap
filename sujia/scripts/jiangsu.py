@@ -1,5 +1,6 @@
 """H16 Pingwang sheet. Align to H7 using the six water features of the atlas."""
 import csv, hashlib, math, os
+from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
@@ -24,23 +25,24 @@ def fetch(url):
             sleep(2**attempt)
 
 def load_sheet():
-    cache=Path(os.environ.get('SUJIA_H16_CACHE',ROOT.parent/'dist-cache'/'jiangsu'))
-    cache.mkdir(parents=True,exist_ok=True)
+    cache_dir=os.environ.get('SUJIA_H16_CACHE')
+    cache=Path(cache_dir) if cache_dir else None
+    if cache:
+        cache.mkdir(parents=True,exist_ok=True)
     left,top,right,bottom=frame
     sheet=Image.new('RGB',(right-left,bottom-top))
     tiles=set()
     for line in (atlas/'full-tiles.txt').read_text().splitlines():
         name,code,size,digest,url=line.split()
         x,y=map(int,name[:-4].split('_')[-2:])
-        f=cache/name
-        if not f.exists():
-            raw=fetch(url)
-            if hashlib.sha256(raw).hexdigest()!=digest:
-                raise ValueError('CCTS tile changed: '+name)
+        f=cache/name if cache else None
+        cached=f is not None and f.is_file()
+        raw=f.read_bytes() if cached else fetch(url)
+        if hashlib.sha256(raw).hexdigest()!=digest:
+            raise ValueError('Bad tile: '+str(f) if cached else 'CCTS tile changed: '+name)
+        if f and not cached:
             f.write_bytes(raw)
-        if hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
-            raise ValueError('Bad tile: '+str(f))
-        with Image.open(f) as tile:
+        with Image.open(BytesIO(raw)) as tile:
             assert tile.size==(256,256)
             sheet.paste(tile.convert('RGB'),(256*x-left,256*y-top))
         tiles.add((x,y))

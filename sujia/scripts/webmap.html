@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClosedRailwayMap</title>
+<!-- asset versions -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23075fa9' d='M6 5 12 2h12l6 3v19l-4 3 5 7h-4l-2-3H11l-2 3H5l5-7-4-3Z'/%3E%3Cpath fill='white' d='M10 9h7v7h-7zM19 9h7v7h-7zM10 20h4v2h-4zM22 20h4v2h-4z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="leaflet.css">
 <link rel="stylesheet" href="webmap.css">
@@ -17,7 +18,7 @@
   <path stroke="currentColor" stroke-width="2.6" d="m12 26-6 8m18-8 6 8M9 31h18"/>
  </svg>ClosedRailwayMap</h1>
  <div id="baseRow" role="group" aria-label="现代底图">
-  <button id="streets" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>OSM </span>街道</button>
+  <button id="streets" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>OSM</span>街道</button>
   <button id="satellite" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 3h20v18H2zM2 18l5-5 3 3 6-7 6 7"/><circle cx="8" cy="8" r="2"/></svg>卫星<span>影像</span></button>
  </div>
 </header>
@@ -30,10 +31,12 @@
   </div>
   <div id="contents">
    <nav id="directory" aria-label="选择铁路线路"></nav>
+   <div class="legend" id="networkLegend"></div>
    <div id="detail" hidden>
-    <div class="row"><h2 id="routeName" tabindex="-1"></h2><a id="save" hidden>下载 KML</a></div>
+    <div class="row"><h2 id="routeName" tabindex="-1"></h2><a id="save" hidden>下载KML</a></div>
     <p id="endpoints"></p><p id="stats" class="sub"></p>
     <div id="tools"></div>
+    <details id="downloads" hidden><summary>下载数据</summary><div class="tabs" id="formats"></div></details>
    </div>
   </div>
  </aside>
@@ -43,41 +46,45 @@
   <div id="warning" role="status" hidden></div>
  </div>
 </main>
-<template id="sujia">
+<template id="atlas">
 <section>
 <div class="row shortcuts"><select id="stations" aria-label="按车站或参照地物定位"></select><button id="all">全线</button></div>
+<details id="mileage" hidden>
+ <summary>车站里程</summary>
+</details>
 <details id="evidence">
  <summary>分段证据</summary>
  <select id="segments" aria-label="选择区间查看证据"></select>
  <p id="segmentInfo" class="sub" aria-live="polite">选择区间或点击地图上的线路查看依据。</p>
 </details>
-<div class="legend" id="legend"><span style="--c:#1274b6">较有依据</span><span style="--c:#de8318">走廊推定</span><span style="--c:#ba435b">待核</span></div>
+<div id="legend" class="legend"></div>
 </section>
-<section>
-<h2>万分之一地形图</h2>
-<nav aria-label="主要地图">
-<button id="joint" data-map="joint">江浙联界 · 16</button><button id="ten" data-map="ten">浙江清绘 · 8</button><button id="modern" data-map="modern">现代</button>
-</nav>
+<section id="historyPanel">
+<div class="row mapHead"><h2>图层</h2><button id="modern" aria-pressed="false">仅现代底图</button></div>
 <p id="note" aria-live="polite"></p>
+<div id="layerPanel">
+ <div class="layerTools" role="group" aria-label="图层操作"><button id="restoreLayers" title="恢复本线默认分组、顺序和不透明度">还原默认</button>
+  <button id="makeGroup">编组</button><button id="splitGroup">解组</button>
+  <button id="layerUp" aria-label="上移" title="上移">↑</button><button id="layerDown" aria-label="下移" title="下移">↓</button>
+ </div>
+ <p id="groupHint" hidden>勾选要放在同一组的图层，再点「确定编组」。</p>
+ <div class="row range"><label for="allOpacity">全部图层</label><input type="range" id="allOpacity" value="100"><output for="allOpacity" id="allPercent"></output></div>
+ <div id="layers" role="group" aria-label="线路和参考图层"></div>
+</div>
 <div class="row" id="locator"><select id="sheetSelect" aria-label="按图幅定位"></select><button id="full">查看整图</button></div>
 <p id="outside" hidden>当前视野在图幅外，可选图定位或查看整图。</p>
-<div class="row range" id="opacityRow"><label for="opacity">旧图不透明度</label><input type="range" id="opacity" value="80"><output for="opacity" id="opacityVal"></output></div>
-<div class="row range" id="bottomRow" hidden><label for="bottom">下层不透明度</label><input type="range" id="bottom" value="100"><output for="bottom" id="bottomVal"></output></div>
-<button id="swap" hidden>交换上下层</button>
-<div class="row range"><label for="line">主线不透明度</label><input type="range" id="line" value="90"><output for="line" id="lineVal"></output></div>
 </section>
 <details id="review" hidden><summary>逐幅核对　<span id="reviewTitle"></span></summary>
 <p class="sub" id="reviewInfo"></p>
 <div id="reviewBody" hidden>
+<div id="directionStats">
 <table aria-label="相对卫星影像的方向误差，单位米">
 <thead><tr><th>方向</th><th>处数</th><th>旧图</th><th>OSM</th></tr></thead>
 <tbody id="reviewMetrics"></tbody></table>
 <p class="sub">表内为相对卫星影像的均方根误差（米）。只统计未参与局部拟合的水系检查点，不能代表轨道精度。</p>
-<select id="reviewPoint" aria-label="定位水系检查点"></select>
+</div>
+<select id="reviewPoint" aria-label="定位配准检查点"></select>
 </div></details>
-<details id="extras"><summary>其他历史地图　<span id="extraName"></span></summary>
-<div class="tabs"><button data-map="city">嘉兴县治 1936</button><button data-map="ams">美军图 1∶25 万</button><button data-map="h16">江苏 1∶5 万</button><button data-map="h7">浙江 1∶5 万</button><button data-map="mix">苏浙叠图</button></div>
-</details>
 <details id="controls"><summary>显示选项与配准偏差</summary>
 <div class="switches">
 <label><input type="checkbox" id="st" checked>站名</label>
@@ -87,15 +94,13 @@
 <label><input type="checkbox" id="online" checked>在线底图</label>
 </div>
 <p id="precision" class="sub"></p>
+<select id="control" aria-label="定位配准点" hidden></select>
 <div id="local" hidden>
- <div class="row"><button id="qiaobei">定位桥北荡</button>
- <label><input id="water" type="checkbox">OSM 水岸线</label></div>
+ <div class="row"><button id="qiaobei">定位水岸线</button>
+ <label><input id="water" type="checkbox">水岸线</label><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
  <p class="sub" id="shore"></p>
 </div>
-<p class="sub">原生缩放上限为街道 19 级、卫星 18 级、万分之一图 17 级。紫色圆点为参照地物，点击可看坐标与依据。</p>
-</details>
-<details><summary>两套万分之一图有什么区别？</summary>
-<p class="sub">联界图从吴江县城到嘉兴。清绘图的 8 幅都有同格联界图，图面与年代有差异。例如王江泾镇，联界图列 1936 年 10 月，清绘图列 1937 年 6 月，联界图的铁路和站场更清楚。两套图可能共用测绘资料。</p>
+<p class="sub">紫色圆点为参照地物，点击可看坐标与依据。</p>
 </details>
 </template>
 <script src="leaflet.js"></script>

@@ -1,6 +1,6 @@
 # 苏嘉铁路复原工作交接
 
-在本地 ClosedRailwayMap 的 sujia 目录操作。先检查工作区和 [SHA256SUMS](SHA256SUMS)。扫描件、历史地图及 OSM 数据均有各自的来源和使用条件，见[来源说明](references/README.md)。网页保持私有。生成站点位于仓库根目录 dist，缓存位于 dist-cache，两者均不纳入 Git。
+在本地 ClosedRailwayMap 的 sujia 目录操作。先检查工作区和 [SHA256SUMS](SHA256SUMS)。扫描件、历史地图及 OSM 数据均有各自的来源和使用条件，见[来源说明](references/README.md)。网页保持私有。本地服务直接读取页面模板，图层默认缓存于仓库外的 ~/.cache/ClosedRailwayMap/local。
 
 ## 线路和证据
 
@@ -24,7 +24,7 @@ python scripts/audit.py
 python scripts/osm_map.py
 ```
 
-[图幅索引](research/tenk/scans/README.md)和[联界图表](research/joint/README.md)记录来源、文件指纹和配准精度。仓库中的 24 张 WebP 均为原尺寸整张扫描件。网页按矩形内图框生成 z10–17 分块。平望镇和五景村整条向西扩展，吴江县城保留纸面残损。共用格网不代表两套独立测量。图层透明度、检查点和站名可分别调整。
+[图幅索引](research/tenk/scans/README.md)和[联界图表](research/joint/README.md)记录来源、文件指纹和配准精度。网盘中的 24 张 WebP 均为原尺寸整张扫描件。网页按矩形内图框生成 z10–17 分块。平望镇和五景村整条向西扩展，吴江县城保留纸面残损。共用格网不代表两套独立测量。图层透明度、检查点和站名可分别调整。
 
 [逐幅卫星复核](research/review/README.md)的原始读数和地物分组分别在 measurements.csv 和 scripts/adjust.py。改变配准时先运行 `python scripts/joint.py --write`，再按上述顺序刷新残差、线路和网页。更改分组后须复核校正区域内未用于拟合的地物。
 
@@ -32,11 +32,11 @@ python scripts/osm_map.py
 
 ## 线路总览与详情
 
-首页按[线路目录](../railways.json)的顺序显示全部线路，自动适配其共同范围。点击条目、轨迹或站点进入详情，点击「全部线路」回到原视野。地址末尾的 `#route-sujia` 直达苏嘉铁路，原有图幅和参照地物链接也会选中苏嘉铁路。
+首页按[线路目录](../railways.json)的顺序显示全部线路，自动适配其共同范围。点击条目、轨迹或站点进入详情，点击「全部线路」返回总览，切换时保持当前视野。刷新和分享链接按网址中的 `lat`、`lon`、`z` 恢复中心与缩放级别。地址末尾的 `#route-sujia` 直达苏嘉铁路，原有图幅和参照地物链接也会选中苏嘉铁路。
 
-新增线路时，向目录追加一项，填写唯一的 `id`（小写字母、数字、下划线）、`name` 和 `color`，可选填通车年 `opened`、起讫点文字 `endpoints` 和公里数 `km`。在仓库根目录下的 `<id>/output/<id>.geojson` 放入 WGS84 FeatureCollection。用 LineString 或 MultiLineString 表示线路，按顺序列出具有 `properties.id` 和 `properties.name` 的站点 Point。未填公里数时优先使用末段 `end_km`，再回退到球面距离估计。同目录有同名 KML 时显示下载入口。
+新增线路时，向目录追加一项，填写唯一的 `id`（小写字母、数字、下划线）和 `name`，可选填通车年 `opened`、起讫点文字 `endpoints` 和公里数 `km`。在仓库根目录下的 `<id>/output/<id>.geojson` 放入 WGS84 FeatureCollection。用 LineString 或 MultiLineString 表示线路，按顺序列出具有 `properties.id` 和 `properties.name` 的站点 Point。参照地物用 `properties.key` 和 `properties.label`，不设站点 id。目录和详情均优先显示末段累计 `end_km`，缺失时使用 `km` 或逐段计算图上距离。跨越断点时不加两岸距离。用 `primaryMaps` 配置常用旧图，其他图层收在「其他历史地图」中。同目录有同名 KML 时显示下载入口。另有 `<id>_detail.kml` 时，顶部下载分段版，面板底部保留连续主线。
 
-[总览程序](scripts/network.js)负责目录、底图与视野。[苏嘉线程序](scripts/sujia.js)及专用模板仅在选择带有 `"atlas": "sujia"` 的苏嘉线后启用。其他线路可先使用通用车站定位和下载功能。已有完整 dist 时，运行 `python scripts/webmap.py --ui-only` 可更新界面、目录与普通线路数据。修改苏嘉线的地图数据或图层时需要完整构建。
+[总览程序](scripts/network.js)负责目录、底图与视野。线路按区间的 `grade` 使用[统一配色](../resources/grades.json)。苏嘉和沪杭甬共用[详情模板](scripts/webmap.html)及[图层和控件逻辑](scripts/sujia.js)。[沪杭甬适配程序](../huhangyong/atlas.js)提供额外图幅、水系观测、旧址和直达链接。切换线路时卸载旧图、站点和监听器。其他线路可先使用通用车站定位和下载功能。已有缓存时重启服务会刷新界面和线路目录。改过苏嘉模型或图层时加 `--rebuild` 重建。
 
 ## 本地预览
 
@@ -45,11 +45,10 @@ python scripts/osm_map.py
 本地核对可直达[40号桥](http://127.0.0.1:8000/#satellite-pier40)、[42号桥](http://127.0.0.1:8000/#satellite-pier42)、[65号桥](http://127.0.0.1:8000/#satellite-beidou)、[75号桥](http://127.0.0.1:8000/#satellite-rail75)、[76号桥](http://127.0.0.1:8000/#satellite-pier76)、[王江泾疑似路基](http://127.0.0.1:8000/#joint-wjbank-satellite)、[长虹村碉堡群](http://127.0.0.1:8000/#satellite-changhong)、[93号桥](http://127.0.0.1:8000/#satellite-pier93)、[97号桥](http://127.0.0.1:8000/#satellite-pier97)、[99号桥](http://127.0.0.1:8000/#satellite-pier99)。切换到江浙联界图比较线位。
 
 ```bash
-python scripts/webmap.py --out ../dist
-python -m http.server 8000 --bind 127.0.0.1 --directory ../dist
+python3 ../serve.py
 ```
 
-首次构建 H16 需可访问中央研究院 CCTS。分块缓存由 SUJIA_H16_CACHE 指定，默认在 ../dist-cache/jiangsu。也可将 SUJIA_LAYERS 指向含已校验 h16.webp 的目录。部署时用空目录构建，避免混入无关文件。在线 OSM 按视口请求，最大缩放 19 级，不批量缓存。离线可在「显示选项与配准偏差」关闭在线底图。
+首次切图和重建须先[配置制图原件](../HANDOVER.md#制图原件)。首次构建 H16 需可访问中央研究院 CCTS。默认在内存中逐块校验和拼图，不在本地保存中间图块。若需复用已归档的图块，可用 SUJIA_H16_CACHE 显式指定目录。也可将 SUJIA_LAYERS 指向含已校验 h16.webp 的目录。私有站点的压缩导出见[项目交接手册](../HANDOVER.md#构建和验收)。在线 OSM 按视口请求，最大缩放 19 级，不批量缓存。离线可在「显示选项与配准偏差」关闭在线底图。
 
 验证[平望站](http://127.0.0.1:8000/#joint-142)、[吴江县城](http://127.0.0.1:8000/#joint-137)及[清绘图王江泾](http://127.0.0.1:8000/#tenk-037)。切换地图保持中心与缩放。检查地物偏差、站点弹窗和 KML 下载。变更后刷新校验清单并核对 Git 差异。桥北荡局部检查见[水系校正](research/tenk/hd/README.md#盛泽站北侧的水系校正)，网页数据依赖 hd.py 生成的地物及水岸残差表。
 

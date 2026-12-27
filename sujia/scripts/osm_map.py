@@ -2,6 +2,7 @@
 import json,os
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
+from source_files import source
 from geometry import ROOT,project
 W,H,LEFT,TOP=1350,2170,-21600,40200
 top=248
@@ -13,7 +14,7 @@ navy='#132f43';paper='#fffef9';gold='#f8ce82';ink='#163448'
 layers=json.loads((ROOT/'output/sujia.geojson').read_text('utf8'))['features']
 lines=[(p['properties'],[xy(*pt) for pt in p['geometry']['coordinates']]) for p in layers if p['geometry']['type']=='LineString']
 stations=[(p['properties'],xy(*p['geometry']['coordinates'])) for p in layers if p['properties'].get('id')]
-base=Image.open(ROOT/'maps/osm_base.png').convert('RGB')
+base=Image.open(source(ROOT/'maps/osm_base.png')).convert('RGB')
 assert base.size==(W,H) and len(stations)==8 and len(lines)==28
 im=Image.new('RGB',(W*Q,(H+top+86)*Q),paper)
 im.paste(base.resize((W*Q,H*Q),Image.Resampling.BICUBIC),(0,top*Q))
@@ -63,7 +64,7 @@ for (p,(x,y)),(sign,dx,dy) in zip(stations,[(-1,74,-10),(1,76,-48),(-1,75,0),(-1
     drawline([(x,y),(ex,ey)],paper,8)
     drawline([(x,y),(ex,ey)],navy,3.5)
     dot(x,y,20,paper);dot(x,y,16,navy);dot(x,y,8,paper)
-    name=p['name'].replace('（苏州）',' · 苏州')
+    name=p['name']
     width=40*len(name)+147 if len(name)<5 else 340
     a=ex if sign==1 else ex-width
     box(a,ey-36,a+width,ey+36,navy,10)

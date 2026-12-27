@@ -1,6 +1,6 @@
 """Build sparse Web Mercator tiles directly from the H20 and H21 scans."""
 import csv
-import hashlib
+from source_files import source
 import math
 from collections import defaultdict
 from PIL import Image, ImageDraw
@@ -33,7 +33,17 @@ def sheet_mesh(out,src,grid):
     screen = np.stack([u,v],axis=-1)
     basis = np.array([(out[1]-out[0])/width,(out[3]-out[0])/height])
     x,y = np.moveaxis((screen-out[0]) @ np.linalg.inv(basis),-1,0)
-    x,y = hd.unwarp(x,y,grid,joint.fields)
+    if grid is None:
+        # Bilinear sheet-to-map transform, inverted on the output mesh.
+        # Unlike a homography this keeps identical fractions along shared edges.
+        cross=(out[2]-out[1]-out[3]+out[0]) @ np.linalg.inv(basis)/(width*height)
+        x0,y0=x,y
+        for _ in range(12):
+            x,y=x0-cross[0]*x*y,y0-cross[1]*x*y
+        if np.max(np.abs(x0-x-cross[0]*x*y)+np.abs(y0-y-cross[1]*x*y)) > .001:
+            raise ValueError('图幅反算未收敛')
+    else:
+        x,y = hd.unwarp(x,y,grid,joint.fields)
     a,b,c,d,e,f,g,h = projective(corners,src)
     denom = 1+g*x+h*y
     points = np.stack([(a*x+b*y+c)/denom,(d*x+e*y+f)/denom],axis=-1)
@@ -49,7 +59,7 @@ def rectangle(key):
     west = -285 if key in ('142','143') else 0
     return np.array([[west,0],[width,0],[width,height],[west,height]])
 
-def render(dest, atlas, layer, directory_name):
+def render(dest, atlas, layer, directory_name, *, overview_quality=None):
     scans = (hd.folder.parent if atlas is hd else atlas.folder)/'scans'
     def pixels(coords):
         ll = [atlas.ll(p) for p in coords]
@@ -88,16 +98,16 @@ def render(dest, atlas, layer, directory_name):
 
     def save(z,x,y,tile):
         if tile.getbbox():
-            tile.save(file(z,x,y),quality=84 if atlas is joint else 88,method=3)
+            quality = 84 if atlas is joint else 88
+            overview = z < HIGH and overview_quality is not None
+            tile.save(file(z,x,y), quality=overview_quality if overview else quality,
+                      method=4 if overview else 3)
             coverage.append((z,x,y))
 
     incomplete={}
     for key,(r,src,out,boundary) in sheets.items():
         path=scans/r['file']
-        if hashlib.sha256(path.read_bytes()).hexdigest()!=r['sha256']:
-            raise ValueError(f'Remeasure changed scan: {path}')
-        # Checksum verified above. Several of the original sheets are 100 MP.
-        with Image.open(path) as scan:
+        with Image.open(source(path, r['sha256'])) as scan:
             assert scan.size==(int(r['width']),int(r['height']))
             for (x,y),keys in tiles.items():
                 if key not in keys:
@@ -110,6 +120,8 @@ def render(dest, atlas, layer, directory_name):
                 ImageDraw.Draw(mask).polygon(list(map(tuple,boundary-np.array([x,y])*SIZE)),fill=255)
                 if r['grid']=='015061' or r['grid'] in hd.adjust.groups:
                     transform,params=Image.Transform.MESH,sheet_mesh(quad,src,r['grid'])
+                elif np.linalg.norm(quad[0]+quad[2]-quad[1]-quad[3]) > .01:
+                    transform,params=Image.Transform.MESH,sheet_mesh(quad,src,None)
                 else:
                     transform,params=Image.Transform.PERSPECTIVE,projective(quad,src)
                 crop=scan.transform(tile.size,transform,params,Image.Resampling.BICUBIC)

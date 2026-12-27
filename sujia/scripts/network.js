@@ -1,12 +1,14 @@
-import {openSujia} from './sujia.js';
+import {openAtlas,asset} from './sujia.js';
+import {prepareHuhangyong,prepareSujia} from './huhangyong.js';
 
 const el=id=>document.getElementById(id);
 const main=document.querySelector('main');
-const map=L.map('map',{minZoom:2,maxZoom:19,zoomAnimation:false,zoomControl:false});
+const map=L.map('map',{minZoom:2,maxZoom:19,zoomAnimation:false,zoomControl:false,trackResize:false});
 L.control.zoom({position:'topright',zoomInTitle:'放大',zoomOutTitle:'缩小'}).addTo(map);
 L.control.scale({imperial:false}).addTo(map);
-map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-for(const [id,z] of Object.entries({lower:310,history:320,rail:390})){
+map.attributionControl.setPrefix(false);
+const routeOrder={context:370,rail:390};
+for(const [id,z] of Object.entries(routeOrder)){
  map.createPane(id).style.zIndex=z;
 }
 const warn=message=>{
@@ -44,8 +46,58 @@ function baseNote(){
 el('streets').onclick=()=>selectBase(osm);
 el('satellite').onclick=()=>selectBase(imagery);
 
-const routes=new Map(), overview=L.featureGroup();
-let current=null, dispose=null, previousView=null;
+const routes=new Map(), overview=L.featureGroup(), context=L.featureGroup().addTo(map);
+const atlases=new Map([['sujia',prepareSujia],['huhangyong',prepareHuhangyong]]);
+let grades;
+function legend(container,features){
+ const used=new Set(features.filter(f=>f.geometry.type.endsWith('LineString')).map(f=>f.properties?.grade));
+ for(const [grade,{label,color}] of Object.entries(grades)){
+  if(!used.has(grade))continue;
+  const item=document.createElement('span');
+  item.style.setProperty('--c',color);
+  item.textContent=grade+label;
+  container.append(item);
+ }
+ container.hidden=!container.childElementCount;
+}
+let current=null, dispose=null, overviewFolded=false;
+// Keep the existing hash for route/sheet bookmarks. The query describes the
+// actual view, including moves made after following a bookmark.
+function readView(){
+ const params=new URLSearchParams(location.search);
+ const values=['lat','lon','z'].map(key=>params.get(key));
+ if(values.some(v=>!v?.trim()))return null;
+ const [lat,lon,zoom]=values.map(Number);
+ if(!Number.isFinite(lat)||Math.abs(lat)>L.Projection.SphericalMercator.MAX_LATITUDE||
+    !Number.isFinite(lon)||Math.abs(lon)>180||
+    !Number.isInteger(zoom)||zoom<map.getMinZoom()||zoom>map.getMaxZoom())return null;
+ return {center:L.latLng(lat,lon),zoom};
+}
+let restoring=false;
+function saveView(){
+ if(restoring||map.getZoom()===undefined)return;
+ const url=new URL(location.href);
+ const center=map.getCenter().wrap();
+ url.searchParams.set('lat',center.lat.toFixed(6));
+ url.searchParams.set('lon',center.lng.toFixed(6));
+ url.searchParams.set('z',map.getZoom());
+ if(url.href!==location.href)history.replaceState(history.state,'',url);
+}
+map.on('moveend',saveView);
+function resizeMap(){
+ if(map.getZoom()===undefined)return;
+ const {clientWidth:w,clientHeight:h}=el('map');
+ if(map.getSize().equals(L.point(w,h)))return;
+ // Leaflet rounds the pan offset to whole pixels when the panel changes size.
+ // Retain the geographic center even at overview zooms.
+ const center=map.getCenter();
+ const wasRestoring=restoring;
+ restoring=true;
+ try{
+  map.invalidateSize({animate:false});
+  map.setView(center,map.getZoom(),{animate:false,reset:true});
+ }finally{restoring=wasRestoring}
+}
 const fit=bounds=>map.fitBounds(bounds,{padding:[42,32],maxZoom:17,animate:false});
 function fitNetwork(){
  const panel=el('panel').getBoundingClientRect();
@@ -60,15 +112,19 @@ function fold(value){
  el('collapse').setAttribute('aria-expanded',!value);
  el('collapse').title=label;
  el('collapse').setAttribute('aria-label',label);
- map.invalidateSize({animate:false});
+ resizeMap();
 }
 el('collapse').onclick=()=>fold(!main.classList.contains('fold'));
-el('fit').onclick=()=>current?fit(current.group.getBounds()):fitNetwork();
+el('fit').onclick=()=>{
+ if(!current)fitNetwork();
+ else if(el('all'))el('all').click();
+ else fit(current.group.getBounds());
+};
 map.on('zoomend',()=>{el('level').value='z'+map.getZoom()});
-new ResizeObserver(()=>map.invalidateSize({animate:false})).observe(el('map'));
+new ResizeObserver(resizeMap).observe(el('map'));
 
 function createRoute(info,data){
- const paths=[],stops=[];
+ const paths=[],stops=[],byGrade=new Map();
  let length=0,modelKm;
  for(const {geometry,properties} of data.features){
   if(geometry.type==='Point'&&properties?.id!=null&&properties.name){
@@ -79,23 +135,41 @@ function createRoute(info,data){
   const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
   for(const line of lines){
    const path=line.map(([x,y])=>L.latLng(y,x));
-   for(let i=1;i<path.length;i++)length+=path[i-1].distanceTo(path[i]);
+   if(!properties?.branch)for(let i=1;i<path.length;i++)length+=path[i-1].distanceTo(path[i]);
    paths.push(path);
+   const grade=properties?.grade;
+   if(!byGrade.has(grade))byGrade.set(grade,[]);
+   byGrade.get(grade).push(path);
   }
  }
  if(!paths.length)throw Error(info.id+' 缺少线路');
- const km=info.km??modelKm??(length/1000).toFixed(2);
+ const distance=Number(modelKm??info.km??length/1000).toFixed(3)+'km';
+ const measure='按已绘主线累计，断点之间及另列的支段不计距离';
+ const count=stops.length?stops.length+' 站':'';
  const ends=info.endpoints||(stops.length>1?stops[0].name+' — '+stops.at(-1).name:'');
  const group=L.featureGroup();
- const route={...info,data,km,ends,stops,group};
+ const route={...info,data,distance,measure,count,ends,stops,group};
+ const muted=L.featureGroup();
+ const style={pane:'context',color:'#747f89',opacity:.85,weight:3.5};
+ L.polyline(paths,{...style,weight:8,color:'white',opacity:.7,interactive:false}).addTo(muted);
+ L.polyline(paths,style).addTo(muted);
+ L.polyline(paths,{...style,weight:14,opacity:0}).bindTooltip(info.name,{sticky:true})
+  .on('click',()=>choose(route)).addTo(muted);
+ for(const {point,name} of stops){
+  L.circleMarker(point,{...style,radius:4,weight:2,fillColor:'#e4e7ea',fillOpacity:1})
+   .bindTooltip(info.name+' · '+name).on('click',()=>choose(route,point)).addTo(muted);
+ }
+ route.muted=muted;
  const add=layer=>layer.addTo(group);
  add(L.polyline(paths,{color:'white',weight:8,interactive:false}));
- add(L.polyline(paths,{color:info.color,weight:4.5,interactive:false,smoothFactor:.4}));
+ for(const [grade,lines] of byGrade){
+  add(L.polyline(lines,{color:grades[grade]?.color||'#526675',weight:4.5,interactive:false,smoothFactor:.4}));
+ }
  const hit=add(L.polyline(paths,{weight:20,opacity:0}));
- hit.bindTooltip(info.name,{sticky:true}).on('click',e=>choose(route,e.latlng));
+ hit.bindTooltip(info.name,{sticky:true}).on('click',()=>choose(route));
  const markers=stops.map(({point,name},i)=>{
   const end=i===0||i===stops.length-1;
-  const m=add(L.circleMarker(point,{color:info.color,weight:end?3:2.5,fillColor:'white',fillOpacity:1,radius:end?6:4.5}));
+  const m=add(L.circleMarker(point,{color:'#143b3a',weight:end?3:2.5,fillColor:'white',fillOpacity:1,radius:end?6:4.5}));
   m.on('click',()=>choose(route,point));
   return {m,name,end};
  });
@@ -111,10 +185,10 @@ function createRoute(info,data){
  };
  const entry=document.createElement('button');
  entry.innerHTML='<i class="symbol"></i><strong></strong><span></span><small></small>';
- entry.style.setProperty('--route',info.color);
  entry.querySelector('strong').textContent=info.name;
- entry.querySelector('span').textContent=km+' km';
- entry.querySelector('small').textContent=[ends,stops.length&&stops.length+' 站'].filter(Boolean).join(' · ');
+ entry.querySelector('span').textContent=distance;
+ entry.querySelector('span').title=measure;
+ entry.querySelector('small').textContent=[ends,count].filter(Boolean).join(' · ');
  entry.onclick=()=>choose(route);
  route.entry=entry;
  el('directory').append(entry);
@@ -122,7 +196,7 @@ function createRoute(info,data){
  overview.addLayer(group);
 }
 function refreshLabels(){
- if(current?.atlas==='sujia')return;
+ if(atlases.has(current?.atlas))return;
  // Labels keep the same relative positions when panning. Recheck only on zoom or route changes.
  const occupied=[];
  function reserve(point,name,direction){
@@ -153,65 +227,99 @@ function showBasic(route){
 }
 function choose(route,point){
  if(current===route)return;
- history.pushState(null,'','#route-'+route.id);
+ saveView();
+ const url=new URL(location.href);
+ url.hash=route?'route-'+route.id:'';
+ history.pushState(null,'',url);
  render(route,{point});
 }
 function render(route,options={}){
- if(!current&&route&&map.getZoom()!==undefined){
-  previousView={center:map.getCenter(),zoom:map.getZoom(),fold:main.classList.contains('fold')};
+ restoring=true;
+ try{
+  showRoute(route,{...options,view:readView()});
+ }finally{
+  restoring=false;
+  saveView();
  }
+}
+function showRoute(route,options){
+ if(!current&&route)overviewFolded=main.classList.contains('fold');
  const old=current;
  map.closePopup();
  dispose?.();
  dispose=null;
  overview.remove();
+ context.clearLayers();
  current=route;
  el('tools').replaceChildren();
  el('back').hidden=el('detail').hidden=!route;
  el('networkTitle').hidden=el('directory').hidden=!!route;
+ el('networkLegend').hidden=!!route||!el('networkLegend').childElementCount;
  main.classList.toggle('selected',!!route);
  el('contents').scrollTop=0;
- fold(!route&&!!previousView?.fold);
+ fold(!route&&overviewFolded);
  const title=route?'查看全线':'查看全部线路';
  el('fit').title=title;
  el('fit').setAttribute('aria-label',title);
  if(options.satellite)selectBase(imagery);
  else selectBase(base);
+ if(options.view)map.setView(options.view.center,options.view.zoom,{animate:false,reset:true});
  if(!route){
   overview.addTo(map);
-  if(previousView)map.setView(previousView.center,previousView.zoom,{animate:false});
-  else fitNetwork();
+  if(!options.view)fitNetwork();
   refreshLabels();
-  previousView=null;
   if(old&&!main.classList.contains('fold')){
    old.entry.focus({preventScroll:true});
    old.entry.scrollIntoView({block:'nearest'});
   }
   return;
  }
+ for(const other of routes.values())if(other!==route)context.addLayer(other.muted);
  el('routeName').textContent=route.name;
  el('endpoints').textContent=route.ends;
- el('stats').textContent=[route.opened&&route.opened+' 年通车',route.stops.length&&route.stops.length+' 站',route.km+' km','WGS84'].filter(Boolean).join(' · ');
- el('save').hidden=!route.kml;
- if(route.kml)el('save').href=el('save').download=route.kml;
- if(route.atlas==='sujia'){
-  el('tools').append(el('sujia').content.cloneNode(true));
-  dispose=openSujia({map,el,warn,fit,baseNote,setOnline:enabled=>selectBase(base,enabled),data:route.data,...options});
- }else dispose=showBasic(route);
- map.invalidateSize({animate:false});
- if(!options.link){
-  if(!options.point)fit(route.group.getBounds());
-  else if(!map.getBounds().pad(-.05).contains(options.point))map.panTo(options.point,{animate:false});
+ el('stats').title=route.measure;
+ el('stats').textContent=[route.opened&&route.opened+' 年通车',route.count,route.distance,'WGS84'].filter(Boolean).join(' · ');
+ const kml=route.detailKml||route.kml;
+ el('save').hidden=!kml;
+ if(kml){el('save').href=asset(kml);el('save').download=kml}
+ const formats=el('formats');
+ formats.replaceChildren();
+ el('downloads').open=false;
+ for(const [label,file] of [['沪杭段里程CSV',route.guide],['甬曹段里程CSV',route.yongcao],['GPX',route.gpx],['GeoJSON',route.geojson],['连续主线KML',route.detailKml&&route.kml]]){
+  if(!file)continue;
+  const a=document.createElement('a');
+  a.textContent=label;
+  a.href=asset(file);
+  a.download=file;
+  formats.append(a);
  }
+ el('downloads').hidden=!formats.childElementCount;
+ const prepare=atlases.get(route.atlas);
+ if(prepare){
+  el('tools').append(el('atlas').content.cloneNode(true));
+  legend(el('legend'),route.data.features);
+  const data=prepare({map,el,data:route.data,shared:routes.get('sujia')?.data,regional:routes.get('huhangyong')?.data});
+  const routeLayers={
+   rail:{title:route.name,z:routeOrder.rail,opacity:90,locate:()=>el('all').click()},
+   context:{title:'其他路线',z:routeOrder.context,opacity:100,locate:()=>{
+    const bounds=context.getBounds();
+    if(bounds.isValid())fit(bounds);
+   }}
+  };
+  dispose=openAtlas({map,el,warn,fit,routeLayers,baseNote,setOnline:enabled=>selectBase(base,enabled),data,grades,primaryMaps:route.primaryMaps,...options});
+ }else dispose=showBasic(route);
+ resizeMap();
+ if(!options.link&&!options.view&&!options.point)fit(route.group.getBounds());
  el('routeName').focus({preventScroll:true});
 }
-el('back').onclick=()=>{
- history.pushState(null,'',location.pathname+location.search);
- render(null);
-};
+el('back').onclick=()=>choose(null);
 function navigate(){
- const [link,key,background]=location.hash.slice(1).split('-');
+ const [link,key,background,baseLayer]=location.hash.slice(1).split('-');
  if(link==='route'&&routes.has(key))return render(routes.get(key));
+ if(link==='hhy'&&routes.has('huhangyong')){
+  return render(routes.get('huhangyong'),{link:key==='banks'?'east':key,key:background,bookmark:key,
+   background:baseLayer,satellite:baseLayer==='satellite'});
+ }
  // Old sheet, station and landmark bookmarks select the Sujia atlas directly.
  if(routes.has('sujia')&&['joint','ten','tenk','modern','satellite','h7','h16','city','ams','mix'].includes(link)){
   return render(routes.get('sujia'),{link,key,background,satellite:link==='satellite'||background==='satellite'});
@@ -219,12 +327,13 @@ function navigate(){
  render(null);
 }
 async function json(url){
- const response=await fetch(url);
+ const response=await fetch(asset(url));
  if(!response.ok)throw Error(url+' '+response.status);
  return response.json();
 }
 async function start(){
- const list=await json('routes.json');
+ const [list,palette]=await Promise.all([json('routes.json'),json('grades.json')]);
+ grades=palette;
  const files=await Promise.allSettled(list.map(r=>json(r.src)));
  const unavailable=[];
  files.forEach((result,i)=>{
@@ -234,9 +343,10 @@ async function start(){
   }catch(error){console.error(error);unavailable.push(list[i].name)}
  });
  if(!routes.size)throw Error('没有可显示的线路');
+ legend(el('networkLegend'),[...routes.values()].flatMap(r=>r.data.features));
  el('count').textContent=routes.size+' 条';
  navigate();
- window.addEventListener('hashchange',navigate);
+ window.addEventListener('popstate',navigate);
  if(unavailable.length)warn('未能加载 '+unavailable.join('、'));
 }
 start().catch(error=>{console.error(error);warn('地图数据加载失败，请刷新页面。')});

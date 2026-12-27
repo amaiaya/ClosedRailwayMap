@@ -1,3 +1,4 @@
 [
-  {"id": "sujia", "name": "苏嘉铁路", "color": "#0865b8", "opened": 1936, "atlas": "sujia"}
+  {"id": "sujia", "name": "苏嘉铁路", "opened": 1936, "atlas": "sujia", "primaryMaps": ["joint", "ten", "h16", "h7"]},
+  {"id": "huhangyong", "name": "沪杭甬铁路", "atlas": "huhangyong", "endpoints": "上海北、上海南 — 宁波", "primaryMaps": ["joint", "ten", "port", "east", "hangcao", "plan", "contours", "u2", "khf", "kha", "wb", "ningpo"]}
 ]

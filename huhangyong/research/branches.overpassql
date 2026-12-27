@@ -1,0 +1,1 @@
+[out:json][timeout:90];(way["railway"~"^(rail|disused|abandoned|razed|dismantled)$"](31.117,121.3,31.21,121.48);way["railway"~"^(rail|disused|abandoned|razed|dismantled)$"](30.14,120.13,30.39,120.34);way["railway"~"^(rail|disused|abandoned|razed|dismantled)$"](29.86,121.42,29.98,121.58);way["railway"~"^(disused|abandoned|razed|dismantled)$"](29.9,120.1,31.24,121.6););out geom;

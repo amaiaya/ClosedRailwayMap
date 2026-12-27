@@ -1,6 +1,6 @@
 # 影像与现代地图判读
 
-[1935 年嘉兴段土方施工](1935.png)及[首列车驶出嘉兴](1936.png)用于了解工程及站场环境。缺少能唯一匹配的固定地物，未反推机位。[王江泾遗址公园](2026-Wangjiangjing.jpg)为 Siyuwj 摄，原图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 保存。轨排和站台包含重建部分。原始文件页见[来源总表](../references/index.csv) F1、F2、F4。
+[1935 年嘉兴段土方施工](http://127.0.0.1:8000/source/sujia/imagery/1935.png)及[首列车驶出嘉兴](http://127.0.0.1:8000/source/sujia/imagery/1936.png)用于了解工程及站场环境。缺少能唯一匹配的固定地物，未反推机位。[王江泾遗址公园](http://127.0.0.1:8000/source/sujia/imagery/2026-Wangjiangjing.jpg)为 Siyuwj 摄，原图按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 保存。轨排和站台包含重建部分。原始文件页见[来源总表](../references/index.csv) F1、F2、F4。
 
 [现代地图查看范围](views.csv)记录 265 个视窗，包括试读和未成功取得完整影像的请求。商业底图不随库分发。a 为高德地图（V1），e 为 Esri World Imagery（V2），g、s 分别为 Google 地图与卫星图层（V3）。使用标准 XYZ 西北角瓦片编号、缩放级别及横纵瓦片数，每块 256 像素。tiles_cached 是查验时的缓存块数，服务端也可能返回占位图。查看日期不等于航摄日期。
 
@@ -23,7 +23,7 @@
 
 ## 彻浦港与白龙桥港
 
-[吴江政协文史资料第 232 页](https://www.wjzx.gov.cn/Upload/News/file/20221213131358104.pdf#page=232)记录陈志强等人先在云龙大桥西堍以南调查白龙桥港，又沿辅道向北找到彻浦港的桥墩。北处靠近九里石塘南端。[第 291–292 页](https://www.wjzx.gov.cn/Upload/News/file/20221213131358104.pdf#page=291)还记载南处在白龙桥村与友谊村交界的五方港。[江陵街道](https://www.wujiang.gov.cn/zgwj/jljd/ljwj_img_tts.shtml)列有苏嘉铁路桥墩这一市级文保单位。两座桥的编号分别读自[联界图 138《益郎浜》](../research/joint/scans/t138益郎浜.webp)，见原图左上角起算的像素范围。
+[吴江政协文史资料第 232 页](https://www.wjzx.gov.cn/Upload/News/file/20221213131358104.pdf#page=232)记录陈志强等人先在云龙大桥西堍以南调查白龙桥港，又沿辅道向北找到彻浦港的桥墩。北处靠近九里石塘南端。[第 291–292 页](https://www.wjzx.gov.cn/Upload/News/file/20221213131358104.pdf#page=291)还记载南处在白龙桥村与友谊村交界的五方港。[江陵街道](https://www.wujiang.gov.cn/zgwj/jljd/ljwj_img_tts.shtml)列有苏嘉铁路桥墩这一市级文保单位。两座桥的编号分别读自[联界图 138《益郎浜》](http://127.0.0.1:8000/source/sujia/research/joint/scans/t138益郎浜.webp)，见原图左上角起算的像素范围。
 
 | 桥址 | 原图内铁路旁注记，横、纵像素区间 | Esri 第 19 级目读像素 | WGS84 经度、纬度 |
 |---|---|---|---|
@@ -58,15 +58,15 @@
 | [76 号桥东岸墩体](https://www.google.com/maps/@30.897001,120.707879,20z/data=!3m1!1e3) | piers (302, 187) | canale 约 (460, 366) | 120.707879, 30.897001 | 约 5 米 |
 | [97 号桥所在的东方桥跨水段](https://www.google.com/maps/@30.779845,120.759527,19z/data=!3m1!1e3) | dfcloses (463, 405) | dfe 约 (359, 459) | 120.759527, 30.779845 | 约 18 米 |
 
-**76 号桥**　[清绘图 037](../research/tenk/scans/037王江泾镇.webp)在运河上标出“七六號橋”，[联界图 131](../research/joint/scans/t131王江泾镇.webp)可见铁路从西北跨河后转向王江泾站。[秀洲新闻网](https://jxxznews.zjol.com.cn/xznews/system/2015/07/10/019521550.shtml)记述运河上留有桥墩。[吴江通照片](https://www.sohu.com/a/251589408_556535)可对照墩身形制。按长虹一侧的线索，在两套影像中辨认东岸近水处带阴影的矩形构筑物，取其中心。单墩身份与墩心仍待现场核验。
+**76 号桥**　[清绘图 037](http://127.0.0.1:8000/source/sujia/research/tenk/scans/037王江泾镇.webp)在运河上标出“七六號橋”，[联界图 131](http://127.0.0.1:8000/source/sujia/research/joint/scans/t131王江泾镇.webp)可见铁路从西北跨河后转向王江泾站。[秀洲新闻网](https://jxxznews.zjol.com.cn/xznews/system/2015/07/10/019521550.shtml)记述运河上留有桥墩。[吴江通照片](https://www.sohu.com/a/251589408_556535)可对照墩身形制。按长虹一侧的线索，在两套影像中辨认东岸近水处带阴影的矩形构筑物，取其中心。单墩身份与墩心仍待现场核验。
 
-**97 号桥**　[岳钦韬在《嘉兴日报》的记述](https://www.jxwwbh.cn/ArticleShow.aspx?ID=576)明确提到东方桥下的洋桥洞。[塘汇街道规划公示草案第 13 页](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3241/site/attach/0/38f21235fa554e248847011f5edcb2ac.pdf#page=13)将 97 号桥墩列入市级文保点。高德 dflabela 显示东方桥桥名，[联界图 120](../research/joint/scans/t120塘滙镇.webp)与[清绘图 001](../research/tenk/scans/001塘汇镇.webp)均可见铁路在秋泾桥东北侧跨河。卫星图上桥面覆盖旧桥址，取现代桥面中线与跨水段中部的交点。表内距离仅供定位，不能据此推算旧墩偏移或改动轨迹。
+**97 号桥**　[岳钦韬在《嘉兴日报》的记述](https://www.jxwwbh.cn/ArticleShow.aspx?ID=576)明确提到东方桥下的洋桥洞。[塘汇街道规划公示草案第 13 页](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3241/site/attach/0/38f21235fa554e248847011f5edcb2ac.pdf#page=13)将 97 号桥墩列入市级文保点。高德 dflabela 显示东方桥桥名，[联界图 120](http://127.0.0.1:8000/source/sujia/research/joint/scans/t120塘滙镇.webp)与[清绘图 001](http://127.0.0.1:8000/source/sujia/research/tenk/scans/001塘汇镇.webp)均可见铁路在秋泾桥东北侧跨河。卫星图上桥面覆盖旧桥址，取现代桥面中线与跨水段中部的交点。表内距离仅供定位，不能据此推算旧墩偏移或改动轨迹。
 
 ## 晓星化纤北侧
 
 **93 号桥**　[岳钦韬的记述](https://www.jxwwbh.cn/ArticleShow.aspx?ID=576)将桥址定位在东方路官荡大桥南。[来源表](../references/index.csv)所列截图 R27 进一步指向东方北路晓星化纤北侧，记载桥墩为钢筋混凝土结构。截图提到的 2009 年市级文保点公布记录尚待原始名录核对。
 
-[联界图 120](../research/joint/scans/t120塘滙镇.webp)和[清绘图 001](../research/tenk/scans/001塘汇镇.webp)均可见铁路在西白石浜以北跨过弯折河道。以高德 gda、xiaoxa 核对厂区、桥名和路口，定位到三环北路以南、东方北路西侧的河弯。桥号依据文献，旧图用于核对过水位置。
+[联界图 120](http://127.0.0.1:8000/source/sujia/research/joint/scans/t120塘滙镇.webp)和[清绘图 001](http://127.0.0.1:8000/source/sujia/research/tenk/scans/001塘汇镇.webp)均可见铁路在西白石浜以北跨过弯折河道。以高德 gda、xiaoxa 核对厂区、桥名和路口，定位到三环北路以南、东方北路西侧的河弯。桥号依据文献，旧图用于核对过水位置。
 
 2026 年 12 月 27 日，在 [Google 卫星图](https://www.google.com/maps/@30.803618,120.748736,20z/data=!3m1!1e3)视窗 pier93s 取北岸矩形轮廓的估读中心 (303, 399)，换算为 120.748736°E、30.803618°N。对应 Esri 视窗 xiaoxe 约 (396, 420)，树冠遮挡，仅能复核河弯和道路。该轮廓是否为原墩尚待现场核实。候选点至复原线最短距离约 8 米，最近点约在模型 69.63 公里处。此点未参与配准或轨迹拟合。
 
@@ -74,13 +74,13 @@
 
 **99 号桥**　[岳钦韬的现场记录](https://www.jxwwbh.cn/ArticleShow.aspx?ID=576)位于文中「保护苏嘉铁路第99号桥」一节。2015 年量得两墩各约 4 米长、6 米宽，跨距约 6 米。若沿线路取两墩几何中心，预计相距约 10 米。[2018 年的纪念雕塑](https://www.sohu.com/a/711721584_121123527)位于遗址旁，不能用雕塑代替墩位。
 
-[联界图 121](../research/joint/scans/t121嘉兴县治.webp)与[清绘图 064](../research/tenk/scans/064嘉兴县治.webp)均可见苏嘉铁路在转入嘉兴站前跨过一条东西向支河。参照城东路与东方路交叉口、菜花泾水口和车站河西岸，在路口以南、东方路东侧绿地查找桥址。
+[联界图 121](http://127.0.0.1:8000/source/sujia/research/joint/scans/t121嘉兴县治.webp)与[清绘图 064](http://127.0.0.1:8000/source/sujia/research/tenk/scans/064嘉兴县治.webp)均可见苏嘉铁路在转入嘉兴站前跨过一条东西向支河。参照城东路与东方路交叉口、菜花泾水口和车站河西岸，在路口以南、东方路东侧绿地查找桥址。
 
 2026 年 12 月 27 日，Google 卫星视窗 pier99s 可辨两处有浅色边缘的矩形轮廓，估读中心为 (376, 325) 和 (403, 408)，间距约 11.2 米。取[中点](https://www.google.com/maps/@30.773277,120.762241,20z/data=!3m1!1e3) (389.5, 366.5)，换算为 120.762241°E、30.773277°N。Esri 视窗 southe 对应约 (353, 348)，只能复核道路和岸线，树冠下的两墩无法独立确认。[嘉兴古迹地标](https://map.jx.cn/wordpress/?p=6778)的苏嘉铁路遗址点位在此东南约 35 米，未标桥号。保留候选中点作参照，离复原线约 11 米，未参与配准或拟合。
 
 ## 长虹村碉堡群
 
-[王金生《长虹村碉堡群史话》](https://jxxznews.zjol.com.cn/xznews/system/2019/01/11/031394463.shtml)将三座守站碉堡定位在北虹大桥以东、北虹东路北侧。其中两座分据营房东南、西北角，另一座在南侧。[秀洲新闻照片](https://www.jxxznews.com.cn/cjsh/202411/t20241115_1126184.shtml)和[公园现场照](2026-Wangjiangjing.jpg)可核对南侧高碉堡、仿制机车及北侧建筑的排列。
+[王金生《长虹村碉堡群史话》](https://jxxznews.zjol.com.cn/xznews/system/2019/01/11/031394463.shtml)将三座守站碉堡定位在北虹大桥以东、北虹东路北侧。其中两座分据营房东南、西北角，另一座在南侧。[秀洲新闻照片](https://www.jxxznews.com.cn/cjsh/202411/t20241115_1126184.shtml)和[公园现场照](http://127.0.0.1:8000/source/sujia/imagery/2026-Wangjiangjing.jpg)可核对南侧高碉堡、仿制机车及北侧建筑的排列。
 
 2026 年 12 月 27 日在 Google 视窗 camps 取北部营房东南角圆形屋顶 (280, 226)，Esri 视窗 change 对应约 (390, 184)。三座合标一处。南侧圆顶约 (301, 543)，两者目读相距约 41 米，大于文中约 30 米的描述，暂不逐座标号。落点仅代表建筑群，与站场位置相互核对。不能依据屋顶与线路的接近程度判断轨道精度。
 

@@ -2,6 +2,7 @@
 import argparse,math,csv,hashlib
 from pathlib import Path
 from PIL import Image
+from source_files import source as read_source
 from jiaxing import ROOT,J,geo,read
 import numpy as np
 
@@ -30,7 +31,7 @@ def ams():
     south=round((merc(31)-merc(30))/scale)
     im=Image.new('RGB',(w,north+south))
     for n,start,end in [(1,0,north),(5,north,north+south)]:
-        source=Image.open(ROOT/f'maps/NH51-{n}.jpg')
+        source=Image.open(read_source(ROOT/f'maps/NH51-{n}.jpg'))
         def uv(x,y):
             return on_scan(n,west+(east-west)*x/w,inv(merc(31)+(north-start-y)*scale))
         mesh=[]
@@ -74,7 +75,7 @@ def h7(a,b):
     # Coordinates of the old control-point origin relative to the complete raw sheet pair.
     x0,y0,x1,y1=frame()
     offset=complex(13679*256+510-x0,6706*256+310-y0)
-    im=Image.open(J/'sheets.webp').convert('RGB')
+    im=Image.open(read_source(J/'sheets.webp')).convert('RGB')
     w,h=im.size
     assert (w,h)==(x1-x0,y1-y0)
     corners=[a*(complex(x,y)-offset)+b for x in (0,w) for y in (0,h)]
@@ -93,7 +94,7 @@ def h7(a,b):
 
 def county(k,h):
     # Keep the full scan (including title / marginalia), with transparent corners only.
-    im=Image.open(J/'Jiaxing1936.jpg').convert('RGBA')
+    im=Image.open(read_source(J/'Jiaxing1936.jpg')).convert('RGBA')
     corners=[(k*complex(i,j)+h)*2 for i in (0,im.width) for j in (0,im.height)]
     left,top=[math.floor(min(f(z) for z in corners)) for f in (lambda p:p.real,lambda p:p.imag)]
     right,bottom=[math.ceil(max(f(z) for z in corners)) for f in (lambda p:p.real,lambda p:p.imag)]

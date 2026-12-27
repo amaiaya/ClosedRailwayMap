@@ -1,0 +1,10 @@
+entity_id,date,camera,download_flag,browse,browse_sha256,crop_x,crop_y,crop_width,crop_height
+DS1105-2231DF086,1968-11-18,Forward,1,https://ims.cr.usgs.gov/browse/DIT/1105-2/231D/F/DS1105-2231DF086.jpg,9a637d64548d50fcb26b336a3a56ec964b06e3440f273861e1ee9ad414420593,260,0,384,115
+DS1105-2231DA092,1968-11-18,Aft,1,https://ims.cr.usgs.gov/browse/DIT/1105-2/231D/A/DS1105-2231DA092.jpg,78f0a5a58be7ebbac0340f0e7a104661d644f874076eadbf1791a953842278d6,240,0,384,115
+DS1105-1086DF131,1968-11-09,Forward,1,https://ims.cr.usgs.gov/browse/DIT/1105-1/086D/F/DS1105-1086DF131.jpg,8d4d59bee6b96628792d04f086600c52644684f3e2ac0c905e6272c9a037a951,,,,
+DS1105-1086DA137,1968-11-09,Aft,1,https://ims.cr.usgs.gov/browse/DIT/1105-1/086D/A/DS1105-1086DA137.jpg,bc459bfc54432f7cc03cb9228dbfdeb9867fa9f1c867b50ef61ecea56dc7680f,,,,
+DS1104-1070DF077,1968-08-12,Forward,,https://ims.cr.usgs.gov/browse/DIT/1104-1/070D/F/DS1104-1070DF077.jpg,831d2c0ca0019df46a98ee2ff9d90acaadaf2c2458ff7a6750843a39500a1f06,,,,
+DS1104-1070DA083,1968-08-12,Aft,,https://ims.cr.usgs.gov/browse/DIT/1104-1/070D/A/DS1104-1070DA083.jpg,af2899f29b22231e36498c79965960ca88d5e7c7a6dd70d4b8b2edf55b8033fa,,,,
+DS1047-2164DF082,1968-07-01,Forward,,https://ims.cr.usgs.gov/browse/DIT/1047-2/164D/F/DS1047-2164DF082.jpg,fddb70cdd682113f82bd74b63f70f6a5a23df72f59de3d247105587af3e2ba63,,,,
+DS1047-2164DA082,1968-07-01,Aft,,https://ims.cr.usgs.gov/browse/DIT/1047-2/164D/A/DS1047-2164DA082.jpg,dccf748763080253f6f4ae25d9d03ac1ebabbae38de3d7c7a5f469be91cce7d0,,,,
+DS1047-2164DA081,1968-07-01,Aft,,https://ims.cr.usgs.gov/browse/DIT/1047-2/164D/A/DS1047-2164DA081.jpg,a50b763e319fd18b8bdb51f643f6bfa3cf02f4c1ad78aee1b05736f8b21c597f,,,,

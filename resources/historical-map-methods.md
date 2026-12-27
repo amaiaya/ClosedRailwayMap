@@ -6,6 +6,13 @@
 
 | 想解决的问题 | 从哪里开始 |
 |---|---|
+| 查美国解密卫星照片、裁切和转存 | [USGS 锁眼卫星影像](#usgs-锁眼卫星影像) |
+| 查清绘图与现代地图的局部错位 | [19 幅水系、航照与等高线复核](../huhangyong/research/ten/README.md) |
+| 用杭州 U-2 航照检查清绘图 | [高潭配准、读数和留出点](../huhangyong/research/u2.md) |
+| 查杭嘉段缺幅与钱塘江大桥接线 | [网盘已核原图、民国图号、在线图块与取图优先次序](../huhangyong/research/map-priorities.md) |
+| 查宁波到曹娥江战前大比例尺图 | [镇海附近万分一图和浙江二万五千分一图的馆藏、申请和购买](../huhangyong/research/east/maps.md) |
+| 查沪宁、沪杭甬铁路的站序和支线 | [1927 年全图和 Rare Maps 阅览器的原始分辨率](../huhangyong/research/chih/README.md) · [甬曹段双向里程与职员录](../huhangyong/research/yongcao.md) |
+| 查沪杭甬杭曹段工程图原件及长幅配准 | [《行政院》014-080400-0035 第 007 张，D 盘和 OpenList 原图位置](../huhangyong/research/hangcao/plan.md) |
 | 手里只有站名和大致走向 | [找图和筛图](#找图和筛图) |
 | 拿到扫描件，分不清铁路、堤岸和公路 | [读图和接图](#读图和接图) |
 | 旧图叠上去整体偏，或只有一部分偏 | [从扫描像素到地理坐标](#从扫描像素到地理坐标) · [决定是否局部校正](#决定是否局部校正) |
@@ -28,12 +35,25 @@
 
 本项目的两批高清扫描件由使用者转存到百度网盘，经本机 OpenList 的 `baidu/地图` 目录取得。上表的图集页、馆藏页便于追溯和查缺。复算现有结果直接使用仓库的 [H21 文件清单](../sujia/research/joint/scans/manifest.csv) 和 [H20 文件清单](../sujia/research/tenk/scans/manifest.csv)，无需网盘账号。图件公开再分发权限尚未核实，查阅和发布范围见[来源说明](../sujia/references/README.md)。
 
+[浙东覆盖核对](../huhangyong/research/east/README.md)记录两套万分之一图在杭甬方向的缺口，以及用浙江五万分一图和水系控制点读出甬曹段的过程。
+
 **筛图时先看接图表，再看四边。** H21 随附《00接图表.xls》《0文件信息.xls》，H20 随附《图册详情.xlsx》。先圈出正线可能经过的图格及相邻一圈，再沿每幅的入图点追到出图点。无题名图查边注，只有一角经过也要保留。例如 t145《盛泽镇》只穿东北角，盛泽站在 t144《谢天港》南缘。t130 和 030《田禾浜》没有正线，却能约束东侧水系。
 
 **同格异版分别读，共用底本的可能性要记下来。** 24 张图对应 16 个图格。王江泾镇 t131 与 037 同属 `016062`，馆藏日期分别为 1936 年 10 月、1937 年 6 月。t131 站场更清楚。图集封面的年份不能替代单幅测绘、修订和印刷日期。两版近似的符号不宜算两次独立测量。
 
+### USGS 锁眼卫星影像
+
+[EarthExplorer](https://earthexplorer.usgs.gov/) 可检索美国解密卫星照片。先按旧站坐标查，再用片号查同次任务的前视和后视片。闸口实测见[杭州查片记录](../huhangyong/research/hangyong-maps.md#1968-年闸口卫星原片)和[九幅候选清单](../huhangyong/research/keyhole.csv)。
+
+1. **查覆盖。** 在 Search Criteria 用十进制度输入纬度 30.202960、经度 120.140175，日期限定到 1968 年。Data Sets → Declassified Data → [Declass 1 (1996)](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1) 查 CORONA，另可选 [Declass 2 (2002)](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-2) 查 KH-7。Results 中用覆盖框和浏览图辨认大河、湖泊、云层、黑边。覆盖框只作初筛。
+2. **选可取的原片。** 打开 Metadata，核对 Entity ID、Acquisition Date、Camera Type 和 Down Load Available。优先选值为 1 的记录。公开浏览图无需登录，闸口样例仅 1480 × 115 像素。登录后点 Download Options → Standard Format。登记文件字节数、SHA-256 和片号，勿保存账号、登录状态或临时下载链接到仓库。
+3. **大文件只落 D 盘。** 下载前将 Windows 浏览器保存位置设在 D 盘的独立工作目录。使用 WSL 时在 `/mnt/d/Temp` 下新建工作目录，进入后执行 `export TMPDIR="$PWD" CPL_TMPDIR="$PWD" GDAL_CACHEMAX=128`。检查 D 盘余量，下载中的文件也放在该目录。用 `gzip -t 文件.tgz` 验证完整性，`tar -tzf 文件.tgz` 查看分片。用 `tar -xOf 文件.tgz 包内单个文件名 > 分片.tif` 只导出需要的 TIFF。已有原片先按片号比对，避免重复下载和改动原件。
+4. **分片裁切。** 先缩览各片，按水体、桥头和城市轮廓找匹配区。前后视的视角、分片边缘及重叠不同，各自取窗。用 Rasterio 的 `read(1, window=Window(x, y, width, height))` 读取单波段原始像素，保存无损灰度 PNG。原点在分片左上角，向右、向下为正。记录源分片摘要和像素窗。USGS 扫描件没有经过地理校正。原片、浏览图和地理坐标不能按宽高直接等比例换算。要叠到网站上，先用独立地物配准并用留出点检验。
+5. **逐张转存和回读。** 裁片按[项目原件配置](../HANDOVER.md#制图原件)的根目录及「线路目录/research/keyhole/拍摄年月日」保存，文件名保留片号和分片。用本机 OpenList 已授权的上传接口 `POST /api/fs/mkdir`、`PUT /api/fs/put`，后者在 `File-Path` 头给出 URL 编码的完整网盘路径，正文为原始文件。检查 HTTP 状态与响应体的 code 均为 200。这里的 rclone WebDAV 连接可读，建目录曾返回 403。上传后用 `rclone cat` 逐文件回读，核对字节数及 SHA-256，再写入[原件清单](sources.sha256)。确认链接可打开后删除此次新建的临时下载、解包和裁切文件，已有用户原件原地保留。网盘单图可直接打开，整包不作为裁片的唯一访问入口。
+
 ### 现代地图各查什么
 
+- **等高线与山脊**。河道变化大的城区，先查旧图有没有可辨的山脊、鞍部或闭合等高线。[杭州建桥计划图实例](../huhangyong/research/qiantang/README.md#按地形复核计划图)从 [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) 生成等高线，按坡向匹配，用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 复核。地表高程含树冠和楼房，避开孤立高楼及采石、削坡区域。缺山的地方用可确认的老街路口辅助定位，另留山顶、路口作检查。
 - **街道与水系**。网页用 [OpenStreetMap](https://www.openstreetmap.org/copyright) 在线瓦片浏览。量岸线用 [Geofabrik 江苏](https://download.geofabrik.de/asia/china/jiangsu.html)、[浙江](https://download.geofabrik.de/asia/china/zhejiang.html)的 OSM 矢量快照。记录下载日期、快照时间、要素编号和文件哈希，见[来源表 O1](../sujia/references/index.csv)。道路中心线、河道中心线和水面边界分别取点。
 - **独立检查**。用 [ArcGIS World Imagery](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) 目读水陆交界，用 [Google 卫星影像](https://www.google.com/maps/)换视角核对，用 [Esri Wayback](https://livingatlas.arcgis.com/wayback/)查整治前后。记下[视窗](../sujia/imagery/views.csv)、[历史版本](../sujia/imagery/wayback.csv)和可查到的航摄日期。发布日、浏览日与拍摄日各有含义，相邻发布版可能沿用同一航片。
 - **地面辨认**。用[百度街景及沿线拍摄点](../sujia/imagery/survey.md#沿线街景复核)、地方踏查照片核对墩身、闸门、桥面和厂门。高德地名能帮助找路。图片受遮挡、没有全景或没有旧版瓦片，都不能据此断定遗存消失。
@@ -97,7 +117,7 @@ Y = y + (行号 − 15) × 940
 
 ## 益郎浜算例
 
-以 [t138 原图](../sujia/research/joint/scans/t138益郎浜.webp)的西十字口 `138A2` 为例。它是检查点，局部改正由另外三处水系读数确定。
+以 [t138 原图](http://127.0.0.1:8000/source/sujia/research/joint/scans/t138益郎浜.webp)的西十字口 `138A2` 为例。它是检查点，局部改正由另外三处水系读数确定。
 
 | 步骤 | 实际读数 |
 |---|---|
@@ -168,7 +188,7 @@ python scripts/review.py
 python scripts/registration.py
 python scripts/build.py
 python scripts/audit.py
-python scripts/webmap.py --out ../dist
+python ../serve.py --rebuild
 ```
 
 `joint.py --write` 从现有切线表重建线路输入并计算残差。人工辨读图廓、筛选同名地物、确定切线和试拟半径仍需单独完成。网页用[逆变换分块](../sujia/scripts/hd_tiles.py)从扫描件取样，减少重复插值。换图时保持相同中心、缩放和方向。放大检查原图细字要回到扫描件，超过原生瓦片层级不会补出新细节。

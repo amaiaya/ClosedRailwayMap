@@ -1,0 +1,132 @@
+:root{--ink:#162b3b;--muted:#526675;--blue:#075fa9;--line:#d8e0e6;--border:1px solid var(--line);--shadow:0 1px 5px #12293c24}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:white;color:var(--ink);font:1rem/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,p{margin:0}
+header,.row,.bar,h1,#baseRow,button,.legend,.switches label,#local label{display:flex;align-items:center}
+header,.row,.bar,.legend{justify-content:space-between;gap:8px}
+header{padding:0 22px;height:64px;flex:none;border-bottom:var(--border)}
+h1{font-size:1.44rem;letter-spacing:-.045em;font-weight:720;gap:10px}
+h1 svg{color:var(--blue)}
+h2{font-size:1rem}
+button,select{appearance:none;cursor:pointer;border:1px solid #c7d2db;background:white;font:inherit;font-size:.875rem;color:inherit;padding:7px 10px;min-height:36px;border-radius:2px}
+button{justify-content:center;gap:7px;white-space:nowrap}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;pointer-events:none}
+button:hover,#directory button:hover,#back:hover{background:#f0f6fc;color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid #e28f13;outline-offset:1px}
+select{min-width:0;width:100%;padding-right:30px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23475868' stroke-width='1.7'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat}
+select:hover{background-color:#f0f6fc}
+input{accent-color:var(--blue);cursor:pointer;margin:0}
+input[type=checkbox]{width:16px;height:16px}
+#baseRow{height:100%;gap:8px}
+#baseRow button{height:100%;border:none;color:var(--muted);background:transparent;padding:0 13px;gap:0;font-weight:550;border-radius:0}
+#baseRow svg{margin-right:8px}
+#streets span{margin-right:4px}
+#baseRow button[aria-pressed=true],#baseRow button:hover{color:var(--blue)}
+#baseRow button[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue)}
+main,#map{position:relative;flex:1;min-height:0;min-width:0}
+main{display:flex;isolation:isolate}
+#map{background:white;z-index:0}
+.street-tiles{filter:saturate(.65) brightness(1.025)}
+aside{display:flex;flex-direction:column;position:absolute;z-index:1;top:18px;left:18px;width:300px;max-height:calc(100% - 70px);background:white;border:1px solid #cdd6de;box-shadow:var(--shadow)}
+main.selected:not(.fold) aside{position:static;flex:none;width:352px;border:none;border-right:var(--border);box-shadow:none;max-height:100%}
+.bar{padding:5px 9px 5px 18px;min-height:48px;flex:none}
+#contents{min-height:0;overflow:auto;overscroll-behavior:contain;border-top:var(--border)}
+#count{font-size:.8125rem;color:var(--muted);font-weight:500;margin-left:5px}
+.bar button{border:0;min-height:34px}
+#back{margin-left:-8px;padding:5px 8px;color:var(--blue);font-weight:600}
+#collapse{width:34px;position:relative;color:var(--muted)}
+#collapse::before,#collapse::after{content:'';position:absolute;width:14px;height:2px;background:currentColor}
+.fold #collapse::after{transform:rotate(90deg)}
+.fold aside{width:auto}
+.fold #contents{display:none}
+#directory button{border:0;width:100%;text-align:left;border-radius:0;display:grid;grid-template-columns:30px 1fr auto;gap:3px 12px;align-items:center;padding:14px 18px 16px;white-space:normal}
+#directory button+button{border-top:var(--border)}
+#directory strong{font-size:1rem}
+#directory small,#directory span,.sub,#note,#outside,#stats{font-size:.8125rem;color:var(--muted)}
+#directory small{grid-column:2/-1}
+#directory span{font-variant-numeric:tabular-nums}
+i.symbol{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--route);height:0}
+i.symbol:before,i.symbol:after{content:'';width:6px;height:6px;border-radius:50%;border:2px solid var(--route);background:white;transform:translateY(2px)}
+#detail{padding:17px 20px 25px}
+#routeName{font-size:1.3rem;outline:0}
+#save{color:var(--blue);font-weight:600;font-size:.875rem;text-decoration:none}
+#save:hover{text-decoration:underline}
+#endpoints{margin-top:4px;font-size:.9375rem}
+#stats{margin-top:2px}
+section{padding:14px 0;border-bottom:var(--border)}
+section h2{margin-bottom:12px}
+#all,#full{flex:none}
+#locator,.shortcuts{gap:6px}
+#locator,#reviewPoint,#segments,#local,.switches,.tabs,.sub,#outside{margin-top:9px}
+#note{margin:9px 0}
+#outside{color:#924507}
+nav[aria-label="主要地图"],.tabs{display:grid;grid-template-columns:1fr 1fr .62fr;gap:4px}
+.tabs{grid-template-columns:1fr 1fr}
+[data-map]{min-width:0;padding:6px 2px}
+.range{margin-top:9px;font-size:.875rem}
+.range label{white-space:nowrap}
+input[type=range]{width:100%;min-width:0;height:26px}
+.range output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--blue)}
+details{padding:12px 0;border-bottom:var(--border)}
+summary{cursor:pointer;font-size:.875rem;font-weight:600}
+summary::marker{color:#627484}
+#evidence{border:0;padding-bottom:10px}
+.legend{font-size:.8125rem;gap:4px}
+.legend span:before{content:'';display:inline-block;width:17px;height:4px;background:var(--c);margin-right:6px;vertical-align:middle}
+.switches{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.switches label,#local label{cursor:pointer;font-size:.875rem;gap:7px}
+#reviewTitle,#extraName{font-weight:400;color:var(--blue)}
+#review table{width:100%;text-align:right;font-size:.8125rem;font-variant-numeric:tabular-nums;margin:7px 0;border-collapse:collapse}
+#review td,#review th{border-bottom:var(--border);padding:4px 1px}
+#review tr>*:first-child{text-align:left}
+#map .leaflet-bar,#level,#fit{background:white;border:1px solid #b9c5cd;border-radius:2px;box-shadow:var(--shadow)}
+#map .leaflet-bar a{width:34px;height:34px;line-height:34px;border-radius:0;color:var(--ink)}
+#map .leaflet-bar a.leaflet-disabled{color:#919fa9}
+#map .leaflet-top .leaflet-control{margin-top:16px;margin-right:16px}
+#level,#fit{position:absolute;right:16px;z-index:500;width:36px;height:36px;text-align:center}
+#level{top:93px;font:600 .8125rem/34px system-ui;color:var(--ink)}
+#fit{top:137px;padding:0}
+#fit:hover{background:#eef5fc}
+#warning{position:absolute;bottom:35px;right:12px;max-width:80%;padding:8px 12px;background:#fff2cb;color:#72451e;z-index:700;pointer-events:none}
+#map .leaflet-tooltip,#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{border-radius:2px;box-shadow:var(--shadow)}
+.leaflet-tooltip.station{font-size:.875rem;font-weight:650;color:var(--ink);border:0;padding:2px 6px}
+.leaflet-popup-content{font: .875rem/1.55 system-ui,sans-serif;color:var(--ink);max-width:61vw}
+.leaflet-popup-content strong{font-size:1.0625rem;display:block;margin-bottom:4px}
+.leaflet-popup-content small{display:block;color:var(--muted);font-size:.8125rem;margin-top:5px}
+.leaflet-control-attribution{max-width:55vw}
+.leaflet-tooltip.errorLabel{color:#66326c;font-weight:bold}
+@media(max-width:760px){
+ header{height:52px;padding:0 12px}
+ h1{font-size:1.12rem;gap:6px}
+ h1 svg{width:26px}
+ #baseRow{gap:2px}
+ #baseRow span{display:none}
+ #baseRow button{padding:0 8px}
+ #baseRow svg{margin-right:4px}
+ aside{left:10px;top:10px;width:min(300px,calc(100% - 74px));max-height:40%}
+ #directory button{padding:9px 12px;gap:2px 8px;grid-template-columns:25px 1fr auto}
+ .bar{min-height:39px;padding:2px 5px 2px 12px}
+ main{flex-direction:column}
+ main.selected:not(.fold) aside{width:100%;max-height:43%;border-bottom:var(--border);border-right:none}
+ #detail{padding:9px 14px 12px}
+ #routeName{font-size:1.125rem}
+ #endpoints{display:inline;font-size:.875rem;margin-right:8px}
+ #stats{display:inline}
+ section,details{padding:9px 0}
+ #evidence{padding:8px 0}
+ section h2{font-size:.9375rem;margin-bottom:6px}
+ #map .leaflet-top .leaflet-control{margin-top:10px;margin-right:10px}
+ #level,#fit{right:10px}
+ #level{top:86px}
+ #fit{top:128px}
+ .leaflet-tooltip.station{font-size:.8125rem}
+ .leaflet-control-attribution{max-width:71vw}
+}
+@media(max-width:390px){#baseRow svg{display:none}#baseRow button{padding:0 6px}}
+@media(max-height:520px) and (max-width:760px){
+ main{flex-direction:row}
+ main.selected:not(.fold) aside{width:min(310px,48%);max-height:100%}
+ aside{max-height:75%;width:245px}
+}

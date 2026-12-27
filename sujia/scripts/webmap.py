@@ -1,14 +1,57 @@
 """Build the multi-file web app outside the tracked source tree."""
-import argparse, shutil, hashlib, os
+import argparse, csv, shutil, hashlib, os
 from pathlib import Path
-import json,math
+import json,math,re
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--out', type=Path, default=root.parent/'dist')
-dest=parser.parse_args().out.resolve()
+parser.add_argument('--ui-only', action='store_true', help='Reuse an existing map.json and historical tiles')
+args=parser.parse_args()
+dest=args.out.resolve()
 dest.mkdir(parents=True,exist_ok=True)
+def write_ui():
+    registry=json.loads((root.parent/'railways.json').read_text('utf8'))
+    seen=set()
+    for item in registry:
+        key=item['id']
+        if not re.fullmatch(r'[a-z0-9_]+',key) or key in seen:
+            raise ValueError(f'Invalid or duplicate railway id: {key}')
+        seen.add(key)
+        out=root.parent/key/'output'
+        if item.get('atlas')=='sujia':
+            if key!='sujia' or not (dest/'map.json').is_file():
+                raise ValueError('Build the Sujia map first with webmap.py')
+            item['src']='map.json'
+        else:
+            item['src']=key+'.geojson'
+            shutil.copyfile(out/item['src'],dest/item['src'])
+        kml=out/(key+'.kml')
+        if kml.is_file():
+            item['kml']=kml.name
+            shutil.copyfile(kml,dest/kml.name)
+    (dest/'routes.json').write_text(json.dumps(registry,ensure_ascii=False),encoding='utf8')
+    for name in ('leaflet.css','leaflet.js','LICENSE'):
+        shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)
+    for name in ('network.js','sujia.js','webmap.css','webmap.html'):
+        shutil.copyfile(root/'scripts'/name,dest/('index.html' if name=='webmap.html' else name))
+
+def check_features(features):
+    # Allow the reference catalogue to grow without hard-coding a feature count.
+    for field,table in [('id','stations/input.csv'),('key','research/landmarks.csv'),
+                        ('end','research/segments.csv')]:
+        with (root/table).open(encoding='utf8') as source:
+            expected=[row[field] for row in csv.DictReader(source)]
+        actual=[f['properties'][field] for f in features if field in f['properties']]
+        if sorted(actual)!=sorted(expected):
+            raise ValueError(f'Sujia GeoJSON differs from {table}. Run scripts/build.py first.')
+
+
+if args.ui_only:
+    write_ui()
+    raise SystemExit
+
 data=json.loads((root/'output/sujia.geojson').read_text('utf8'))['features']
-assert len(data)==45 and len([r for r in data if 'id' in r['properties']])==8
+check_features(data)
 from registration import city,revised,model as transform,checks,render_fit
 model=dict(features=data,checks={name:checks(pts,transform(pts))
                                 for name,pts in [('h7',revised),('city',city)]})
@@ -58,8 +101,5 @@ for key,edition in [('joint','21'),('ten','20')]:
     check = [float(r['north'+edition+'_m']) for r in shore if r['role']=='check']
     model['shore'][key] = dict(count=len(check),rms=round(math.sqrt(sum(x*x for x in check)/len(check)),1))
 (dest/'map.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
-for name in ('leaflet.css','leaflet.js','LICENSE'):
-    shutil.copyfile(root/'scripts'/'leaflet'/name,dest/name)
-shutil.copyfile(root/'scripts'/'webmap.html',dest/'index.html')
-shutil.copyfile(root/'output'/'sujia.kml',dest/'sujia.kml')
+write_ui()
 print('Web assets written to',dest)
